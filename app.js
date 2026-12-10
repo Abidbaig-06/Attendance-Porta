@@ -49,7 +49,7 @@ class SoundFX {
       gain.connect(this.ctx.destination);
       osc.start();
       osc.stop(this.ctx.currentTime + 0.08);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   playUncheck() {
@@ -66,7 +66,7 @@ class SoundFX {
       gain.connect(this.ctx.destination);
       osc.start();
       osc.stop(this.ctx.currentTime + 0.06);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   playSuccess() {
@@ -86,7 +86,7 @@ class SoundFX {
         osc.start(now + i * 0.06);
         osc.stop(now + i * 0.06 + 0.15);
       });
-    } catch (e) {}
+    } catch (e) { }
   }
 }
 
@@ -97,8 +97,27 @@ document.addEventListener("DOMContentLoaded", () => {
   initInitialAttendance();
   bindUIEvents();
   renderApp();
+  syncBackendData();
   showToast("Attendance Portal Ready with 70 Students", "info");
 });
+
+// Sync data from Backend API
+async function syncBackendData() {
+  try {
+    const [studRes, sessRes] = await Promise.all([
+      fetch("/api/students").then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("/api/sessions").then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    if (studRes?.data?.length) {
+      state.students = studRes.data;
+      renderApp();
+    }
+    if (sessRes?.data?.length) {
+      state.history = sessRes.data;
+      localStorage.setItem("att_history", JSON.stringify(sessRes.data));
+    }
+  } catch (e) {}
+}
 
 // Initial Attendance: Start with all PRESENT (no ticks) on load/refresh
 function initInitialAttendance() {
@@ -132,8 +151,8 @@ function getFilteredStudents() {
   // Filter by Search Query
   if (state.searchQuery.trim()) {
     const q = state.searchQuery.trim().toLowerCase();
-    list = list.filter(s => 
-      s.roll.toLowerCase().includes(q) || 
+    list = list.filter(s =>
+      s.roll.toLowerCase().includes(q) ||
       (s.name && s.name.toLowerCase().includes(q))
     );
   }
@@ -169,7 +188,7 @@ function renderStudentView() {
 // 1. Classic Matrix View (6 Columns matching university portal - Tick means ABSENT)
 function renderMatrixView(container, students) {
   let html = `<div class="matrix-grid">`;
-  
+
   students.forEach((student, index) => {
     const isAbsent = state.attendance[student.roll] === "absent"; // Tick = ABSENT
     html += `
@@ -535,19 +554,25 @@ function handleRapidInput(text) {
 
 // --- WhatsApp / SMS Copy Generator ---
 function copyAbsenteeList() {
-  const absentees = state.students.filter(s => state.attendance[s.roll] === "absent");
+  const absentees = state.students.filter(
+    s => state.attendance[s.roll] === "absent"
+  );
+
   const presentCount = state.students.length - absentees.length;
   const percentage = ((presentCount / state.students.length) * 100).toFixed(1);
 
   const rollOnlyList = absentees.map(s => s.roll).join(", ");
-  const detailedList = absentees.length > 0
-    ? absentees.map((s, i) => `${i + 1}. ${s.roll} - ${s.name}`).join("\n")
-    : "None (100% Present! 🎉)";
 
-  const text = 
-`📌 *VFSTR :: Vadlamudi - ATTENDANCE REPORT*
+  const detailedList = absentees.length > 0
+    ? absentees
+      .map((s, i) => `${i + 1}. ${s.roll} - ${s.name}`)
+      .join("\n")
+    : "None (100% Present 🎉)";
+
+  const text =
+    `📌 *VFSTR :: Vadlamudi - ATTENDANCE REPORT*
 🏫 *B.Tech CSE - III Year I Sem (Section 1)*
-📅 *Date:* ${state.date} | *Period:* ${state.period} ${state.isTutorial ? '(Tutorial)' : ''}
+📅 *Date:* ${state.date} | *Period:* ${state.period} ${state.isTutorial ? "(Tutorial)" : ""}
 📚 *Course:* ${state.subject}
 📊 *Total:* ${state.students.length} | *Present:* ${presentCount} | *Absent:* ${absentees.length} (${percentage}%)
 
@@ -559,31 +584,35 @@ ${detailedList}
 
 _Generated via Faculty Attendance Portal_`;
 
-  navigator.clipboard.writeText(text).then(() => {
-    sfx.playSuccess();
-    showToast("📋 Absentee list copied for WhatsApp/SMS!", "success");
-  }).catch(() => {
-    showToast("Failed to copy to clipboard", "error");
-  });
+  // Open WhatsApp with the attendance report pre-filled
+  const whatsappUrl =
+    `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+  window.location.href = whatsappUrl;
 }
 
+
+// --- Present Students WhatsApp / SMS Generator ---
 function copyPresentList() {
   const presentees = state.students
     .filter(s => state.attendance[s.roll] === "present");
 
-  const formattedList = presentees.map((s, i) => `${i + 1}. ${s.roll} - ${s.name}`).join("\n");
+  const formattedList = presentees
+    .map((s, i) => `${i + 1}. ${s.roll} - ${s.name}`)
+    .join("\n");
 
-  const text = 
-`✅ *PRESENT STUDENTS LIST (${presentees.length}/${state.students.length})*
+  const text =
+    `✅ *PRESENT STUDENTS LIST (${presentees.length}/${state.students.length})*
 🏫 *VFSTR - B.Tech CSE III-I Sec 1*
 📅 Date: ${state.date} | Period: ${state.period} | Course: ${state.subject}
 
 ${formattedList}`;
 
-  navigator.clipboard.writeText(text).then(() => {
-    sfx.playSuccess();
-    showToast("📋 Present list copied to clipboard!", "success");
-  });
+  // Open WhatsApp with the present-student list pre-filled
+  const whatsappUrl =
+    `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+  window.location.href = whatsappUrl;
 }
 
 // --- Exact CSV Export matching the template (Register Number, Name, PERIOD No :, P/A) ---
@@ -602,7 +631,7 @@ function exportCSV() {
   });
 
   const fullCsv = "\uFEFF" + headers.map(h => `"${h}"`).join(",") + "\n" + studentRows.join("\n");
-  
+
   const blob = new Blob([fullCsv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -719,6 +748,16 @@ function saveCurrentSession(silent = false) {
   }
 
   localStorage.setItem("att_history", JSON.stringify(state.history));
+
+  // Sync to Backend API
+  try {
+    fetch("/api/sessions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    }).catch(() => {});
+  } catch (e) {}
+
   if (!silent) {
     sfx.playSuccess();
     showToast(`💾 Session saved for ${state.date} (Period ${state.period})`, "success");
@@ -742,7 +781,7 @@ function openHistoryModal() {
         </div>
         <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
           <span style="font-weight: 800; font-family: var(--font-mono); color: var(--present-color);">
-            ${item.presentCount}/${item.totalCount} (${((item.presentCount/item.totalCount)*100).toFixed(1)}%)
+            ${item.presentCount}/${item.totalCount} (${((item.presentCount / item.totalCount) * 100).toFixed(1)}%)
           </span>
           <div style="display: flex; gap: 0.35rem;">
             <button class="btn btn-sm btn-primary restore-history-btn" data-id="${item.id}">Restore</button>
@@ -772,8 +811,12 @@ function openHistoryModal() {
 
     list.querySelectorAll(".delete-history-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.history = state.history.filter(h => h.id !== btn.dataset.id);
+        const idToDelete = btn.dataset.id;
+        state.history = state.history.filter(h => h.id !== idToDelete);
         localStorage.setItem("att_history", JSON.stringify(state.history));
+        try {
+          fetch(`/api/sessions/${idToDelete}`, { method: "DELETE" }).catch(() => {});
+        } catch (e) {}
         openHistoryModal();
         showToast("Record deleted", "info");
       });
@@ -803,8 +846,8 @@ function processPastedAbsentees() {
   let markedCount = 0;
 
   tokens.forEach(token => {
-    const student = state.students.find(s => 
-      s.roll.toUpperCase() === token || 
+    const student = state.students.find(s =>
+      s.roll.toUpperCase() === token ||
       s.roll.toUpperCase().endsWith(token)
     );
     if (student) {
@@ -945,7 +988,7 @@ function bindUIEvents() {
 
   // Absent Numbers text area auto-select
   const absentTextArea = document.getElementById("absentNumbersText");
-  absentTextArea?.addEventListener("click", function() {
+  absentTextArea?.addEventListener("click", function () {
     this.select();
   });
 

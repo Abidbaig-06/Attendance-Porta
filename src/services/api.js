@@ -1,104 +1,372 @@
+import { DEFAULT_SETTINGS } from "../../data.js";
+import { isHostedBrowserMode, localStore, syncLocalMirrors } from "./localStore.js";
+
 const API_BASE = "/api";
 
-import { INITIAL_STUDENTS, DEFAULT_SETTINGS } from "../../data.js";
+export const FALLBACK_STUDENTS = [];
+export { DEFAULT_SETTINGS };
 
-export const FALLBACK_STUDENTS = INITIAL_STUDENTS;
-export { INITIAL_STUDENTS, DEFAULT_SETTINGS };
+async function apiRequest(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    },
+    ...options
+  });
 
-export async function fetchStudents() {
+  const contentType = res.headers.get("content-type") || "";
+  let json = {};
+  if (contentType.includes("application/json")) {
+    json = await res.json();
+  }
+
+  if (!res.ok) {
+    const err = new Error(json?.error || `Request failed (${res.status})`);
+    err.status = res.status;
+    err.payload = json;
+    throw err;
+  }
+
+  return json;
+}
+
+/**
+ * Runs against Express on localhost and uses browser-local storage automatically on hosted sites
+ * (Vercel/GitHub Pages/PWA offline) or whenever the local backend server is offline.
+ */
+async function withBackendFallback(remoteFn, localFn) {
+  if (isHostedBrowserMode()) {
+    return localFn();
+  }
   try {
-    const res = await fetch(`${API_BASE}/students`);
-    if (!res.ok) throw new Error("Backend response error");
-    const json = await res.json();
-    if (json.data && json.data.length > 0) {
-      return json.data;
-    }
-    return FALLBACK_STUDENTS;
+    return await remoteFn();
   } catch (err) {
-    console.warn("Using local fallback students list:", err);
-    return FALLBACK_STUDENTS;
+    if (!err.status || err.status === 404 || err.status >= 500) {
+      return localFn();
+    }
+    throw err;
   }
 }
 
+// --- Students API ---
+
+export async function fetchStudents(params = {}) {
+  return withBackendFallback(
+    async () => {
+      const qs = new URLSearchParams();
+      if (params.section) qs.set("section", params.section);
+      if (params.search) qs.set("search", params.search);
+      const query = qs.toString() ? `?${qs.toString()}` : "";
+      const json = await apiRequest(`/students${query}`);
+      const data = json.data || [];
+      if (!params.section && !params.search) syncLocalMirrors.students(data);
+      return data;
+    },
+    () => localStore.fetchStudents(params)
+  );
+}
+
+export async function fetchStudentsBySection(section) {
+  return withBackendFallback(
+    async () => {
+      const json = await apiRequest(`/students/section/${encodeURIComponent(section)}`);
+      return json.data || [];
+    },
+    () => localStore.fetchStudentsBySection(section)
+  );
+}
+
+export async function createStudent(student) {
+  return withBackendFallback(
+    () =>
+      apiRequest("/students", {
+        method: "POST",
+        body: JSON.stringify(student)
+      }),
+    () => localStore.createStudent(student)
+  );
+}
+
+export async function updateStudent(id, student) {
+  return withBackendFallback(
+    () =>
+      apiRequest(`/students/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        body: JSON.stringify(student)
+      }),
+    () => localStore.updateStudent(id, student)
+  );
+}
+
+export async function deleteStudent(id) {
+  return withBackendFallback(
+    () =>
+      apiRequest(`/students/${encodeURIComponent(id)}`, {
+        method: "DELETE"
+      }),
+    () => localStore.deleteStudent(id)
+  );
+}
+
+export async function clearAllStudents(rolls = []) {
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest("/students", { method: "DELETE" });
+      syncLocalMirrors.students([]);
+      return res;
+    },
+    () => localStore.clearAllStudents(rolls)
+  );
+}
+
+export async function bulkDeleteStudents(ids) {
+  return withBackendFallback(
+    () =>
+      apiRequest("/students/bulk-delete", {
+        method: "POST",
+        body: JSON.stringify({ ids })
+      }),
+    () => localStore.bulkDeleteStudents(ids)
+  );
+}
+
+export async function bulkUpdateStudentSection(ids, section) {
+  return withBackendFallback(
+    () =>
+      apiRequest("/students/bulk-section", {
+        method: "POST",
+        body: JSON.stringify({ ids, section })
+      }),
+    () => localStore.bulkUpdateStudentSection(ids, section)
+  );
+}
+
+export async function importStudentsBulk({ mode, targetSection, students }) {
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest("/students/import", {
+        method: "POST",
+        body: JSON.stringify({ mode, targetSection, students })
+      });
+      if (Array.isArray(res?.data)) syncLocalMirrors.students(res.data);
+      return res;
+    },
+    () => localStore.importStudentsBulk({ mode, targetSection, students })
+  );
+}
+
+// --- Timetable API ---
+
+export async function fetchTimetable(params = {}) {
+  return withBackendFallback(
+    async () => {
+      const qs = new URLSearchParams();
+      if (params.section) qs.set("section", params.section);
+      if (params.day) qs.set("day", params.day);
+      const query = qs.toString() ? `?${qs.toString()}` : "";
+      const json = await apiRequest(`/timetable${query}`);
+      const data = json.data || [];
+      if (!params.section && !params.day) syncLocalMirrors.timetable(data);
+      return data;
+    },
+    () => localStore.fetchTimetable(params)
+  );
+}
+
+export async function createTimetableEntry(entry) {
+  return withBackendFallback(
+    () =>
+      apiRequest("/timetable", {
+        method: "POST",
+        body: JSON.stringify(entry)
+      }),
+    () => localStore.createTimetableEntry(entry)
+  );
+}
+
+export async function updateTimetableEntry(id, entry) {
+  return withBackendFallback(
+    () =>
+      apiRequest(`/timetable/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        body: JSON.stringify(entry)
+      }),
+    () => localStore.updateTimetableEntry(id, entry)
+  );
+}
+
+export async function deleteTimetableEntry(id) {
+  return withBackendFallback(
+    () =>
+      apiRequest(`/timetable/${encodeURIComponent(id)}`, {
+        method: "DELETE"
+      }),
+    () => localStore.deleteTimetableEntry(id)
+  );
+}
+
+export async function clearAllTimetable(ids = []) {
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest("/timetable", { method: "DELETE" });
+      syncLocalMirrors.timetable([]);
+      return res;
+    },
+    () => localStore.clearAllTimetable(ids)
+  );
+}
+
+export async function importTimetableBulk({ mode, targetSection, entries }) {
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest("/timetable/import", {
+        method: "POST",
+        body: JSON.stringify({ mode, targetSection, entries })
+      });
+      if (Array.isArray(res?.data)) syncLocalMirrors.timetable(res.data);
+      return res;
+    },
+    () => localStore.importTimetableBulk({ mode, targetSection, entries })
+  );
+}
+
+// --- Sessions API ---
+
 export async function fetchSessions() {
-  try {
-    const res = await fetch(`${API_BASE}/sessions`);
-    if (!res.ok) throw new Error("Backend response error");
-    const json = await res.json();
-    return json.data || [];
-  } catch (err) {
-    console.warn("Using local storage for sessions:", err);
-    const saved = localStorage.getItem("att_history");
-    return saved ? JSON.parse(saved) : [];
-  }
+  return withBackendFallback(
+    async () => {
+      const json = await apiRequest("/sessions");
+      const data = json.data || [];
+      syncLocalMirrors.sessions(data);
+      return data;
+    },
+    () => localStore.fetchSessions()
+  );
 }
 
 export async function saveSession(session) {
-  // Always update localStorage as backup
-  try {
-    const localHistory = JSON.parse(localStorage.getItem("att_history") || "[]");
-    const updated = [session, ...localHistory.filter(s => s.id !== session.id)];
-    localStorage.setItem("att_history", JSON.stringify(updated.slice(0, 50)));
-  } catch (e) {}
-
-  try {
-    const res = await fetch(`${API_BASE}/sessions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(session)
-    });
-    if (!res.ok) throw new Error("Save error");
-    return await res.json();
-  } catch (err) {
-    console.warn("Saved to localStorage fallback (Backend unreachable)");
-    return { success: true, data: session, fallback: true };
-  }
+  return withBackendFallback(
+    async () => {
+      const json = await apiRequest("/sessions", {
+        method: "POST",
+        body: JSON.stringify(session)
+      });
+      const current = localStore.fetchSessions();
+      const record = json.data || session;
+      syncLocalMirrors.sessions([
+        record,
+        ...current.filter((s) => String(s.id) !== String(record.id))
+      ].slice(0, 100));
+      return json;
+    },
+    () => localStore.saveSession(session)
+  );
 }
 
 export async function deleteSession(id) {
-  try {
-    const localHistory = JSON.parse(localStorage.getItem("att_history") || "[]");
-    const updated = localHistory.filter(s => String(s.id) !== String(id));
-    localStorage.setItem("att_history", JSON.stringify(updated));
-  } catch (e) {}
-
-  try {
-    const res = await fetch(`${API_BASE}/sessions/${id}`, { method: "DELETE" });
-    if (!res.ok) throw new Error("Delete error");
-    return await res.json();
-  } catch (err) {
-    return { success: true, fallback: true };
-  }
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest(`/sessions/${encodeURIComponent(id)}`, { method: "DELETE" });
+      localStore.deleteSession(id);
+      return res;
+    },
+    () => localStore.deleteSession(id)
+  );
 }
 
+export async function clearAllSessions() {
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest("/sessions", { method: "DELETE" });
+      syncLocalMirrors.sessions([]);
+      return res;
+    },
+    () => localStore.clearAllSessions()
+  );
+}
+
+// --- Faculty Contacts API ---
+
 export async function fetchFacultyContacts() {
-  try {
-    const res = await fetch(`${API_BASE}/faculty`);
-    if (!res.ok) throw new Error("Backend response error");
-    const json = await res.json();
-    return json.data || [];
-  } catch (err) {
-    console.warn("Using local storage fallback for faculty contacts:", err);
-    const saved = localStorage.getItem("faculty_whatsapp_contacts_v3");
-    return saved ? JSON.parse(saved) : [];
-  }
+  return withBackendFallback(
+    async () => {
+      const json = await apiRequest("/faculty");
+      const data = json.data || [];
+      syncLocalMirrors.faculty(data);
+      return data;
+    },
+    () => localStore.fetchFacultyContacts()
+  );
 }
 
 export async function saveFacultyContacts(contacts) {
-  try {
-    localStorage.setItem("faculty_whatsapp_contacts_v3", JSON.stringify(contacts));
-  } catch (e) {}
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest("/faculty", {
+        method: "POST",
+        body: JSON.stringify(contacts)
+      });
+      syncLocalMirrors.faculty(contacts);
+      return res;
+    },
+    () => localStore.saveFacultyContacts(contacts)
+  );
+}
 
-  try {
-    const res = await fetch(`${API_BASE}/faculty`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(contacts)
-    });
-    if (!res.ok) throw new Error("Save faculty contacts error");
-    return await res.json();
-  } catch (err) {
-    console.warn("Saved faculty contacts to localStorage fallback");
-    return { success: true, data: contacts, fallback: true };
-  }
+// --- Sections API ---
+
+export async function fetchSections() {
+  return withBackendFallback(
+    async () => {
+      const json = await apiRequest("/sections");
+      const data = json.data || [];
+      syncLocalMirrors.sections(data);
+      return data;
+    },
+    () => localStore.fetchSections()
+  );
+}
+
+export async function createSection({ name, description = "" }) {
+  const cleanName = String(name || "").trim().replace(/\s+/g, " ");
+  if (!cleanName) throw new Error("Section number is required.");
+
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest("/sections", {
+        method: "POST",
+        body: JSON.stringify({ name: cleanName, description: description.trim() })
+      });
+      const current = localStore.fetchSections();
+      if (!current.some((s) => s.name.toLowerCase() === cleanName.toLowerCase())) {
+        syncLocalMirrors.sections([...current, res.data]);
+      }
+      return res;
+    },
+    () => localStore.createSection({ name: cleanName, description })
+  );
+}
+
+export async function deleteSection(idOrName, { cascade = false } = {}) {
+  return withBackendFallback(
+    async () => {
+      const res = await apiRequest(
+        `/sections/${encodeURIComponent(idOrName)}?cascade=${cascade ? "true" : "false"}`,
+        { method: "DELETE" }
+      );
+      localStore.deleteSection(idOrName, { cascade });
+      return res;
+    },
+    () => localStore.deleteSection(idOrName, { cascade })
+  );
+}
+
+// --- Backup API ---
+
+export async function fetchBackupData() {
+  return withBackendFallback(
+    () => apiRequest("/backup"),
+    () => localStore.fetchBackupData()
+  );
 }

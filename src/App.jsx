@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Header from "./components/Header";
 import SessionBar from "./components/SessionBar";
 import Toolbar from "./components/Toolbar";
@@ -6,29 +6,32 @@ import MatrixView from "./components/views/MatrixView";
 import CardGridView from "./components/views/CardGridView";
 import TableView from "./components/views/TableView";
 import SubmissionSummary from "./components/SubmissionSummary";
-import HistoryModal from "./components/HistoryModal";
 import QuickKeyModal from "./components/QuickKeyModal";
 import FacultyWhatsAppModal from "./components/FacultyWhatsAppModal";
 import TimetableModal from "./components/TimetableModal";
+import TimetableView from "./components/management/TimetableView";
+import StudentsView from "./components/management/StudentsView";
+import SectionsView from "./components/management/SectionsView";
+import HistoryView from "./components/management/HistoryView";
+import ConfirmDialog from "./components/ConfirmDialog";
+import SetupEntryPage from "./components/SetupEntryPage";
 import Toast from "./components/Toast";
 import { sound } from "./utils/sound";
 import {
   fetchStudents,
+  fetchTimetable,
+  fetchSections,
   fetchSessions,
   saveSession,
   deleteSession,
+  clearAllSessions,
   fetchFacultyContacts,
   saveFacultyContacts
 } from "./services/api";
-import { INITIAL_STUDENTS, DEFAULT_SETTINGS } from "../data.js";
+import { DEFAULT_SETTINGS } from "../data.js";
 import { generateWhatsAppMessage, openWhatsAppChat } from "./utils/whatsapp";
-import {
-  SECTION_1_FACULTIES,
-  SECTION_1_SUBJECTS,
-  getScheduledClass,
-  getTimetablePeriodsForDate,
-  getPeriodForSlot
-} from "./data/timetable";
+import { getDayNameFromDate, getDynamicSessionsForDate } from "./data/timetable";
+import { VALID_DAYS, stripSubjectSessionType } from "./utils/excel";
 
 function getTodayDateString() {
   const now = new Date();
@@ -38,31 +41,70 @@ function getTodayDateString() {
   return `${year}-${month}-${day}`;
 }
 
-export default function App() {
-  const [students, setStudents] = useState(INITIAL_STUDENTS);
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [attendance, setAttendance] = useState(() => {
-    const initialAtt = {};
-    INITIAL_STUDENTS.forEach((s) => {
-      initialAtt[s.roll] = "present";
-    });
-    return initialAtt;
-  });
-  const [date, setDate] = useState(getTodayDateString);
-  const [period, setPeriod] = useState(() => {
-    const todayPeriods = getTimetablePeriodsForDate(getTodayDateString());
-    return todayPeriods[0]?.value || "1";
-  });
-  const [subject, setSubject] = useState(SECTION_1_SUBJECTS[0].name);
-  const [section, setSection] = useState("1 CSE");
+function getDateForWeekday(baseDateStr, targetDayName) {
+  if (getDayNameFromDate(baseDateStr) === targetDayName) return baseDateStr;
+  const targetIdx = VALID_DAYS.indexOf(targetDayName);
+  if (targetIdx < 0) return baseDateStr;
+  const targetJsDay = targetIdx + 1; // Monday=1..Saturday=6
+  const parts = String(baseDateStr).split("-");
+  const base =
+    parts.length === 3
+      ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+      : new Date();
+  const diff = targetJsDay - base.getDay();
+  base.setDate(base.getDate() + diff);
+  const y = base.getFullYear();
+  const m = String(base.getMonth() + 1).padStart(2, "0");
+  const d = String(base.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-  // Faculty WhatsApp Contacts State - Starts empty, permanently saved on server & localStorage
+function buildPresentAttendanceMap(studentList) {
+  const map = {};
+  studentList.forEach((s) => {
+    map[s.roll] = "present";
+  });
+  return map;
+}
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState("dashboard"); // 'dashboard' | 'timetable' | 'students' | 'history'
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [needsFirstTimeSetup, setNeedsFirstTimeSetup] = useState(false);
+
+  const [allStudents, setAllStudents] = useState([]);
+  const [timetable, setTimetable] = useState([]);
+  const [savedSections, setSavedSections] = useState([]);
+  const [timetableUploadPresetSection, setTimetableUploadPresetSection] = useState(null);
+  const [studentUploadPresetSection, setStudentUploadPresetSection] = useState(null);
+  const [settings] = useState({
+    ...DEFAULT_SETTINGS,
+    institution: "Faculty Attendance Portal",
+    semester: "Local Persistent Storage",
+    section: ""
+  });
+
+  const [date, setDate] = useState(getTodayDateString);
+  const [selectedTimetableId, setSelectedTimetableId] = useState("");
+  const [period, setPeriod] = useState("1");
+  const [startTime, setStartTime] = useState("");
+  const [endTime, setEndTime] = useState("");
+  const [classroom, setClassroom] = useState("");
+  const [subject, setSubject] = useState("");
+  const [section, setSection] = useState("");
+
+  const [loadedSnapshotStudents, setLoadedSnapshotStudents] = useState(null);
+  const [activeSessionId, setActiveSessionId] = useState(null);
+
+  const [attendance, setAttendance] = useState({});
+
+  // Faculty WhatsApp Contacts State
   const [facultyContacts, setFacultyContacts] = useState(() => {
     const saved = localStorage.getItem("faculty_whatsapp_contacts_v3");
     if (saved) {
       try {
         return JSON.parse(saved);
-      } catch (e) {}
+      } catch (e) { }
     }
     return [];
   });
@@ -82,31 +124,400 @@ export default function App() {
 
   const [showFacultyModal, setShowFacultyModal] = useState(false);
   const [showTimetableModal, setShowTimetableModal] = useState(false);
+  const [showQuickKeyModal, setShowQuickKeyModal] = useState(false);
+  const [duplicateConfirm, setDuplicateConfirm] = useState(null);
 
-  // Active Faculty Contact Resolution (No hardcoded fallback phone number)
   const activeFaculty =
     selectedFacultyId === "custom"
       ? { id: "custom", name: "Faculty Contact", phone: customFacultyPhone }
       : facultyContacts.find((c) => c.id === selectedFacultyId) || {
-          id: "custom",
-          name: "Faculty Contact",
-          phone: customFacultyPhone
-        };
+        id: "custom",
+        name: "Faculty Contact",
+        phone: customFacultyPhone
+      };
 
-  const [viewMode, setViewMode] = useState("matrix"); // 'matrix' | 'cards' | 'table'
-  const [filterMode, setFilterMode] = useState("all"); // 'all' | 'present' | 'absent'
+  const [viewMode, setViewMode] = useState("matrix");
+  const [filterMode, setFilterMode] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const [soundEnabled, setSoundEnabled] = useState(sound.enabled);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [historySessions, setHistorySessions] = useState([]);
-  const [showHistoryModal, setShowHistoryModal] = useState(false);
-  const [showQuickKeyModal, setShowQuickKeyModal] = useState(false);
   const [toasts, setToasts] = useState([]);
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const handleAppInstalled = () => {
+      setInstallPrompt(null);
+    };
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    try {
+      await installPrompt.userChoice;
+    } catch { }
+    setInstallPrompt(null);
+  };
 
   const summaryRef = useRef(null);
+  const stickyInputRef = useRef(null);
+  const [stickyInput, setStickyInput] = useState("");
 
-  // Save contacts updates permanently to backend & localStorage
+  const showToast = (message, type = "info") => {
+    const id = Date.now() + Math.random();
+    setToasts((prev) => [...prev, { id, message, type }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 4000);
+  };
+
+  const dismissToast = (id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  // All unique sections across saved sections, student DB, and timetable
+  const availableSections = useMemo(() => {
+    const seen = new Map();
+    const addSec = (val) => {
+      const clean = String(val || "").trim();
+      if (clean && !seen.has(clean.toLowerCase())) {
+        seen.set(clean.toLowerCase(), clean);
+      }
+    };
+    savedSections.forEach((sec) => addSec(sec.name));
+    allStudents.forEach((s) => addSec(s.section));
+    timetable.forEach((t) => addSec(t.section));
+    return Array.from(seen.values()).sort((a, b) => a.localeCompare(b));
+  }, [savedSections, allStudents, timetable]);
+
+  // Active students shown on the Attendance Dashboard
+  const dashboardStudents = useMemo(() => {
+    if (loadedSnapshotStudents) {
+      return loadedSnapshotStudents;
+    }
+    if (!section || section === "ALL") {
+      return allStudents;
+    }
+    const targetLower = section.trim().toLowerCase();
+    return allStudents.filter(
+      (s) => s.section && s.section.trim().toLowerCase() === targetLower
+    );
+  }, [allStudents, section, loadedSnapshotStudents]);
+
+  // Keep attendance map synchronized whenever dashboardStudents changes
+  useEffect(() => {
+    setAttendance((prev) => {
+      const next = {};
+      dashboardStudents.forEach((s) => {
+        next[s.roll] = prev[s.roll] || "present";
+      });
+      return next;
+    });
+  }, [dashboardStudents]);
+
+  // Apply a timetable entry to the Attendance Dashboard
+  const applyTimetableEntry = (
+    entry,
+    rosterSource = allStudents,
+    silent = false,
+    periodNumOverride = null,
+    ttSource = timetable
+  ) => {
+    setLoadedSnapshotStudents(null);
+    setActiveSessionId(null);
+    setIsSubmitted(false);
+
+    if (!entry) {
+      setSelectedTimetableId("");
+      setStartTime("");
+      setEndTime("");
+      setClassroom("");
+      return;
+    }
+
+    const cleanSubject = stripSubjectSessionType(entry.subject);
+    setSelectedTimetableId(entry.id);
+    setSubject(cleanSubject);
+    setStartTime(entry.startTime || "");
+    setEndTime(entry.endTime || "");
+    setClassroom(entry.classroom || "");
+
+    // Resolve clean Period number (1, 2, 3, 4, 5...)
+    let resolvedPeriod = periodNumOverride ? String(periodNumOverride) : "";
+    if (!resolvedPeriod) {
+      const sameDayList = ttSource
+        .filter(
+          (t) =>
+            t.day === entry.day &&
+            String(t.section || "").trim().toLowerCase() ===
+            String(entry.section || "").trim().toLowerCase()
+        )
+        .sort((a, b) => String(a.startTime || "").localeCompare(String(b.startTime || "")));
+      const idx = sameDayList.findIndex((t) => String(t.id) === String(entry.id));
+      resolvedPeriod = idx >= 0 ? String(idx + 1) : String(entry.period || "1");
+    }
+    setPeriod(resolvedPeriod);
+
+    const targetLower = String(entry.section || "").trim().toLowerCase();
+    const sectionRoster = rosterSource.filter(
+      (s) => s.section && s.section.trim().toLowerCase() === targetLower
+    );
+    const currentRoster = rosterSource.filter(
+      (s) => s.section && s.section.trim().toLowerCase() === String(section || "").trim().toLowerCase()
+    );
+
+    let activeSecLabel = entry.section;
+    let activeRoster = sectionRoster;
+    if (sectionRoster.length > 0) {
+      setSection(entry.section);
+      setAttendance(buildPresentAttendanceMap(sectionRoster));
+    } else if (currentRoster.length > 0) {
+      // Keep current section's students loaded if timetable uses a different section label
+      activeSecLabel = section;
+      activeRoster = currentRoster;
+    } else if (rosterSource.length > 0) {
+      // Fallback to first section that actually has students in the DB
+      const fallbackSec = rosterSource[0].section || entry.section;
+      const fallbackRoster = rosterSource.filter(
+        (s) => s.section && s.section.trim().toLowerCase() === String(fallbackSec).trim().toLowerCase()
+      );
+      setSection(fallbackSec);
+      setAttendance(buildPresentAttendanceMap(fallbackRoster));
+      activeSecLabel = fallbackSec;
+      activeRoster = fallbackRoster;
+    } else {
+      setSection(entry.section);
+      setAttendance({});
+    }
+
+    if (entry.facultyPhone || entry.faculty) {
+      const matched = facultyContacts.find(
+        (f) =>
+          (entry.facultyPhone && f.phone === entry.facultyPhone) ||
+          (entry.faculty && f.name.toLowerCase().includes(entry.faculty.toLowerCase()))
+      );
+      if (matched) {
+        setSelectedFacultyId(matched.id);
+        localStorage.setItem("selected_faculty_id", matched.id);
+      } else if (entry.facultyPhone) {
+        setSelectedFacultyId("custom");
+        setCustomFacultyPhone(entry.facultyPhone);
+      }
+    }
+
+    if (!silent) {
+      showToast(
+        `📅 Period ${resolvedPeriod}: ${cleanSubject} (${activeSecLabel} • ${activeRoster.length} students)`,
+        "info"
+      );
+    }
+  };
+
+  const refreshSections = async (cascadeRefresh = false, wasDelete = false) => {
+    const secs = await fetchSections();
+    const nextSecs = Array.isArray(secs) ? secs : [];
+    setSavedSections(nextSecs);
+
+    let nextRoster = allStudents;
+    let nextTt = timetable;
+    if (cascadeRefresh) {
+      const [r, t] = await Promise.all([refreshStudents(), refreshTimetable()]);
+      nextRoster = r;
+      nextTt = t;
+    }
+
+    if (
+      nextSecs.length === 0 &&
+      (wasDelete || (nextRoster.length === 0 && nextTt.length === 0))
+    ) {
+      try {
+        localStorage.removeItem("portal_setup_completed");
+      } catch (e) {}
+      setSection("");
+      setSubject("");
+      setSelectedTimetableId("");
+      setStartTime("");
+      setEndTime("");
+      setClassroom("");
+      setAttendance({});
+      setNeedsFirstTimeSetup(true);
+      return nextSecs;
+    }
+
+    if (nextSecs.length > 0 && nextRoster.length === 0 && nextTt.length === 0) {
+      const currentExists = nextSecs.some(
+        (s) => String(s.name).trim().toLowerCase() === String(section || "").trim().toLowerCase()
+      );
+      if (!currentExists) {
+        setSection(nextSecs[0].name);
+      }
+    }
+    return nextSecs;
+  };
+
+  const refreshStudents = async () => {
+    const roster = await fetchStudents();
+    if (Array.isArray(roster)) {
+      setAllStudents(roster);
+    }
+    return roster || [];
+  };
+
+  const refreshTimetable = async (preferredSection = null) => {
+    const entries = await fetchTimetable();
+    if (Array.isArray(entries)) {
+      setTimetable(entries);
+      const targetSec = preferredSection || section || "all";
+      const daySessions = getDynamicSessionsForDate(entries, date, targetSec);
+      const fallbackSessions =
+        daySessions.length > 0 ? daySessions : getDynamicSessionsForDate(entries, date, "all");
+      if (fallbackSessions.length > 0) {
+        const cleanNum = parseInt(String(period || "1").split(/[^0-9]/)[0], 10);
+        const matchIdx =
+          cleanNum >= 1 && cleanNum <= fallbackSessions.length ? cleanNum - 1 : 0;
+        applyTimetableEntry(
+          fallbackSessions[matchIdx],
+          allStudents,
+          true,
+          String(matchIdx + 1),
+          entries
+        );
+      } else {
+        if (preferredSection) setSection(preferredSection);
+        setSelectedTimetableId("");
+        setStartTime("");
+        setEndTime("");
+        setClassroom("");
+      }
+      if (preferredSection) {
+        const secs = await fetchSections();
+        if (Array.isArray(secs)) setSavedSections(secs);
+      }
+    }
+    return entries || [];
+  };
+
+  // Initial startup load
+  useEffect(() => {
+    async function loadInitialData() {
+      const [roster, ttEntries, secs, sessions] = await Promise.all([
+        fetchStudents(),
+        fetchTimetable(),
+        fetchSections(),
+        fetchSessions()
+      ]);
+
+      const resolvedRoster = Array.isArray(roster) ? roster : [];
+      const resolvedTimetable = Array.isArray(ttEntries) ? ttEntries : [];
+      const resolvedSections = Array.isArray(secs) ? secs : [];
+
+      setAllStudents(resolvedRoster);
+      setTimetable(resolvedTimetable);
+      setSavedSections(resolvedSections);
+      setHistorySessions(Array.isArray(sessions) ? sessions : []);
+
+      try {
+        const customFaculty = await fetchFacultyContacts();
+        if (Array.isArray(customFaculty)) {
+          setFacultyContacts(customFaculty);
+          localStorage.setItem("faculty_whatsapp_contacts_v3", JSON.stringify(customFaculty));
+        }
+      } catch (err) {
+        console.warn("Could not fetch faculty contacts:", err);
+      }
+
+      // Auto-select today's Period 1 if scheduled
+      const todayStr = getTodayDateString();
+      const todaySessions = getDynamicSessionsForDate(resolvedTimetable, todayStr, "all");
+      if (todaySessions.length > 0) {
+        applyTimetableEntry(todaySessions[0], resolvedRoster, true, "1", resolvedTimetable);
+      } else if (resolvedRoster.length > 0) {
+        const firstSection = resolvedRoster[0].section || "CSE - Sec 1";
+        setSection(firstSection);
+        const secRoster = resolvedRoster.filter((s) => s.section === firstSection);
+        setAttendance(buildPresentAttendanceMap(secRoster));
+      } else if (resolvedSections.length > 0) {
+        setSection(resolvedSections[0].name);
+      }
+
+      const hasAnyData =
+        resolvedRoster.length > 0 ||
+        resolvedTimetable.length > 0 ||
+        resolvedSections.length > 0;
+
+      if (!hasAnyData) {
+        try {
+          localStorage.removeItem("portal_setup_completed");
+        } catch (e) {}
+        setNeedsFirstTimeSetup(true);
+      } else {
+        setNeedsFirstTimeSetup(false);
+        try {
+          localStorage.setItem("portal_setup_completed", "true");
+        } catch (e) {}
+        showToast(
+          `Ready: ${resolvedRoster.length} students & ${resolvedTimetable.length} timetable sessions loaded`,
+          "info"
+        );
+      }
+      setIsInitialLoading(false);
+    }
+    loadInitialData();
+  }, []);
+
+  const handleSetupComplete = async (createdSection) => {
+    const [roster, ttEntries, secs] = await Promise.all([
+      fetchStudents(),
+      fetchTimetable(),
+      fetchSections()
+    ]);
+
+    const resolvedRoster = Array.isArray(roster) ? roster : [];
+    const resolvedTimetable = Array.isArray(ttEntries) ? ttEntries : [];
+    const resolvedSections = Array.isArray(secs) ? secs : [];
+
+    setAllStudents(resolvedRoster);
+    setTimetable(resolvedTimetable);
+    setSavedSections(resolvedSections);
+    setSection(createdSection);
+
+    const todayStr = getTodayDateString();
+    const todaySecSessions = getDynamicSessionsForDate(
+      resolvedTimetable,
+      todayStr,
+      createdSection
+    );
+    const fallbackSessions =
+      todaySecSessions.length > 0
+        ? todaySecSessions
+        : getDynamicSessionsForDate(resolvedTimetable, todayStr, "all");
+
+    if (fallbackSessions.length > 0) {
+      applyTimetableEntry(fallbackSessions[0], resolvedRoster, true, "1", resolvedTimetable);
+    } else {
+      const secRoster = resolvedRoster.filter(
+        (s) => s.section && s.section.trim().toLowerCase() === createdSection.toLowerCase()
+      );
+      setAttendance(buildPresentAttendanceMap(secRoster));
+    }
+
+    setActiveTab("dashboard");
+    setNeedsFirstTimeSetup(false);
+  };
+
+  // Faculty WhatsApp handlers
   const handleSaveFacultyContacts = async (contacts) => {
     setFacultyContacts(contacts);
     localStorage.setItem("faculty_whatsapp_contacts_v3", JSON.stringify(contacts));
@@ -129,185 +540,105 @@ export default function App() {
     showToast(val ? "WhatsApp auto-send enabled" : "WhatsApp auto-send disabled", "info");
   };
 
-  // Synchronize subject with Section 1 Timetable
-  const applyTimetableSlot = (targetDate, targetPeriod, silent = false) => {
-    const scheduled = getScheduledClass(targetDate, targetPeriod);
-    if (scheduled) {
-      const sub =
-        SECTION_1_SUBJECTS.find((s) => s.id === scheduled.subjectMeta?.id) ||
-        scheduled.subjectMeta;
-      const subName = sub?.name || scheduled.subjectTitle;
-      setSubject(subName);
-
-      // Only match against user's saved contacts if any exist
-      if (facultyContacts && facultyContacts.length > 0) {
-        const matchedFaculty = facultyContacts.find(
-          (f) =>
-            f.phone === scheduled.facultyPhone ||
-            f.name.toLowerCase().includes(scheduled.facultyName.toLowerCase())
-        );
-        if (matchedFaculty) {
-          setSelectedFacultyId(matchedFaculty.id);
-          localStorage.setItem("selected_faculty_id", matchedFaculty.id);
-        }
-      }
-
-      if (!silent) {
-        showToast(
-          `📅 Timetable (${scheduled.dayName} Period ${targetPeriod}): ${scheduled.subjectTitle}`,
-          "info"
-        );
-      }
-    }
-  };
-
+  // Date, Period, Section Selection Handlers
   const handleDateChange = (newDate) => {
     setDate(newDate);
-    const dayPeriods = getTimetablePeriodsForDate(newDate);
-    const isValid = dayPeriods.some((p) => p.value === period);
-    const nextPeriod = isValid ? period : (dayPeriods[0]?.value || "1");
-    if (!isValid) {
-      setPeriod(nextPeriod);
-    }
-    applyTimetableSlot(newDate, nextPeriod);
-  };
+    setLoadedSnapshotStudents(null);
+    setActiveSessionId(null);
+    setIsSubmitted(false);
 
-  const handlePeriodChange = (newPeriod) => {
-    setPeriod(newPeriod);
-    applyTimetableSlot(date, newPeriod);
-  };
-
-  const handleChangeSubject = (newSubjectName) => {
-    setSubject(newSubjectName);
-    const matchedSubject = SECTION_1_SUBJECTS.find((s) => s.name === newSubjectName);
-    if (matchedSubject) {
-      const matchedFaculty = facultyContacts.find(
-        (f) =>
-          f.phone === matchedSubject.phone ||
-          f.name.toLowerCase().includes(matchedSubject.facultyName.toLowerCase())
-      );
-      if (matchedFaculty) {
-        setSelectedFacultyId(matchedFaculty.id);
-        localStorage.setItem("selected_faculty_id", matchedFaculty.id);
-        showToast(`Subject: ${matchedSubject.name} (${matchedFaculty.name})`, "info");
-      }
+    const secSessions =
+      section && section !== "ALL"
+        ? getDynamicSessionsForDate(timetable, newDate, section)
+        : [];
+    const sessionsOnDay =
+      secSessions.length > 0 ? secSessions : getDynamicSessionsForDate(timetable, newDate, "all");
+    if (sessionsOnDay.length > 0) {
+      applyTimetableEntry(sessionsOnDay[0], allStudents, false, "1", timetable);
+    } else {
+      setSelectedTimetableId("");
+      setPeriod("1");
+      setStartTime("");
+      setEndTime("");
+      setClassroom("");
+      showToast(`No scheduled classes on ${getDayNameFromDate(newDate)} (Manual mode)`, "info");
     }
   };
 
-  const handleSelectTimetableSlot = (slot) => {
-    const targetPeriod = getPeriodForSlot(slot.day, slot.period) || slot.period;
-    if (targetPeriod) setPeriod(targetPeriod);
-    if (slot.subject) {
-      const fullSub = SECTION_1_SUBJECTS.find(
-        (s) =>
-          s.name.toLowerCase().includes(slot.subject.toLowerCase()) ||
-          s.id === slot.subject
-      );
-      setSubject(fullSub ? fullSub.name : slot.subject);
+  const handleSelectPeriod = ({ periodNumber, entry }) => {
+    if (entry) {
+      applyTimetableEntry(entry, allStudents, false, periodNumber, timetable);
+    } else {
+      setPeriod(String(periodNumber));
+      setSelectedTimetableId("");
+      setStartTime("");
+      setEndTime("");
+      setClassroom("");
+      setIsSubmitted(false);
     }
-    if (slot.phone) {
-      const match = facultyContacts.find((f) => f.phone === slot.phone);
-      if (match) {
-        setSelectedFacultyId(match.id);
-      } else {
-        setSelectedFacultyId("custom");
-        setCustomFacultyPhone(slot.phone);
-      }
-    }
-    showToast(`Applied ${slot.day} Period ${targetPeriod}: ${slot.subject} (${slot.faculty})`, "success");
   };
 
-  // Live reload effect whenever user edits data.js
-  useEffect(() => {
-    setStudents(INITIAL_STUDENTS);
-    setSettings(DEFAULT_SETTINGS);
-    setAttendance((prev) => {
-      const updated = { ...prev };
-      INITIAL_STUDENTS.forEach((s) => {
-        if (!updated[s.roll]) updated[s.roll] = "present";
-      });
-      return updated;
-    });
-  }, [INITIAL_STUDENTS, DEFAULT_SETTINGS]);
+  const handleChangeSection = (newSection) => {
+    setSection(newSection);
+    setLoadedSnapshotStudents(null);
+    setActiveSessionId(null);
+    setIsSubmitted(false);
 
-  // Sync timetable on initial load
-  useEffect(() => {
-    applyTimetableSlot(date, period, true);
-  }, []);
+    const targetRoster =
+      newSection === "ALL"
+        ? allStudents
+        : allStudents.filter(
+          (s) => s.section && s.section.trim().toLowerCase() === newSection.trim().toLowerCase()
+        );
+    setAttendance(buildPresentAttendanceMap(targetRoster));
 
-  // Helper to push toasts
-  const showToast = (message, type = "info") => {
-    const id = Date.now() + Math.random();
-    setToasts((prev) => [...prev, { id, message, type }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4000);
-  };
-
-  const dismissToast = (id) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  };
-
-  // Initialize students and attendance on startup
-  useEffect(() => {
-    async function loadData() {
-      const roster = await fetchStudents();
-      if (roster && roster.length > 0) {
-        setStudents(roster);
-        setAttendance((prev) => {
-          const initialAtt = { ...prev };
-          roster.forEach((s) => {
-            if (!initialAtt[s.roll]) initialAtt[s.roll] = "present";
-          });
-          return initialAtt;
-        });
-      }
-
-      // Load sessions history from backend
-      const sessions = await fetchSessions();
-      setHistorySessions(sessions);
-
-      // Load custom faculty contacts from backend
-      try {
-        const customFaculty = await fetchFacultyContacts();
-        if (Array.isArray(customFaculty)) {
-          setFacultyContacts(customFaculty);
-          localStorage.setItem("faculty_whatsapp_contacts_v3", JSON.stringify(customFaculty));
-        }
-      } catch (err) {
-        console.warn("Could not fetch faculty contacts from backend:", err);
-      }
-
-      showToast(`Ready: ${INITIAL_STUDENTS.length} students loaded from Section 1 roster`, "info");
+    const secSessions =
+      newSection !== "ALL"
+        ? getDynamicSessionsForDate(timetable, date, newSection)
+        : getDynamicSessionsForDate(timetable, date, "all");
+    if (secSessions.length > 0) {
+      const cleanNum = parseInt(String(period || "1").split(/[^0-9]/)[0], 10);
+      const matchIdx = cleanNum >= 1 && cleanNum <= secSessions.length ? cleanNum - 1 : 0;
+      const matched = secSessions[matchIdx];
+      setSelectedTimetableId(matched.id);
+      setPeriod(String(matchIdx + 1));
+      setSubject(stripSubjectSessionType(matched.subject));
+      setStartTime(matched.startTime || "");
+      setEndTime(matched.endTime || "");
+      setClassroom(matched.classroom || "");
+    } else {
+      setSelectedTimetableId("");
     }
-    loadData();
-  }, []);
 
-  // Audio synthesizer toggle
+    showToast(`Loaded ${targetRoster.length} student(s) for ${newSection}`, "info");
+  };
+
+  const handleSelectSlotFromModalOrView = (entry) => {
+    const alignedDate = getDateForWeekday(date, entry.day);
+    setDate(alignedDate);
+    applyTimetableEntry(entry, allStudents, false, null, timetable);
+    setActiveTab("dashboard");
+  };
+
   const handleToggleSound = () => {
     const nextState = sound.toggle();
     setSoundEnabled(nextState);
     showToast(nextState ? "Audio Synthesizer ON" : "Audio Synthesizer OFF", "info");
   };
 
-  // Toggle individual student attendance
   const handleToggleStudent = (roll) => {
     setAttendance((prev) => {
       const current = prev[roll] || "present";
       const next = current === "present" ? "absent" : "present";
-      if (next === "absent") {
-        sound.playUncheck();
-      } else {
-        sound.playCheck();
-      }
+      if (next === "absent") sound.playUncheck();
+      else sound.playCheck();
       return { ...prev, [roll]: next };
     });
   };
 
-  // Bulk actions
   const handleMarkAll = (status) => {
     const updated = {};
-    students.forEach((s) => {
+    dashboardStudents.forEach((s) => {
       updated[s.roll] = status;
     });
     setAttendance(updated);
@@ -316,8 +647,8 @@ export default function App() {
 
     showToast(
       status === "present"
-        ? "Marked all students as Present (All Unticked)"
-        : "Marked all students as Absent (All Ticked)",
+        ? `Marked all ${dashboardStudents.length} students Present`
+        : `Marked all ${dashboardStudents.length} students Absent`,
       status === "present" ? "success" : "warning"
     );
   };
@@ -325,7 +656,7 @@ export default function App() {
   const handleInvert = () => {
     setAttendance((prev) => {
       const inverted = {};
-      students.forEach((s) => {
+      dashboardStudents.forEach((s) => {
         inverted[s.roll] = prev[s.roll] === "absent" ? "present" : "absent";
       });
       return inverted;
@@ -338,7 +669,6 @@ export default function App() {
     handleMarkAll("present");
   };
 
-  // Rapid roll key-in absent apply (modal)
   const handleApplyAbsentKeys = (absentRolls) => {
     setAttendance((prev) => {
       const updated = { ...prev };
@@ -351,10 +681,6 @@ export default function App() {
     showToast(`Marked ${absentRolls.length} roll number(s) as Absent`, "warning");
   };
 
-  // Quick roll search/key-in from the sticky bottom bar
-  const [stickyInput, setStickyInput] = useState("");
-  const stickyInputRef = useRef(null);
-
   const handleStickyRollSubmit = (e) => {
     e.preventDefault();
     const query = stickyInput.trim().toUpperCase();
@@ -364,7 +690,7 @@ export default function App() {
     const matchedStudents = [];
 
     tokens.forEach((tok) => {
-      const matched = students.find((s, idx) => {
+      const matched = dashboardStudents.find((s, idx) => {
         const roll = s.roll.toUpperCase();
         const seq = String(idx + 1);
         return roll === tok || roll.endsWith(tok) || roll.includes(tok) || seq === tok;
@@ -398,135 +724,211 @@ export default function App() {
       setStickyInput("");
       if (stickyInputRef.current) stickyInputRef.current.focus();
     } else {
-      showToast(`No student found matching "${query}"`, "warning");
+      showToast(`No student found matching "${query}" in ${section}`, "warning");
     }
   };
 
-  // Submit attendance, save to backend, and send absent numbers to selected WhatsApp number
-  const handleSubmitAttendance = async () => {
-    setIsSubmitted(true);
-    sound.playSuccess();
+  const submitAttendancePayload = async (overrideSessionId = null) => {
+    if (dashboardStudents.length === 0) {
+      showToast("No students loaded for the selected section.", "warning");
+      return;
+    }
 
-    const presentStudents = students.filter((s) => attendance[s.roll] === "present");
-    const absentStudents = students.filter((s) => attendance[s.roll] === "absent");
+    const presentStudents = dashboardStudents.filter((s) => attendance[s.roll] === "present");
+    const absentStudents = dashboardStudents.filter((s) => attendance[s.roll] === "absent");
     const presentCount = presentStudents.length;
     const absentCount = absentStudents.length;
-    const percentage = students.length > 0 ? ((presentCount / students.length) * 100).toFixed(1) : "0.0";
+    const percentage =
+      dashboardStudents.length > 0
+        ? ((presentCount / dashboardStudents.length) * 100).toFixed(1)
+        : "0.0";
+
+    const sessionIdToUse = overrideSessionId || activeSessionId || `session_${Date.now()}`;
 
     const sessionPayload = {
-      id: `session_${Date.now()}`,
+      id: sessionIdToUse,
       date,
       period,
+      startTime,
+      endTime,
+      classroom,
+      timetableEntryId: selectedTimetableId || null,
       subject,
       section,
       facultyName: activeFaculty.name,
       facultyPhone: activeFaculty.phone,
-      total: students.length,
+      total: dashboardStudents.length,
       presentCount,
       absentCount,
       percentage,
-      absentRolls: absentStudents.map((s) => ({ roll: s.roll, name: s.name })),
-      presentRolls: presentStudents.map((s) => ({ roll: s.roll, name: s.name })),
+      absentRolls: absentStudents.map((s) => ({
+        roll: s.roll,
+        name: s.name,
+        section: s.section
+      })),
+      presentRolls: presentStudents.map((s) => ({
+        roll: s.roll,
+        name: s.name,
+        section: s.section
+      })),
       attendance,
       timestamp: new Date().toISOString()
     };
 
-    // Save to Express backend
-    const res = await saveSession(sessionPayload);
-    if (res.data) {
-      setHistorySessions((prev) => [res.data, ...prev.filter((s) => s.id !== res.data.id)]);
-    }
+    try {
+      const res = await saveSession(sessionPayload);
+      const saved = res.data || sessionPayload;
+      setActiveSessionId(saved.id);
+      setIsSubmitted(true);
+      sound.playSuccess();
 
-    // Check if auto-send to WhatsApp is enabled
-    if (autoSendWhatsApp && activeFaculty.phone) {
-      const waMessage = generateWhatsAppMessage({
-        date,
-        period,
-        section,
-        subject,
-        facultyName: activeFaculty.name,
-        total: students.length,
-        presentCount,
-        absentCount,
-        absentStudents
-      });
+      setHistorySessions((prev) => [saved, ...prev.filter((s) => s.id !== saved.id)]);
 
-      const { cleanNumber, opened } = openWhatsAppChat({
-        phone: activeFaculty.phone,
-        message: waMessage
-      });
+      if (autoSendWhatsApp && activeFaculty.phone) {
+        const waMessage = generateWhatsAppMessage({
+          date,
+          period,
+          section,
+          subject,
+          facultyName: activeFaculty.name,
+          total: dashboardStudents.length,
+          presentCount,
+          absentCount,
+          absentStudents
+        });
 
-      if (opened) {
-        showToast(
-          `Attendance Submitted! Opening WhatsApp to send absent numbers to ${activeFaculty.name} (+${cleanNumber})...`,
-          "success"
-        );
+        const { cleanNumber, opened } = openWhatsAppChat({
+          phone: activeFaculty.phone,
+          message: waMessage
+        });
+
+        if (opened) {
+          showToast(
+            `Attendance Saved! Opening WhatsApp for ${activeFaculty.name} (+${cleanNumber})...`,
+            "success"
+          );
+        } else {
+          showToast(
+            `Attendance Saved! (Click 'Send to WhatsApp' in summary below)`,
+            "info"
+          );
+        }
       } else {
         showToast(
-          `Attendance Submitted! (Popup blocked: Click 'Send to WhatsApp' in summary below)`,
-          "info"
+          `Attendance Saved! ${presentCount} Present, ${absentCount} Absent (${percentage}%)`,
+          "success"
         );
       }
-    } else {
-      showToast(
-        `Attendance Submitted! ${presentCount} Present, ${absentCount} Absent (${percentage}%)`,
-        "success"
-      );
-    }
 
-    // Scroll smoothly to summary
-    setTimeout(() => {
-      if (summaryRef.current) {
-        summaryRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => {
+        if (summaryRef.current) {
+          summaryRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+    } catch (err) {
+      if (err.status === 409 && err.payload?.duplicate) {
+        setDuplicateConfirm({
+          existingId: err.payload.existingId,
+          message: err.message
+        });
+      } else {
+        showToast(err.message || "Failed to save attendance session.", "danger");
       }
-    }, 100);
+    }
   };
 
-  // Restore a previous session from history
-  const handleLoadSession = (session) => {
-    if (session.date) setDate(session.date);
-    if (session.period) setPeriod(session.period);
-    if (session.subject) setSubject(session.subject);
-    if (session.section) setSection(session.section);
-    if (session.facultyPhone) {
-      const match = facultyContacts.find((c) => c.phone === session.facultyPhone);
+  const handleLoadSession = (sessionItem) => {
+    if (sessionItem.date) setDate(sessionItem.date);
+    if (sessionItem.period) setPeriod(sessionItem.period);
+    setStartTime(sessionItem.startTime || "");
+    setEndTime(sessionItem.endTime || "");
+    setClassroom(sessionItem.classroom || "");
+    setSelectedTimetableId(sessionItem.timetableEntryId || "");
+    if (sessionItem.subject) setSubject(sessionItem.subject);
+    if (sessionItem.section) setSection(sessionItem.section);
+
+    if (sessionItem.facultyPhone) {
+      const match = facultyContacts.find((c) => c.phone === sessionItem.facultyPhone);
       if (match) {
         setSelectedFacultyId(match.id);
       } else {
         setSelectedFacultyId("custom");
-        setCustomFacultyPhone(session.facultyPhone);
+        setCustomFacultyPhone(sessionItem.facultyPhone);
       }
     }
 
-    if (session.attendance) {
-      setAttendance(session.attendance);
-    } else if (session.absentRolls) {
-      const restored = {};
-      students.forEach((s) => {
-        restored[s.roll] = "present";
-      });
-      session.absentRolls.forEach((item) => {
+    // Reconstruct historical snapshot roster so changes to student DB never corrupt old sessions
+    const snapshotMap = new Map();
+    (sessionItem.presentRolls || []).forEach((s) => {
+      if (s && s.roll) {
+        snapshotMap.set(s.roll, {
+          id: s.roll,
+          roll: s.roll,
+          name: s.name || s.roll,
+          section: s.section || sessionItem.section || ""
+        });
+      }
+    });
+    (sessionItem.absentRolls || []).forEach((s) => {
+      const roll = s?.roll || s;
+      if (roll) {
+        snapshotMap.set(roll, {
+          id: roll,
+          roll,
+          name: s?.name || roll,
+          section: s?.section || sessionItem.section || ""
+        });
+      }
+    });
+
+    const snapshotList = Array.from(snapshotMap.values());
+    if (snapshotList.length > 0) {
+      setLoadedSnapshotStudents(snapshotList);
+    } else {
+      setLoadedSnapshotStudents(null);
+    }
+
+    if (sessionItem.attendance) {
+      setAttendance(sessionItem.attendance);
+    } else if (sessionItem.absentRolls) {
+      const restored = buildPresentAttendanceMap(snapshotList);
+      sessionItem.absentRolls.forEach((item) => {
         const roll = item.roll || item;
         restored[roll] = "absent";
       });
       setAttendance(restored);
     }
 
+    setActiveSessionId(sessionItem.id);
     setIsSubmitted(true);
-    setShowHistoryModal(false);
+    setActiveTab("dashboard");
     sound.playSuccess();
-    showToast(`Loaded session from ${session.date} (Period ${session.period})`, "info");
+    showToast(
+      `Loaded historical session: ${sessionItem.subject} (${sessionItem.date})`,
+      "info"
+    );
   };
 
-  // Delete session from history
   const handleDeleteSession = async (id) => {
     await deleteSession(id);
     setHistorySessions((prev) => prev.filter((s) => String(s.id) !== String(id)));
+    if (activeSessionId === id) {
+      setActiveSessionId(null);
+      setIsSubmitted(false);
+    }
     showToast("Session removed from records", "info");
   };
 
-  // Filter students
-  const filteredStudents = students.filter((s) => {
+  const handleClearHistory = async () => {
+    const res = await clearAllSessions(historySessions.map((s) => s.id));
+    setHistorySessions([]);
+    setActiveSessionId(null);
+    setIsSubmitted(false);
+    showToast(res?.message || "Cleared all attendance history.", "info");
+  };
+
+  // Dashboard filters
+  const filteredDashboardStudents = dashboardStudents.filter((s) => {
     const status = attendance[s.roll] || "present";
     if (filterMode === "present" && status !== "present") return false;
     if (filterMode === "absent" && status !== "absent") return false;
@@ -542,176 +944,288 @@ export default function App() {
   });
 
   const counts = {
-    total: students.length,
-    present: students.filter((s) => attendance[s.roll] === "present").length,
-    absent: students.filter((s) => attendance[s.roll] === "absent").length
+    total: dashboardStudents.length,
+    present: dashboardStudents.filter((s) => attendance[s.roll] === "present").length,
+    absent: dashboardStudents.filter((s) => attendance[s.roll] === "absent").length
   };
+
+  if (isInitialLoading) {
+    return (
+      <div className="app-container">
+        <div className="setup-entry-wrapper">
+          <div className="setup-entry-card" style={{ textAlign: "center", padding: "3rem 2rem" }}>
+            <div className="brand-logo" style={{ margin: "0 auto 1rem auto" }}>AP</div>
+            <h2 style={{ margin: 0 }}>Loading Attendance Portal...</h2>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (needsFirstTimeSetup) {
+    return (
+      <div className="app-container">
+        <Toast toasts={toasts} onDismiss={dismissToast} />
+        <SetupEntryPage onSetupComplete={handleSetupComplete} onShowToast={showToast} />
+      </div>
+    );
+  }
 
   return (
     <div className="app-container">
-      {/* Toast Notifications */}
       <Toast toasts={toasts} onDismiss={dismissToast} />
 
-      {/* Header */}
       <Header
+        activeTab={activeTab}
+        onChangeTab={setActiveTab}
         soundEnabled={soundEnabled}
         onToggleSound={handleToggleSound}
-        onOpenTimetable={() => setShowTimetableModal(true)}
-        onOpenHistory={() => setShowHistoryModal(true)}
-        historyCount={historySessions.length}
-        onSubmit={handleSubmitAttendance}
+        onSubmit={() => submitAttendancePayload(null)}
         isSubmitted={isSubmitted}
-        studentCount={students.length}
+        activeSection={section}
+        dashboardStudentCount={dashboardStudents.length}
+        totalStudentCount={allStudents.length}
+        timetableCount={timetable.length}
+        sectionsCount={availableSections.length}
+        historyCount={historySessions.length}
         settings={settings}
+        canInstallApp={Boolean(installPrompt)}
+        onInstallApp={handleInstallApp}
       />
 
-      {/* Faculty Session Controls Bar */}
-      <SessionBar
-        date={date}
-        onChangeDate={handleDateChange}
-        period={period}
-        onChangePeriod={handlePeriodChange}
-        subject={subject}
-        onChangeSubject={handleChangeSubject}
-        onOpenTimetable={() => setShowTimetableModal(true)}
-        facultyContacts={facultyContacts}
-        selectedFacultyId={selectedFacultyId}
-        onChangeFacultyId={handleSelectFacultyId}
-        customFacultyPhone={customFacultyPhone}
-        onChangeCustomFacultyPhone={handleChangeCustomPhone}
-        onOpenManageFaculty={() => setShowFacultyModal(true)}
-        autoSendWhatsApp={autoSendWhatsApp}
-        onToggleAutoSendWhatsApp={handleToggleAutoSend}
-        onMarkAll={handleMarkAll}
-        onInvert={handleInvert}
-        onClearAll={handleClearAll}
-      />
+      {activeTab === "dashboard" && (
+        <>
+          {loadedSnapshotStudents && (
+            <div className="alert-banner alert-info" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
+              <span>
+                📜 Viewing preserved historical snapshot for <strong>{subject}</strong> ({section}) on{" "}
+                <strong>{date}</strong>. Editing will update this record.
+              </span>
+              <button
+                type="button"
+                className="btn btn-xs btn-secondary"
+                onClick={() => {
+                  setLoadedSnapshotStudents(null);
+                  setActiveSessionId(null);
+                  setIsSubmitted(false);
+                }}
+              >
+                Return to Live Roster
+              </button>
+            </div>
+          )}
 
-      {/* Toolbar: Search, Filters, View Modes, Key-In */}
-      <Toolbar
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        filterMode={filterMode}
-        onFilterChange={setFilterMode}
-        viewMode={viewMode}
-        onViewChange={setViewMode}
-        counts={counts}
-        onOpenQuickKey={() => setShowQuickKeyModal(true)}
-      />
+          <SessionBar
+            date={date}
+            onChangeDate={handleDateChange}
+            timetable={timetable}
+            selectedTimetableId={selectedTimetableId}
+            onSelectPeriod={handleSelectPeriod}
+            period={period}
+            startTime={startTime}
+            endTime={endTime}
+            classroom={classroom}
+            subject={subject}
+            onChangeSubject={(val) => {
+              setSubject(val);
+              setIsSubmitted(false);
+            }}
+            section={section}
+            onChangeSection={handleChangeSection}
+            availableSections={availableSections}
+            studentCount={dashboardStudents.length}
+            onOpenTimetable={() => setShowTimetableModal(true)}
+            facultyContacts={facultyContacts}
+            selectedFacultyId={selectedFacultyId}
+            onChangeFacultyId={handleSelectFacultyId}
+            customFacultyPhone={customFacultyPhone}
+            onChangeCustomFacultyPhone={handleChangeCustomPhone}
+            onOpenManageFaculty={() => setShowFacultyModal(true)}
+            autoSendWhatsApp={autoSendWhatsApp}
+            onToggleAutoSendWhatsApp={handleToggleAutoSend}
+            onMarkAll={handleMarkAll}
+            onInvert={handleInvert}
+            onClearAll={handleClearAll}
+          />
 
-      {/* University Matrix / Cards / Table Roster */}
-      <main className="roster-view-container" id="studentViewContainer">
-        {viewMode === "matrix" && (
-          <MatrixView
-            students={filteredStudents}
-            attendance={attendance}
-            onToggleStudent={handleToggleStudent}
+          <Toolbar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            filterMode={filterMode}
+            onFilterChange={setFilterMode}
+            viewMode={viewMode}
+            onViewChange={setViewMode}
+            counts={counts}
+            onOpenQuickKey={() => setShowQuickKeyModal(true)}
           />
-        )}
-        {viewMode === "cards" && (
-          <CardGridView
-            students={filteredStudents}
-            attendance={attendance}
-            onToggleStudent={handleToggleStudent}
-          />
-        )}
-        {viewMode === "table" && (
-          <TableView
-            students={filteredStudents}
-            attendance={attendance}
-            onToggleStudent={handleToggleStudent}
-          />
-        )}
-      </main>
 
-      {/* Post-Submission Analytics & WhatsApp Export Summary */}
-      {isSubmitted && (
-        <SubmissionSummary
-          summaryRef={summaryRef}
-          date={date}
-          period={period}
-          subject={subject}
-          section={section}
-          facultyName={activeFaculty.name}
-          facultyPhone={activeFaculty.phone}
-          students={students}
-          attendance={attendance}
-          onToggleStudent={handleToggleStudent}
-          onShowToast={showToast}
-        />
+          <main className="roster-view-container" id="studentViewContainer">
+            {viewMode === "matrix" && (
+              <MatrixView
+                students={filteredDashboardStudents}
+                attendance={attendance}
+                onToggleStudent={handleToggleStudent}
+              />
+            )}
+            {viewMode === "cards" && (
+              <CardGridView
+                students={filteredDashboardStudents}
+                attendance={attendance}
+                onToggleStudent={handleToggleStudent}
+              />
+            )}
+            {viewMode === "table" && (
+              <TableView
+                students={filteredDashboardStudents}
+                attendance={attendance}
+                onToggleStudent={handleToggleStudent}
+              />
+            )}
+          </main>
+
+          {isSubmitted && (
+            <SubmissionSummary
+              summaryRef={summaryRef}
+              date={date}
+              period={period}
+              subject={subject}
+              section={section}
+              facultyName={activeFaculty.name}
+              facultyPhone={activeFaculty.phone}
+              students={dashboardStudents}
+              attendance={attendance}
+              onToggleStudent={handleToggleStudent}
+              onShowToast={showToast}
+            />
+          )}
+
+          {/* Sticky Bottom Bar */}
+          <div className="sticky-action-bar">
+            <div className="sticky-action-inner">
+              <div className="sticky-info">
+                <span>
+                  Present: <strong className="text-success">{counts.present}</strong>
+                </span>
+                <span className="divider">|</span>
+                <span>
+                  Absent: <strong className="text-danger">{counts.absent}</strong>
+                </span>
+                {activeFaculty.phone && (
+                  <span className="sticky-target-faculty">
+                    &bull; WhatsApp: <strong>{activeFaculty.phone}</strong>
+                  </span>
+                )}
+              </div>
+
+              <form className="sticky-quick-input-form" onSubmit={handleStickyRollSubmit}>
+                <div className="sticky-input-wrapper">
+                  <span className="sticky-input-icon" aria-hidden="true">⚡</span>
+                  <input
+                    ref={stickyInputRef}
+                    type="text"
+                    className="sticky-roll-input"
+                    placeholder="Enter roll or number (e.g. 35, 54, 4035) & press Enter to toggle..."
+                    value={stickyInput}
+                    onChange={(e) => setStickyInput(e.target.value)}
+                    aria-label="Enter student roll number or suffix to toggle attendance"
+                  />
+                  {stickyInput && (
+                    <button
+                      type="button"
+                      className="sticky-input-clear"
+                      onClick={() => {
+                        setStickyInput("");
+                        if (stickyInputRef.current) stickyInputRef.current.focus();
+                      }}
+                      title="Clear input"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+              </form>
+
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => submitAttendancePayload(null)}
+                style={{ minWidth: "160px" }}
+              >
+                {isSubmitted ? "Update Submission" : "Submit Attendance"}
+              </button>
+            </div>
+          </div>
+        </>
       )}
 
-      {/* Sticky Bottom Bar for instant Mobile / Tablet submission */}
-      <div className="sticky-action-bar">
-        <div className="sticky-action-inner">
-          <div className="sticky-info">
-            <span>
-              Present: <strong className="text-success">{counts.present}</strong>
-            </span>
-            <span className="divider">|</span>
-            <span>
-              Absent: <strong className="text-danger">{counts.absent}</strong>
-            </span>
-            {activeFaculty.phone && (
-              <span className="sticky-target-faculty">
-                &bull; WhatsApp: <strong>{activeFaculty.phone}</strong>
-              </span>
-            )}
-          </div>
+      {activeTab === "timetable" && (
+        <main>
+          <TimetableView
+            timetable={timetable}
+            availableSections={availableSections}
+            onTimetableUpdated={refreshTimetable}
+            onTakeAttendanceForSession={handleSelectSlotFromModalOrView}
+            uploadPresetSection={timetableUploadPresetSection}
+            onConsumeUploadPreset={() => setTimetableUploadPresetSection(null)}
+            onShowToast={showToast}
+          />
+        </main>
+      )}
 
-          {/* Quick Roll / Number Search Bar */}
-          <form className="sticky-quick-input-form" onSubmit={handleStickyRollSubmit}>
-            <div className="sticky-input-wrapper">
-              <span className="sticky-input-icon" aria-hidden="true">⚡</span>
-              <input
-                ref={stickyInputRef}
-                type="text"
-                className="sticky-roll-input"
-                placeholder="Enter roll or number (e.g. 35, 54, 4035) & press Enter to toggle tick..."
-                value={stickyInput}
-                onChange={(e) => setStickyInput(e.target.value)}
-                aria-label="Enter student roll number or suffix to toggle attendance"
-              />
-              {stickyInput && (
-                <button
-                  type="button"
-                  className="sticky-input-clear"
-                  onClick={() => {
-                    setStickyInput("");
-                    if (stickyInputRef.current) stickyInputRef.current.focus();
-                  }}
-                  title="Clear input"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-          </form>
+      {activeTab === "students" && (
+        <main>
+          <StudentsView
+            students={allStudents}
+            timetableSections={availableSections}
+            onStudentsUpdated={refreshStudents}
+            uploadPresetSection={studentUploadPresetSection}
+            onConsumeUploadPreset={() => setStudentUploadPresetSection(null)}
+            onShowToast={showToast}
+          />
+        </main>
+      )}
 
-          <button
-            className="btn btn-primary btn-sm"
-            onClick={handleSubmitAttendance}
-            style={{ minWidth: "160px" }}
-          >
-            {isSubmitted ? "Update Submission" : "Submit Attendance"}
-          </button>
-        </div>
-      </div>
+      {activeTab === "sections" && (
+        <main>
+          <SectionsView
+            sections={savedSections}
+            students={allStudents}
+            timetable={timetable}
+            onSectionsUpdated={refreshSections}
+            onSelectSectionForAttendance={(secName) => {
+              handleChangeSection(secName);
+              setActiveTab("dashboard");
+            }}
+            onUploadStudentsForSection={(secName) => {
+              setStudentUploadPresetSection(secName);
+              setActiveTab("students");
+            }}
+            onUploadTimetableForSection={(secName) => {
+              setTimetableUploadPresetSection(secName);
+              setActiveTab("timetable");
+            }}
+            onShowToast={showToast}
+          />
+        </main>
+      )}
 
-      {/* History Modal */}
-      <HistoryModal
-        isOpen={showHistoryModal}
-        onClose={() => setShowHistoryModal(false)}
-        sessions={historySessions}
-        onLoadSession={handleLoadSession}
-        onDeleteSession={handleDeleteSession}
-      />
+      {activeTab === "history" && (
+        <main>
+          <HistoryView
+            sessions={historySessions}
+            onLoadSession={handleLoadSession}
+            onDeleteSession={handleDeleteSession}
+            onClearHistory={handleClearHistory}
+            onShowToast={showToast}
+          />
+        </main>
+      )}
 
       {/* Quick Roll Key-In Modal */}
       <QuickKeyModal
         isOpen={showQuickKeyModal}
         onClose={() => setShowQuickKeyModal(false)}
-        students={students}
+        students={dashboardStudents}
         onApplyAbsentKeys={handleApplyAbsentKeys}
       />
 
@@ -725,13 +1239,33 @@ export default function App() {
         onSelectFaculty={handleSelectFacultyId}
       />
 
-      {/* Section 1 Weekly Timetable Modal */}
+      {/* Live Weekly Timetable Quick Picker Modal */}
       <TimetableModal
         isOpen={showTimetableModal}
         onClose={() => setShowTimetableModal(false)}
+        timetable={timetable}
         currentDate={date}
-        currentPeriod={period}
-        onSelectSlot={handleSelectTimetableSlot}
+        selectedTimetableId={selectedTimetableId}
+        onSelectSlot={handleSelectSlotFromModalOrView}
+        onOpenTimetableManager={() => setActiveTab("timetable")}
+      />
+
+      {/* Duplicate Session Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={Boolean(duplicateConfirm)}
+        title="Attendance Already Recorded"
+        message={duplicateConfirm?.message || ""}
+        details="To prevent duplicate records for the same class session, you can update the existing attendance record instead."
+        confirmLabel="Update Existing Record"
+        confirmVariant="warning"
+        onConfirm={async () => {
+          const id = duplicateConfirm?.existingId;
+          setDuplicateConfirm(null);
+          if (id) {
+            await submitAttendancePayload(id);
+          }
+        }}
+        onCancel={() => setDuplicateConfirm(null)}
       />
     </div>
   );

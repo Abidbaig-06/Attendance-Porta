@@ -18,7 +18,11 @@ export function sanitizePhoneNumber(phone) {
 
 export function getSubjectShortForm(subject) {
   if (!subject) return "";
-  const s = String(subject).trim();
+  // Strip session-type tags like (P) Practical, (L) Lesson, (T) Tutorial
+  const s = String(subject)
+    .replace(/\s*\(\s*[PLT]\s*\)\s*/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const upper = s.toUpperCase();
 
   // Explicit mappings from Section 1 timetable
@@ -34,11 +38,11 @@ export function getSubjectShortForm(subject) {
   if (upper.includes("LIB")) return "LIB";
   if (upper.includes("MINOR")) return "MINORS";
 
-  // If there's an acronym inside parentheses, extract it (e.g. "Subject Name (SUB)")
+  // If there's a multi-letter acronym inside parentheses, extract it (e.g. "Subject Name (SUB)")
   const parenMatch = s.match(/\(([^)]+)\)/);
   if (parenMatch && parenMatch[1]) {
     const inside = parenMatch[1].split(/[-–\s]/)[0];
-    if (inside.length <= 6) return inside;
+    if (inside.length >= 2 && inside.length <= 6) return inside;
   }
 
   // If already short, keep it

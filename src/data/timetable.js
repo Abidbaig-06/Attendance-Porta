@@ -360,3 +360,37 @@ export function getScheduledClass(dateStr, periodStr) {
   };
 }
 
+/**
+ * Returns day name (e.g. "Monday") safely from YYYY-MM-DD in local time.
+ */
+export function getDayNameFromDate(dateStr) {
+  if (!dateStr) return "Monday";
+  const parts = String(dateStr).split("-");
+  const dateObj =
+    parts.length === 3
+      ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+      : new Date(dateStr);
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  return days[dateObj.getDay()] || "Monday";
+}
+
+/**
+ * Given live timetable entries and a YYYY-MM-DD date string, returns sorted sessions for that day.
+ */
+export function getDynamicSessionsForDate(timetableEntries = [], dateStr, sectionFilter = "all") {
+  const dayName = getDayNameFromDate(dateStr);
+  return timetableEntries
+    .filter((entry) => {
+      if (entry.day !== dayName) return false;
+      if (sectionFilter && sectionFilter !== "all") {
+        return (
+          String(entry.section || "").trim().toLowerCase() ===
+          String(sectionFilter).trim().toLowerCase()
+        );
+      }
+      return true;
+    })
+    .sort((a, b) => String(a.startTime || "").localeCompare(String(b.startTime || "")));
+}
+
+
