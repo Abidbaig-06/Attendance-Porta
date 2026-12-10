@@ -1,76 +1,51 @@
-# 🎓 Faculty Attendance Portal — Full-Stack (React + Vite + Express)
+# 🎓 Faculty Attendance Portal (Installable Web & Desktop App)
 
-A high-performance, modern web application designed for university faculty to conduct, record, and analyze student attendance with rapid roll-call workflows, instant acoustic feedback, and persistent backend storage.
+A modern, customizable **Faculty Attendance, Timetable, Sections & Student Management Portal** built with React, Vite, Express, and SheetJS (`xlsx`).
 
----
-
-## ⚡ Tech Stack & Architecture
-
-- **Frontend**: [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Backend**: [Node.js](https://nodejs.org/) + [Express.js](https://expressjs.com/) REST API
-- **Audio Feedback**: Web Audio Synthesizer (sine & triangle oscillator tones)
-- **Styling**: Vanilla CSS Design System with Glassmorphism, smooth animations & dark/light accents
-- **Storage**: Persistent JSON database (`server/data/students.json` & `server/data/sessions.json`) with client-side `localStorage` resilience fallback
+Every visitor starts with a **clean empty setup screen** and stores their own sections, students, timetable, and attendance history privately on their own device.
 
 ---
 
-## 🚀 Getting Started
+## 💻 Install as a Desktop App (App-Like Experience)
 
-### 1. Install Dependencies
+> **Note:** GitHub only displays the repository files and this guide. To install it as a Desktop App, open the **live hosted site** in **Google Chrome** or **Microsoft Edge**:
+
+### Option A: Publish Live with GitHub Pages (Included Workflow)
+1. In this GitHub repository, open **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Wait ~1 minute for the **Deploy Attendance Portal to GitHub Pages** workflow to finish, then open:
+   **`https://abidbaig-06.github.io/Attendance-Porta/`**
+4. In Chrome or Edge, click the **Install** icon in the address bar (or click **`⬇️ Install App`** in the portal header) to add it to your Desktop / Start Menu as a standalone app.
+
+### Option B: Deploy Live with Vercel
+1. Go to [vercel.com/new](https://vercel.com/new) and import `Abidbaig-06/Attendance-Porta`.
+2. Click **Deploy** (`vercel.json` is pre-configured).
+3. Open your live `.vercel.app` URL in Chrome or Edge and click **Install App** in the address bar or header.
+
+---
+
+## ✨ Key Features
+
+- **3-Step First-Time Setup Entry Page**:
+  1. Add your **Section Number**
+  2. Upload your **Students Excel Sheet** (`.xlsx`, `.xls`, `.csv`)
+  3. Upload your **Timetable Excel Sheet** (auto-detects weekly grid schedules & flat sheets, strips `(P)/(L)/(T)` markers)
+- **Sections Management**: Add multiple sections, upload student/timetable sheets per section, or delete sections cleanly (deleting the last section resets to the Entry Page).
+- **Attendance Dashboard**: 6-column Matrix, Cards, and Table views with Period-synced subject selection, Rapid Key-In Absent dialog, Donut attendance analytics, WhatsApp formatted report sharing, and Excel/CSV export.
+- **Attendance History**: Preserved historical session snapshots, Excel export, and Clear History option.
+- **Offline & Local Persistence**: Uses local browser storage (`localStorage` + Service Worker PWA cache) when hosted live or installed as a desktop app, and syncs with the Express JSON backend (`server/data/*.json`) when run locally.
+
+---
+
+## 🛠️ Run Locally on Your Computer
+
 ```bash
+# 1. Install dependencies
 npm install
-```
 
-### 2. Run Full-Stack Development Server
-Starts both the Express backend API (`http://localhost:5000`) and Vite frontend (`http://localhost:3000`) concurrently:
-```bash
+# 2. Run both Express backend (port 5000) and Vite frontend (port 3000)
 npm run dev
-```
 
-### 3. Build for Production
-```bash
+# 3. Build for production
 npm run build
 ```
-
----
-
-## 🧭 Application Features
-
-1. **6-Column Portal Matrix View**:
-   - Matches university faculty portal layout.
-   - **Tick = Absent** convention: clicking any student marks them absent with clear visual differentiation.
-2. **Multiple View Modes**:
-   - **▦ Matrix**: High-speed grid with sequential `#index` and roll numbers.
-   - **📇 Cards**: Visual student card view with avatar initials.
-   - **📋 Table**: Tabular layout with direct action buttons.
-3. **Real-Time Analytics & Donut Gauge**:
-   - Dynamic SVG donut meter calculating exact attendance percentage.
-   - Instant metrics for Total Strength, Present, and Absent.
-4. **Post-Submission Summary**:
-   - Clickable absentee chips with roll numbers and student names.
-   - Expandable present student roster drawer.
-   - Instant **Copy for WhatsApp** formatted report.
-   - Instant **Download CSV / Excel** export.
-5. **Rapid Key-In Absent Dialog**:
-   - Type or paste space/comma-separated roll numbers or last 2–4 digits (e.g. `35, 54, 62`) to immediately mark them absent.
-6. **Session History & Persistence**:
-   - View, restore, and delete previously conducted attendance sessions.
-   - Sessions sync with the Express backend REST API.
-7. **Web Audio Synthesizer**:
-   - Sine wave click tones on check/uncheck and success melody upon submission.
-   - Sound toggle button (`🔊 Sound ON` / `🔇 Sound OFF`).
-
----
-
-## 🔌 Backend API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` | Service health status and uptime |
-| `GET` | `/api/students` | Get all 70 students or filter by `?section=` or `?search=` |
-| `POST` | `/api/students` | Add or update student details |
-| `GET` | `/api/sessions` | Retrieve all saved attendance sessions |
-| `GET` | `/api/sessions/:id` | Get single session details |
-| `POST` | `/api/sessions` | Save a new attendance submission |
-| `DELETE` | `/api/sessions/:id` | Delete an attendance session |
-| `GET` | `/api/stats/overview`| Aggregate portal analytics |

@@ -7,7 +7,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
     if (window.location.protocol === "https:" || isLocal) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
   });
 }
