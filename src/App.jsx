@@ -30,7 +30,7 @@ import {
 import { DEFAULT_SETTINGS } from "../data.js";
 import { generateWhatsAppMessage, openWhatsAppChat } from "./utils/whatsapp";
 import { getDayNameFromDate, getDynamicSessionsForDate } from "./data/timetable";
-import { VALID_DAYS, stripSubjectSessionType } from "./utils/excel";
+import { VALID_DAYS, stripSubjectSessionType, sortStudentsByRoll } from "./utils/excel";
 
 function getTodayDateString() {
   const now = new Date();
@@ -200,17 +200,19 @@ export default function App() {
     return Array.from(seen.values()).sort((a, b) => a.localeCompare(b));
   }, [savedSections, allStudents, timetable]);
 
-  // Active students shown on the Attendance Dashboard
+  // Active students shown on the Attendance Dashboard (ascending: numbers first, then alphabets)
   const dashboardStudents = useMemo(() => {
     if (loadedSnapshotStudents) {
-      return loadedSnapshotStudents;
+      return sortStudentsByRoll(loadedSnapshotStudents);
     }
     if (!section || section === "ALL") {
-      return allStudents;
+      return sortStudentsByRoll(allStudents);
     }
     const targetLower = section.trim().toLowerCase();
-    return allStudents.filter(
-      (s) => s.section && s.section.trim().toLowerCase() === targetLower
+    return sortStudentsByRoll(
+      allStudents.filter(
+        (s) => s.section && s.section.trim().toLowerCase() === targetLower
+      )
     );
   }, [allStudents, section, loadedSnapshotStudents]);
 

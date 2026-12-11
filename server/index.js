@@ -118,6 +118,17 @@ function normalizeSection(section) {
   return String(section || "").trim().replace(/\s+/g, " ");
 }
 
+function compareRollNumbers(rollA, rollB) {
+  const a = normalizeRoll(rollA);
+  const b = normalizeRoll(rollB);
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
+function sortStudentsByRoll(students = []) {
+  return [...students].sort((a, b) => compareRollNumbers(a?.roll, b?.roll));
+}
+
 function getUniqueSections(items) {
   const seen = new Map();
   items.forEach((item) => {
@@ -260,7 +271,7 @@ app.get("/api/settings", (req, res) => {
 
 // 2. Students roster endpoints
 app.get("/api/students", (req, res) => {
-  const allStudents = readJSON(STUDENTS_FILE, []);
+  const allStudents = sortStudentsByRoll(readJSON(STUDENTS_FILE, []));
   const sections = getUniqueSections(allStudents);
   let students = [...allStudents];
   const { section, search } = req.query;
@@ -293,7 +304,7 @@ app.get("/api/students", (req, res) => {
 
 app.get("/api/students/section/:section", (req, res) => {
   const targetSection = normalizeSection(decodeURIComponent(req.params.section || ""));
-  const allStudents = readJSON(STUDENTS_FILE, []);
+  const allStudents = sortStudentsByRoll(readJSON(STUDENTS_FILE, []));
   const filtered = allStudents.filter(
     (s) => s.section && normalizeSection(s.section).toLowerCase() === targetSection.toLowerCase()
   );
@@ -341,7 +352,7 @@ app.post("/api/students", (req, res) => {
     students.push(studentObj);
   }
 
-  writeJSON(STUDENTS_FILE, students);
+  writeJSON(STUDENTS_FILE, sortStudentsByRoll(students));
   res.status(existingIndex >= 0 ? 200 : 201).json({
     success: true,
     message: existingIndex >= 0 ? "Student updated successfully" : "Student added successfully",
@@ -388,7 +399,7 @@ app.put("/api/students/:id", (req, res) => {
     section
   };
   students[targetIndex] = updated;
-  writeJSON(STUDENTS_FILE, students);
+  writeJSON(STUDENTS_FILE, sortStudentsByRoll(students));
 
   res.json({
     success: true,
@@ -609,6 +620,7 @@ app.post("/api/students/import", (req, res) => {
     });
   }
 
+  finalStudents = sortStudentsByRoll(finalStudents);
   writeJSON(STUDENTS_FILE, finalStudents);
 
   res.json({

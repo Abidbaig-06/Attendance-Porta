@@ -29,6 +29,21 @@ export function sanitizeFilenamePart(value) {
     .replace(/^_+|_+$/g, "") || "Export";
 }
 
+/**
+ * Compares roll numbers in strict ascending ASCII order so digits ('0'-'9')
+ * always precede alphabets ('A'-'Z') at every character position.
+ */
+export function compareRollNumbers(rollA, rollB) {
+  const a = String(rollA || "").trim().toUpperCase();
+  const b = String(rollB || "").trim().toUpperCase();
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
+export function sortStudentsByRoll(students = []) {
+  return [...students].sort((a, b) => compareRollNumbers(a?.roll, b?.roll));
+}
+
 export function getSubjectColor(subject, explicitColor) {
   if (explicitColor && /^#[0-9A-Fa-f]{6}$/.test(explicitColor)) return explicitColor;
   const str = String(subject || "");

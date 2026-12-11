@@ -2,6 +2,7 @@ import seedStudents from "../../server/data/students.json";
 import seedTimetable from "../../server/data/timetable.json";
 import seedSections from "../../server/data/sections.json";
 import seedFaculty from "../../server/data/faculty.json";
+import { sortStudentsByRoll } from "../utils/excel.js";
 
 const KEYS = {
   STUDENTS: "portal_students_v1",
@@ -273,7 +274,7 @@ export const syncLocalMirrors = {
 export const localStore = {
   // Students
   fetchStudents(params = {}) {
-    let list = readList(KEYS.STUDENTS);
+    let list = sortStudentsByRoll(readList(KEYS.STUDENTS));
     if (params.section && params.section.toLowerCase() !== "all") {
       const target = normalizeSection(params.section).toLowerCase();
       list = list.filter((s) => normalizeSection(s.section).toLowerCase() === target);
@@ -292,8 +293,10 @@ export const localStore = {
 
   fetchStudentsBySection(section) {
     const target = normalizeSection(section).toLowerCase();
-    return readList(KEYS.STUDENTS).filter(
-      (s) => s.section && normalizeSection(s.section).toLowerCase() === target
+    return sortStudentsByRoll(
+      readList(KEYS.STUDENTS).filter(
+        (s) => s.section && normalizeSection(s.section).toLowerCase() === target
+      )
     );
   },
 
@@ -315,7 +318,7 @@ export const localStore = {
     if (existingIdx >= 0) students[existingIdx] = obj;
     else students.push(obj);
 
-    writeList(KEYS.STUDENTS, students);
+    writeList(KEYS.STUDENTS, sortStudentsByRoll(students));
     return { success: true, message: "Student saved successfully", data: obj };
   },
 
@@ -340,7 +343,7 @@ export const localStore = {
 
     const updated = { id: roll, roll, name: name.toUpperCase(), section };
     students[idx] = updated;
-    writeList(KEYS.STUDENTS, students);
+    writeList(KEYS.STUDENTS, sortStudentsByRoll(students));
     return { success: true, message: "Student updated successfully", data: updated };
   },
 
@@ -489,6 +492,7 @@ export const localStore = {
       });
     }
 
+    finalStudents = sortStudentsByRoll(finalStudents);
     writeList(KEYS.STUDENTS, finalStudents);
     return {
       success: true,

@@ -4,7 +4,8 @@ import {
   parseSpreadsheetFile,
   detectStudentColumnMapping,
   validateStudentImportRows,
-  downloadStudentImportTemplate
+  downloadStudentImportTemplate,
+  compareRollNumbers
 } from "../../utils/excel";
 import {
   createStudent,
@@ -117,6 +118,9 @@ export default function StudentsView({
 
     const factor = sortConfig.direction === "ascending" ? 1 : -1;
     return [...filtered].sort((a, b) => {
+      if (sortConfig.key === "roll") {
+        return factor * compareRollNumbers(a.roll, b.roll);
+      }
       const valA = String(a[sortConfig.key] || "");
       const valB = String(b[sortConfig.key] || "");
       return factor * collator.compare(valA, valB);
