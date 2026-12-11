@@ -1,3 +1,8 @@
+import seedStudents from "../../server/data/students.json";
+import seedTimetable from "../../server/data/timetable.json";
+import seedSections from "../../server/data/sections.json";
+import seedFaculty from "../../server/data/faculty.json";
+
 const KEYS = {
   STUDENTS: "portal_students_v1",
   TIMETABLE: "portal_timetable_v1",
@@ -5,6 +10,60 @@ const KEYS = {
   SESSIONS: "att_history",
   FACULTY: "faculty_whatsapp_contacts_v3"
 };
+
+const SEED_SIG_KEY = "portal_seed_signature_v1";
+
+const DEFAULT_SEEDS = {
+  [KEYS.STUDENTS]: Array.isArray(seedStudents) ? seedStudents : [],
+  [KEYS.TIMETABLE]: Array.isArray(seedTimetable) ? seedTimetable : [],
+  [KEYS.SECTIONS]: Array.isArray(seedSections) ? seedSections : [],
+  [KEYS.FACULTY]: Array.isArray(seedFaculty) ? seedFaculty : [],
+  [KEYS.SESSIONS]: []
+};
+
+const SEED_SIGNATURE = JSON.stringify({
+  st: DEFAULT_SEEDS[KEYS.STUDENTS].length,
+  tt: DEFAULT_SEEDS[KEYS.TIMETABLE].length,
+  sc: DEFAULT_SEEDS[KEYS.SECTIONS].length,
+  fc: DEFAULT_SEEDS[KEYS.FACULTY].length,
+  stFirst: DEFAULT_SEEDS[KEYS.STUDENTS][0]?.roll || "",
+  ttFirst: DEFAULT_SEEDS[KEYS.TIMETABLE][0]?.id || "",
+  scFirst: DEFAULT_SEEDS[KEYS.SECTIONS][0]?.name || ""
+});
+
+let hasCheckedInitialSeed = false;
+
+function ensureSeededLocalStorage() {
+  if (hasCheckedInitialSeed || typeof window === "undefined") return;
+  hasCheckedInitialSeed = true;
+
+  try {
+    const prevSig = localStorage.getItem(SEED_SIG_KEY);
+    const sigChanged = prevSig !== SEED_SIGNATURE;
+
+    Object.entries(DEFAULT_SEEDS).forEach(([key, seedList]) => {
+      const raw = localStorage.getItem(key);
+      if (raw === null) {
+        localStorage.setItem(key, JSON.stringify(seedList));
+      } else if (sigChanged && seedList.length > 0) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 0) {
+            localStorage.setItem(key, JSON.stringify(seedList));
+          }
+        } catch {
+          localStorage.setItem(key, JSON.stringify(seedList));
+        }
+      }
+    });
+
+    if (sigChanged) {
+      localStorage.setItem(SEED_SIG_KEY, SEED_SIGNATURE);
+    }
+  } catch (err) {
+    console.warn("Unable to initialize default seed data in localStorage:", err);
+  }
+}
 
 const VALID_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -26,6 +85,7 @@ export function isHostedBrowserMode() {
 }
 
 function readList(key) {
+  ensureSeededLocalStorage();
   try {
     const raw = localStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : [];

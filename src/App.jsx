@@ -14,10 +14,7 @@ import StudentsView from "./components/management/StudentsView";
 import SectionsView from "./components/management/SectionsView";
 import HistoryView from "./components/management/HistoryView";
 import ConfirmDialog from "./components/ConfirmDialog";
-import SetupEntryPage from "./components/SetupEntryPage";
-import AuthPage from "./components/AuthPage";
 import Toast from "./components/Toast";
-import { isSupabaseConfigured, supabase } from "./services/supabaseClient";
 import { sound } from "./utils/sound";
 import {
   fetchStudents,
@@ -70,13 +67,8 @@ function buildPresentAttendanceMap(studentList) {
 }
 
 export default function App() {
-  const isCloudDb = isSupabaseConfigured();
-  const [authChecked, setAuthChecked] = useState(!isCloudDb);
-  const [authUser, setAuthUser] = useState(null);
-
   const [activeTab, setActiveTab] = useState("dashboard"); // 'dashboard' | 'timetable' | 'students' | 'history'
   const [isInitialLoading, setIsInitialLoading] = useState(true);
-  const [needsFirstTimeSetup, setNeedsFirstTimeSetup] = useState(false);
 
   const [allStudents, setAllStudents] = useState([]);
   const [timetable, setTimetable] = useState([]);
@@ -344,13 +336,7 @@ export default function App() {
       nextTt = t;
     }
 
-    if (
-      nextSecs.length === 0 &&
-      (wasDelete || (nextRoster.length === 0 && nextTt.length === 0))
-    ) {
-      try {
-        localStorage.removeItem("portal_setup_completed");
-      } catch (e) {}
+    if (nextSecs.length === 0 && nextRoster.length === 0 && nextTt.length === 0) {
       setSection("");
       setSubject("");
       setSelectedTimetableId("");
@@ -358,7 +344,6 @@ export default function App() {
       setEndTime("");
       setClassroom("");
       setAttendance({});
-      setNeedsFirstTimeSetup(true);
       return nextSecs;
     }
 
@@ -415,185 +400,59 @@ export default function App() {
     return entries || [];
   };
 
-  // Supabase Auth session subscription when Cloud DB is enabled
+  // Initial startup load
   useEffect(() => {
-    if (!isCloudDb || !supabase) return undefined;
-
-    let mounted = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!mounted) return;
-      setAuthUser(data?.session?.user || null);
-      setAuthChecked(true);
-      if (!data?.session?.user) {
-        setIsInitialLoading(false);
-      }
-    });
-
-    const { data: subscription } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      if (!mounted) return;
-      const nextUser = nextSession?.user || null;
-      setAuthUser(nextUser);
-      setAuthChecked(true);
-      if (!nextUser) {
-        setAllStudents([]);
-        setTimetable([]);
-        setSavedSections([]);
-        setHistorySessions([]);
-        setFacultyContacts([]);
-        setSection("");
-        setSubject("");
-        setSelectedTimetableId("");
-        setStartTime("");
-        setEndTime("");
-        setClassroom("");
-        setAttendance({});
-        setNeedsFirstTimeSetup(false);
-        setIsInitialLoading(false);
-      }
-    });
-
-    return () => {
-      mounted = false;
-      subscription?.subscription?.unsubscribe();
-    };
-  }, [isCloudDb]);
-
-  const handleSignOut = async () => {
-    if (!supabase) return;
-    await supabase.auth.signOut();
-    showToast("Signed out safely.", "info");
-  };
-
-  // Initial startup load (re-runs whenever authenticated user changes in Cloud DB mode)
-  useEffect(() => {
-    if (!authChecked) return;
-    if (isCloudDb && !authUser) {
-      setIsInitialLoading(false);
-      return;
-    }
-
-    let cancelled = false;
     async function loadInitialData() {
-      setIsInitialLoading(true);
+      const [roster, ttEntries, secs, sessions] = await Promise.all([
+        fetchStudents(),
+        fetchTimetable(),
+        fetchSections(),
+        fetchSessions()
+      ]);
+
+      const resolvedRoster = Array.isArray(roster) ? roster : [];
+      const resolvedTimetable = Array.isArray(ttEntries) ? ttEntries : [];
+      const resolvedSections = Array.isArray(secs) ? secs : [];
+
+      setAllStudents(resolvedRoster);
+      setTimetable(resolvedTimetable);
+      setSavedSections(resolvedSections);
+      setHistorySessions(Array.isArray(sessions) ? sessions : []);
+
       try {
-        const [roster, ttEntries, secs, sessions] = await Promise.all([
-          fetchStudents(),
-          fetchTimetable(),
-          fetchSections(),
-          fetchSessions()
-        ]);
-        if (cancelled) return;
-
-        const resolvedRoster = Array.isArray(roster) ? roster : [];
-        const resolvedTimetable = Array.isArray(ttEntries) ? ttEntries : [];
-        const resolvedSections = Array.isArray(secs) ? secs : [];
-
-        setAllStudents(resolvedRoster);
-        setTimetable(resolvedTimetable);
-        setSavedSections(resolvedSections);
-        setHistorySessions(Array.isArray(sessions) ? sessions : []);
-
-        try {
-          const customFaculty = await fetchFacultyContacts();
-          if (!cancelled && Array.isArray(customFaculty)) {
-            setFacultyContacts(customFaculty);
-            if (!isCloudDb) {
-              localStorage.setItem("faculty_whatsapp_contacts_v3", JSON.stringify(customFaculty));
-            }
-          }
-        } catch (err) {
-          console.warn("Could not fetch faculty contacts:", err);
-        }
-
-        // Auto-select today's Period 1 if scheduled
-        const todayStr = getTodayDateString();
-        const todaySessions = getDynamicSessionsForDate(resolvedTimetable, todayStr, "all");
-        if (todaySessions.length > 0) {
-          applyTimetableEntry(todaySessions[0], resolvedRoster, true, "1", resolvedTimetable);
-        } else if (resolvedRoster.length > 0) {
-          const firstSection = resolvedRoster[0].section || "CSE - Sec 1";
-          setSection(firstSection);
-          const secRoster = resolvedRoster.filter((s) => s.section === firstSection);
-          setAttendance(buildPresentAttendanceMap(secRoster));
-        } else if (resolvedSections.length > 0) {
-          setSection(resolvedSections[0].name);
-        }
-
-        const hasAnyData =
-          resolvedRoster.length > 0 ||
-          resolvedTimetable.length > 0 ||
-          resolvedSections.length > 0;
-
-        if (!hasAnyData) {
-          try {
-            localStorage.removeItem("portal_setup_completed");
-          } catch (e) {}
-          setNeedsFirstTimeSetup(true);
-        } else {
-          setNeedsFirstTimeSetup(false);
-          try {
-            localStorage.setItem("portal_setup_completed", "true");
-          } catch (e) {}
-          showToast(
-            `Ready: ${resolvedRoster.length} students & ${resolvedTimetable.length} timetable sessions loaded`,
-            "info"
-          );
+        const customFaculty = await fetchFacultyContacts();
+        if (Array.isArray(customFaculty)) {
+          setFacultyContacts(customFaculty);
+          localStorage.setItem("faculty_whatsapp_contacts_v3", JSON.stringify(customFaculty));
         }
       } catch (err) {
-        if (!cancelled) {
-          showToast(err.message || "Could not load portal data.", "error");
-        }
-      } finally {
-        if (!cancelled) {
-          setIsInitialLoading(false);
-        }
+        console.warn("Could not fetch faculty contacts:", err);
       }
+
+      // Auto-select today's Period 1 if scheduled
+      const todayStr = getTodayDateString();
+      const todaySessions = getDynamicSessionsForDate(resolvedTimetable, todayStr, "all");
+      if (todaySessions.length > 0) {
+        applyTimetableEntry(todaySessions[0], resolvedRoster, true, "1", resolvedTimetable);
+      } else if (resolvedRoster.length > 0) {
+        const firstSection = resolvedRoster[0].section || "CSE - Sec 1";
+        setSection(firstSection);
+        const secRoster = resolvedRoster.filter((s) => s.section === firstSection);
+        setAttendance(buildPresentAttendanceMap(secRoster));
+      } else if (resolvedSections.length > 0) {
+        setSection(resolvedSections[0].name);
+      }
+
+      if (resolvedRoster.length > 0 || resolvedTimetable.length > 0) {
+        showToast(
+          `Ready: ${resolvedRoster.length} students & ${resolvedTimetable.length} timetable sessions loaded`,
+          "info"
+        );
+      }
+      setIsInitialLoading(false);
     }
     loadInitialData();
-    return () => {
-      cancelled = true;
-    };
-  }, [authChecked, isCloudDb, authUser?.id]);
-
-  const handleSetupComplete = async (createdSection) => {
-    const [roster, ttEntries, secs] = await Promise.all([
-      fetchStudents(),
-      fetchTimetable(),
-      fetchSections()
-    ]);
-
-    const resolvedRoster = Array.isArray(roster) ? roster : [];
-    const resolvedTimetable = Array.isArray(ttEntries) ? ttEntries : [];
-    const resolvedSections = Array.isArray(secs) ? secs : [];
-
-    setAllStudents(resolvedRoster);
-    setTimetable(resolvedTimetable);
-    setSavedSections(resolvedSections);
-    setSection(createdSection);
-
-    const todayStr = getTodayDateString();
-    const todaySecSessions = getDynamicSessionsForDate(
-      resolvedTimetable,
-      todayStr,
-      createdSection
-    );
-    const fallbackSessions =
-      todaySecSessions.length > 0
-        ? todaySecSessions
-        : getDynamicSessionsForDate(resolvedTimetable, todayStr, "all");
-
-    if (fallbackSessions.length > 0) {
-      applyTimetableEntry(fallbackSessions[0], resolvedRoster, true, "1", resolvedTimetable);
-    } else {
-      const secRoster = resolvedRoster.filter(
-        (s) => s.section && s.section.trim().toLowerCase() === createdSection.toLowerCase()
-      );
-      setAttendance(buildPresentAttendanceMap(secRoster));
-    }
-
-    setActiveTab("dashboard");
-    setNeedsFirstTimeSetup(false);
-  };
+  }, []);
 
   // Faculty WhatsApp handlers
   const handleSaveFacultyContacts = async (contacts) => {
@@ -1027,7 +886,7 @@ export default function App() {
     absent: dashboardStudents.filter((s) => attendance[s.roll] === "absent").length
   };
 
-  if (!authChecked || isInitialLoading) {
+  if (isInitialLoading) {
     return (
       <div className="app-container">
         <div className="setup-entry-wrapper">
@@ -1036,29 +895,6 @@ export default function App() {
             <h2 style={{ margin: 0 }}>Loading Attendance Portal...</h2>
           </div>
         </div>
-      </div>
-    );
-  }
-
-  if (isCloudDb && !authUser) {
-    return (
-      <div className="app-container">
-        <Toast toasts={toasts} onDismiss={dismissToast} />
-        <AuthPage onShowToast={showToast} />
-      </div>
-    );
-  }
-
-  if (needsFirstTimeSetup) {
-    return (
-      <div className="app-container">
-        <Toast toasts={toasts} onDismiss={dismissToast} />
-        <SetupEntryPage
-          onSetupComplete={handleSetupComplete}
-          onShowToast={showToast}
-          authUser={authUser}
-          onSignOut={handleSignOut}
-        />
       </div>
     );
   }
@@ -1083,9 +919,6 @@ export default function App() {
         settings={settings}
         canInstallApp={Boolean(installPrompt)}
         onInstallApp={handleInstallApp}
-        authUser={authUser}
-        onSignOut={handleSignOut}
-        isCloudDb={isCloudDb}
       />
 
       {activeTab === "dashboard" && (

@@ -269,32 +269,22 @@ export default function SectionsView({
         details={
           deleteTarget &&
             (deleteTarget.studentRolls.length > 0 || deleteTarget.timetableIds.length > 0) ? (
-            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-              <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
-                <input
-                  type="checkbox"
-                  checked={alsoDeleteData}
-                  onChange={(e) => setAlsoDeleteData(e.target.checked)}
-                />
-                <span>
-                  Also remove its{" "}
-                  <strong>{deleteTarget.studentRolls.length} student(s)</strong> and{" "}
-                  <strong>{deleteTarget.timetableIds.length} timetable slot(s)</strong> (Attendance
-                  history remains preserved).
-                </span>
-              </label>
-              {enrichedSections.length === 1 && (
-                <div className="text-xs text-danger" style={{ fontWeight: 600 }}>
-                  ⚠️ Since this is your only section, deleting it will log you out to the Entry
-                  Setup Page.
-                </div>
-              )}
-            </div>
+            <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
+              <input
+                type="checkbox"
+                checked={alsoDeleteData}
+                onChange={(e) => setAlsoDeleteData(e.target.checked)}
+              />
+              <span>
+                Also remove its{" "}
+                <strong>{deleteTarget.studentRolls.length} student(s)</strong> and{" "}
+                <strong>{deleteTarget.timetableIds.length} timetable slot(s)</strong> (Attendance
+                history remains preserved).
+              </span>
+            </label>
           ) : (
             <span>
-              {enrichedSections.length === 1
-                ? "Deleting your only section will log you out and return you to the Entry Setup Page."
-                : "This section has no assigned students or timetable entries. Attendance history remains preserved."}
+              This section has no assigned students or timetable entries. Attendance history remains preserved.
             </span>
           )
         }
