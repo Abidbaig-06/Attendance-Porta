@@ -15,7 +15,7 @@ import {
   importTimetableBulk
 } from "../services/api";
 
-export default function SetupEntryPage({ onSetupComplete, onShowToast }) {
+export default function SetupEntryPage({ onSetupComplete, onShowToast, authUser, onSignOut }) {
   // Step 1: Section
   const [sectionNumber, setSectionNumber] = useState("");
   const [sectionNote, setSectionNote] = useState("");
@@ -193,16 +193,29 @@ export default function SetupEntryPage({ onSetupComplete, onShowToast }) {
     <div className="setup-entry-wrapper">
       <form className="setup-entry-card" onSubmit={handleSubmitAll}>
         {/* Top Brand Header */}
-        <div className="setup-entry-header">
-          <div className="brand-logo" aria-hidden="true">AP</div>
-          <div>
-            <span className="mgmt-eyebrow">First-Time Portal Setup</span>
-            <h1 className="setup-entry-title">Welcome to Faculty Attendance Portal</h1>
-            <p className="setup-entry-subtitle">
-              Complete these 3 steps once to initialize your local portal. All data stays stored
-              on your own computer.
-            </p>
+        <div className="setup-entry-header" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            <div className="brand-logo" aria-hidden="true">AP</div>
+            <div>
+              <span className="mgmt-eyebrow">First-Time Portal Setup</span>
+              <h1 className="setup-entry-title">Welcome to Faculty Attendance Portal</h1>
+              <p className="setup-entry-subtitle">
+                {authUser
+                  ? `Signed in as ${authUser.email}. Complete these 3 steps once to save your portal to the cloud database.`
+                  : "Complete these 3 steps once to initialize your local portal. All data stays stored on your own computer."}
+              </p>
+            </div>
           </div>
+          {authUser && onSignOut && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-xs"
+              onClick={onSignOut}
+              style={{ color: "#dc2626", borderColor: "#fecaca", background: "#fef2f2" }}
+            >
+              🚪 Sign Out
+            </button>
+          )}
         </div>
 
         {/* Option 1: Add Your Section */}

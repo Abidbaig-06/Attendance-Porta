@@ -23,10 +23,15 @@ export default function Header({
   historyCount,
   settings,
   canInstallApp,
-  onInstallApp
+  onInstallApp,
+  authUser,
+  onSignOut,
+  isCloudDb
 }) {
   const institution = settings?.institution || "Faculty Attendance Portal";
-  const semester = settings?.semester || "Local Persistent Storage";
+  const semester = isCloudDb
+    ? `Cloud DB (${authUser?.email || "Signed In"})`
+    : settings?.semester || "Local Persistent Storage";
 
   const getBadgeCount = (id) => {
     if (id === "students") return totalStudentCount;
@@ -57,7 +62,7 @@ export default function Header({
                   fontWeight: "600"
                 }}
               >
-                React + Vite + Express
+                {isCloudDb ? "Supabase PostgreSQL" : "React + Vite + Express"}
               </span>
             </h1>
             <p className="brand-subtitle">
@@ -109,6 +114,17 @@ export default function Header({
               className="btn btn-primary btn-sm"
             >
               📋 Back to Attendance
+            </button>
+          )}
+          {authUser && onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="btn btn-secondary btn-sm"
+              title={`Signed in as ${authUser.email}`}
+              style={{ color: "#dc2626", borderColor: "#fecaca", background: "#fef2f2" }}
+            >
+              🚪 Sign Out
             </button>
           )}
         </div>

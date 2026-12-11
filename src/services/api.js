@@ -1,5 +1,7 @@
 import { DEFAULT_SETTINGS } from "../../data.js";
 import { isHostedBrowserMode, localStore, syncLocalMirrors } from "./localStore.js";
+import { isSupabaseConfigured } from "./supabaseClient.js";
+import { supabaseStore } from "./supabaseStore.js";
 
 const API_BASE = "/api";
 
@@ -32,10 +34,15 @@ async function apiRequest(path, options = {}) {
 }
 
 /**
- * Runs against Express on localhost and uses browser-local storage automatically on hosted sites
- * (Vercel/GitHub Pages/PWA offline) or whenever the local backend server is offline.
+ * Storage router:
+ * 1) Supabase PostgreSQL + Auth when configured via VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY.
+ * 2) Local Express JSON API on localhost with localStorage fallback if offline.
+ * 3) Browser localStorage when hosted statically without Supabase.
  */
-async function withBackendFallback(remoteFn, localFn) {
+async function withBackendFallback(supabaseFn, remoteFn, localFn) {
+  if (isSupabaseConfigured()) {
+    return supabaseFn();
+  }
   if (isHostedBrowserMode()) {
     return localFn();
   }
@@ -53,6 +60,7 @@ async function withBackendFallback(remoteFn, localFn) {
 
 export async function fetchStudents(params = {}) {
   return withBackendFallback(
+    () => supabaseStore.fetchStudents(params),
     async () => {
       const qs = new URLSearchParams();
       if (params.section) qs.set("section", params.section);
@@ -69,6 +77,7 @@ export async function fetchStudents(params = {}) {
 
 export async function fetchStudentsBySection(section) {
   return withBackendFallback(
+    () => supabaseStore.fetchStudentsBySection(section),
     async () => {
       const json = await apiRequest(`/students/section/${encodeURIComponent(section)}`);
       return json.data || [];
@@ -79,6 +88,7 @@ export async function fetchStudentsBySection(section) {
 
 export async function createStudent(student) {
   return withBackendFallback(
+    () => supabaseStore.createStudent(student),
     () =>
       apiRequest("/students", {
         method: "POST",
@@ -90,6 +100,7 @@ export async function createStudent(student) {
 
 export async function updateStudent(id, student) {
   return withBackendFallback(
+    () => supabaseStore.updateStudent(id, student),
     () =>
       apiRequest(`/students/${encodeURIComponent(id)}`, {
         method: "PUT",
@@ -101,6 +112,7 @@ export async function updateStudent(id, student) {
 
 export async function deleteStudent(id) {
   return withBackendFallback(
+    () => supabaseStore.deleteStudent(id),
     () =>
       apiRequest(`/students/${encodeURIComponent(id)}`, {
         method: "DELETE"
@@ -111,6 +123,7 @@ export async function deleteStudent(id) {
 
 export async function clearAllStudents(rolls = []) {
   return withBackendFallback(
+    () => supabaseStore.clearAllStudents(),
     async () => {
       const res = await apiRequest("/students", { method: "DELETE" });
       syncLocalMirrors.students([]);
@@ -122,6 +135,7 @@ export async function clearAllStudents(rolls = []) {
 
 export async function bulkDeleteStudents(ids) {
   return withBackendFallback(
+    () => supabaseStore.bulkDeleteStudents(ids),
     () =>
       apiRequest("/students/bulk-delete", {
         method: "POST",
@@ -133,6 +147,7 @@ export async function bulkDeleteStudents(ids) {
 
 export async function bulkUpdateStudentSection(ids, section) {
   return withBackendFallback(
+    () => supabaseStore.bulkUpdateStudentSection(ids, section),
     () =>
       apiRequest("/students/bulk-section", {
         method: "POST",
@@ -144,6 +159,7 @@ export async function bulkUpdateStudentSection(ids, section) {
 
 export async function importStudentsBulk({ mode, targetSection, students }) {
   return withBackendFallback(
+    () => supabaseStore.importStudentsBulk({ mode, targetSection, students }),
     async () => {
       const res = await apiRequest("/students/import", {
         method: "POST",
@@ -160,6 +176,7 @@ export async function importStudentsBulk({ mode, targetSection, students }) {
 
 export async function fetchTimetable(params = {}) {
   return withBackendFallback(
+    () => supabaseStore.fetchTimetable(params),
     async () => {
       const qs = new URLSearchParams();
       if (params.section) qs.set("section", params.section);
@@ -176,6 +193,7 @@ export async function fetchTimetable(params = {}) {
 
 export async function createTimetableEntry(entry) {
   return withBackendFallback(
+    () => supabaseStore.createTimetableEntry(entry),
     () =>
       apiRequest("/timetable", {
         method: "POST",
@@ -187,6 +205,7 @@ export async function createTimetableEntry(entry) {
 
 export async function updateTimetableEntry(id, entry) {
   return withBackendFallback(
+    () => supabaseStore.updateTimetableEntry(id, entry),
     () =>
       apiRequest(`/timetable/${encodeURIComponent(id)}`, {
         method: "PUT",
@@ -198,6 +217,7 @@ export async function updateTimetableEntry(id, entry) {
 
 export async function deleteTimetableEntry(id) {
   return withBackendFallback(
+    () => supabaseStore.deleteTimetableEntry(id),
     () =>
       apiRequest(`/timetable/${encodeURIComponent(id)}`, {
         method: "DELETE"
@@ -208,6 +228,7 @@ export async function deleteTimetableEntry(id) {
 
 export async function clearAllTimetable(ids = []) {
   return withBackendFallback(
+    () => supabaseStore.clearAllTimetable(),
     async () => {
       const res = await apiRequest("/timetable", { method: "DELETE" });
       syncLocalMirrors.timetable([]);
@@ -219,6 +240,7 @@ export async function clearAllTimetable(ids = []) {
 
 export async function importTimetableBulk({ mode, targetSection, entries }) {
   return withBackendFallback(
+    () => supabaseStore.importTimetableBulk({ mode, targetSection, entries }),
     async () => {
       const res = await apiRequest("/timetable/import", {
         method: "POST",
@@ -235,6 +257,7 @@ export async function importTimetableBulk({ mode, targetSection, entries }) {
 
 export async function fetchSessions() {
   return withBackendFallback(
+    () => supabaseStore.fetchSessions(),
     async () => {
       const json = await apiRequest("/sessions");
       const data = json.data || [];
@@ -247,6 +270,7 @@ export async function fetchSessions() {
 
 export async function saveSession(session) {
   return withBackendFallback(
+    () => supabaseStore.saveSession(session),
     async () => {
       const json = await apiRequest("/sessions", {
         method: "POST",
@@ -266,6 +290,7 @@ export async function saveSession(session) {
 
 export async function deleteSession(id) {
   return withBackendFallback(
+    () => supabaseStore.deleteSession(id),
     async () => {
       const res = await apiRequest(`/sessions/${encodeURIComponent(id)}`, { method: "DELETE" });
       localStore.deleteSession(id);
@@ -277,6 +302,7 @@ export async function deleteSession(id) {
 
 export async function clearAllSessions() {
   return withBackendFallback(
+    () => supabaseStore.clearAllSessions(),
     async () => {
       const res = await apiRequest("/sessions", { method: "DELETE" });
       syncLocalMirrors.sessions([]);
@@ -290,6 +316,7 @@ export async function clearAllSessions() {
 
 export async function fetchFacultyContacts() {
   return withBackendFallback(
+    () => supabaseStore.fetchFacultyContacts(),
     async () => {
       const json = await apiRequest("/faculty");
       const data = json.data || [];
@@ -302,6 +329,7 @@ export async function fetchFacultyContacts() {
 
 export async function saveFacultyContacts(contacts) {
   return withBackendFallback(
+    () => supabaseStore.saveFacultyContacts(contacts),
     async () => {
       const res = await apiRequest("/faculty", {
         method: "POST",
@@ -318,6 +346,7 @@ export async function saveFacultyContacts(contacts) {
 
 export async function fetchSections() {
   return withBackendFallback(
+    () => supabaseStore.fetchSections(),
     async () => {
       const json = await apiRequest("/sections");
       const data = json.data || [];
@@ -333,6 +362,7 @@ export async function createSection({ name, description = "" }) {
   if (!cleanName) throw new Error("Section number is required.");
 
   return withBackendFallback(
+    () => supabaseStore.createSection({ name: cleanName, description }),
     async () => {
       const res = await apiRequest("/sections", {
         method: "POST",
@@ -350,6 +380,7 @@ export async function createSection({ name, description = "" }) {
 
 export async function deleteSection(idOrName, { cascade = false } = {}) {
   return withBackendFallback(
+    () => supabaseStore.deleteSection(idOrName, { cascade }),
     async () => {
       const res = await apiRequest(
         `/sections/${encodeURIComponent(idOrName)}?cascade=${cascade ? "true" : "false"}`,
@@ -366,6 +397,7 @@ export async function deleteSection(idOrName, { cascade = false } = {}) {
 
 export async function fetchBackupData() {
   return withBackendFallback(
+    () => supabaseStore.fetchBackupData(),
     () => apiRequest("/backup"),
     () => localStore.fetchBackupData()
   );
