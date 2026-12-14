@@ -718,7 +718,7 @@ export default function App() {
       {activeTab === "dashboard" && (
         <>
           {loadedSnapshotStudents && (
-            <div className="alert-banner alert-info" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
+            <div className="alert-banner alert-info snapshot-alert-banner">
               <span>
                 📜 Viewing preserved historical snapshot for <strong>{subject}</strong> ({section}) on{" "}
                 <strong>{date}</strong>. Editing will update this record.
@@ -867,9 +867,8 @@ export default function App() {
 
               <button
                 type="button"
-                className="btn btn-primary btn-sm"
+                className="btn btn-primary btn-sm sticky-submit-btn"
                 onClick={() => submitAttendancePayload(null)}
-                style={{ minWidth: "160px" }}
               >
                 {isSubmitted ? "Update Submission" : "Submit Attendance"}
               </button>

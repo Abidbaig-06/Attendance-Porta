@@ -69,7 +69,6 @@ export default function SessionBar({
           <select
             id="periodSelect"
             className="input-control period-select"
-            style={{ minWidth: "150px", maxWidth: "250px" }}
             value={selectedPeriodValue}
             onChange={(e) => {
               onSelectPeriod({

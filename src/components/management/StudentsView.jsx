@@ -833,11 +833,10 @@ export default function StudentsView({
             <input
               type="text"
               list="student-section-suggestions"
-              className="input-control input-sm"
+              className="input-control input-sm bulk-target-input"
               placeholder="Target section (e.g. CSE-B)"
               value={bulkTargetSection}
               onChange={(e) => setBulkTargetSection(e.target.value)}
-              style={{ maxWidth: "180px" }}
             />
             <button
               type="button"

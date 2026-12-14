@@ -11,7 +11,7 @@ export default function TableView({ students, attendance, onToggleStudent }) {
   }
 
   return (
-    <div className="table-responsive">
+    <div className="table-responsive" role="region" tabIndex={0} aria-label="Attendance roster table">
       <table className="roster-table">
         <thead>
           <tr>
