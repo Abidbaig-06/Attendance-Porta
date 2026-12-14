@@ -1,8 +1,8 @@
 # 🎓 Faculty Attendance Portal (Installable Web & Desktop App)
 
-A modern, customizable **Faculty Attendance, Timetable, Sections & Student Management Portal** built with React, Vite, Express, and SheetJS (`xlsx`).
+A modern, customizable **Faculty Attendance, Sections & Student Management Portal** built with React, Vite, Express, and SheetJS (`xlsx`).
 
-The portal opens directly into the **Attendance Dashboard** with whatever default Sections, Students, Timetable, and Faculty Contacts you have saved and pushed in `server/data/`. Every visitor sees that published data immediately and can **freely edit, replace, or customize their own copy** privately on their device (`localStorage`).
+The portal opens directly into the **Attendance Dashboard** with whatever default Sections, Students, and Faculty Contacts you have saved and pushed in `server/data/`. Every visitor sees that published data immediately and can **freely edit, replace, or customize their own copy** privately on their device (`localStorage`).
 
 ---
 
@@ -26,10 +26,10 @@ The portal opens directly into the **Attendance Dashboard** with whatever defaul
 
 ## ✨ Key Features
 
-- **Pre-Loaded & Editable Data**: Opens directly with the repository's published Sections, Students, and Timetable (`server/data/*.json`). Any visitor can add, edit, upload Excel sheets, or clear their own local copy without affecting others.
-- **Sections Management**: Add multiple sections, upload student/timetable Excel sheets directly per section, or delete sections cleanly.
-- **Timetable & Student Excel Import/Export**: Supports `.xlsx`, `.xls`, and `.csv` with automatic weekly grid detection (including merged cells and `(P)`/`(L)`/`(T)` session stripping).
-- **Attendance Dashboard**: 6-column Matrix, Cards, and Table views with Period-synced subject selection, Rapid Key-In Absent dialog, Donut attendance analytics, WhatsApp formatted report sharing, and Excel/CSV export.
+- **Pre-Loaded & Editable Data**: Opens directly with the repository's published Sections and Students (`server/data/*.json`). Any visitor can add, edit, upload Excel sheets, or clear their own local copy without affecting others.
+- **Sections Management**: Add multiple sections, upload student Excel sheets directly per section, or delete sections cleanly.
+- **Student Excel Import/Export**: Supports `.xlsx`, `.xls`, and `.csv` with automatic column mapping and ascending roll sorting.
+- **Attendance Dashboard**: 6-column Matrix, Cards, and Table views with Period selection, Rapid Key-In Absent dialog, Donut attendance analytics, WhatsApp formatted report sharing, and Excel/CSV export.
 - **Attendance History**: Preserved historical session snapshots, Excel export, and Clear History option.
 - **Offline & Local Persistence**: Uses local browser storage (`localStorage` + Service Worker PWA cache) when hosted live or installed as a desktop app, and syncs with the Express JSON backend (`server/data/*.json`) when run locally.
 
@@ -38,7 +38,7 @@ The portal opens directly into the **Attendance Dashboard** with whatever defaul
 ## 📤 How to Publish Your Own Updated Data
 
 1. Run the portal locally with `npm run dev` and open `http://localhost:3000`.
-2. Add your **Sections**, upload your **Students** and **Timetable** Excel sheets, and save any **Faculty Contacts** on the webpage (Express automatically saves them to `server/data/*.json`).
+2. Add your **Sections**, upload your **Students** Excel sheets, and save any **Faculty Contacts** on the webpage (Express automatically saves them to `server/data/*.json`).
 3. Commit and push your changes (`git add -A && git commit -m "Update portal data" && git push`). GitHub Pages / Vercel will automatically publish your updated data for everyone!
 
 ---

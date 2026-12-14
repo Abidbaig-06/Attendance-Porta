@@ -6,11 +6,9 @@ import { compareSectionNames } from "../../utils/excel";
 export default function SectionsView({
   sections = [],
   students = [],
-  timetable = [],
   onSectionsUpdated,
   onSelectSectionForAttendance,
   onUploadStudentsForSection,
-  onUploadTimetableForSection,
   onShowToast
 }) {
   const [newName, setNewName] = useState("");
@@ -54,24 +52,8 @@ export default function SectionsView({
       map.get(key).studentRolls.push(st.roll);
     });
 
-    timetable.forEach((tt) => {
-      const sec = String(tt.section || "").trim();
-      if (!sec) return;
-      const key = sec.toLowerCase();
-      if (!map.has(key)) {
-        map.set(key, {
-          id: sec,
-          name: sec,
-          description: "",
-          studentRolls: [],
-          timetableIds: []
-        });
-      }
-      map.get(key).timetableIds.push(tt.id);
-    });
-
     return Array.from(map.values()).sort((a, b) => compareSectionNames(a.name, b.name));
-  }, [sections, students, timetable]);
+  }, [sections, students]);
 
   const handleAddSection = async (e) => {
     e.preventDefault();
@@ -214,7 +196,7 @@ export default function SectionsView({
                 </button>
               </div>
 
-              <div className="section-card-stats">
+              <div className="section-card-stats" style={{ gridTemplateColumns: "1fr" }}>
                 <div className="section-stat-box">
                   <span className="section-stat-num">{sec.studentRolls.length}</span>
                   <span className="section-stat-lbl">Students</span>
@@ -226,19 +208,6 @@ export default function SectionsView({
                     }
                   >
                     📤 Upload your student
-                  </button>
-                </div>
-                <div className="section-stat-box">
-                  <span className="section-stat-num">{sec.timetableIds.length}</span>
-                  <span className="section-stat-lbl">Timetable Slots</span>
-                  <button
-                    type="button"
-                    className="btn btn-xs btn-secondary section-box-upload-btn"
-                    onClick={() =>
-                      onUploadTimetableForSection && onUploadTimetableForSection(sec.name)
-                    }
-                  >
-                    📤 Upload your timetable
                   </button>
                 </div>
               </div>
@@ -268,8 +237,7 @@ export default function SectionsView({
             : ""
         }
         details={
-          deleteTarget &&
-            (deleteTarget.studentRolls.length > 0 || deleteTarget.timetableIds.length > 0) ? (
+          deleteTarget && deleteTarget.studentRolls.length > 0 ? (
             <label style={{ display: "flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
               <input
                 type="checkbox"
@@ -278,14 +246,13 @@ export default function SectionsView({
               />
               <span>
                 Also remove its{" "}
-                <strong>{deleteTarget.studentRolls.length} student(s)</strong> and{" "}
-                <strong>{deleteTarget.timetableIds.length} timetable slot(s)</strong> (Attendance
+                <strong>{deleteTarget.studentRolls.length} student(s)</strong> (Attendance
                 history remains preserved).
               </span>
             </label>
           ) : (
             <span>
-              This section has no assigned students or timetable entries. Attendance history remains preserved.
+              This section has no assigned students. Attendance history remains preserved.
             </span>
           )
         }

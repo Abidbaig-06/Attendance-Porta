@@ -1,13 +1,11 @@
 import React, { useMemo } from "react";
 import FacultyWhatsAppSelect from "./FacultyWhatsAppSelect";
-import { getDayNameFromDate, getDynamicSessionsForDate } from "../data/timetable";
-import { formatTimeRange, stripSubjectSessionType } from "../utils/excel";
+import { getDayNameFromDate } from "../data/timetable";
+import { formatTimeRange } from "../utils/excel";
 
 export default function SessionBar({
   date,
   onChangeDate,
-  timetable,
-  selectedTimetableId,
   onSelectPeriod,
   period,
   startTime,
@@ -19,7 +17,7 @@ export default function SessionBar({
   onChangeSection,
   availableSections,
   studentCount,
-  onOpenTimetable,
+  historySubjects = [],
   facultyContacts,
   selectedFacultyId,
   onChangeFacultyId,
@@ -34,54 +32,28 @@ export default function SessionBar({
 }) {
   const dayName = useMemo(() => getDayNameFromDate(date), [date]);
 
-  // Prefer sessions for the active section on this day; fall back to all sessions on this day
-  const daySessions = useMemo(() => {
-    const sectionSessions =
-      section && section !== "ALL"
-        ? getDynamicSessionsForDate(timetable, date, section)
-        : [];
-    if (sectionSessions.length > 0) return sectionSessions;
-    return getDynamicSessionsForDate(timetable, date, "all");
-  }, [timetable, date, section]);
-
-  const periodOptions = useMemo(() => {
-    if (daySessions.length === 0) {
-      return Array.from({ length: 8 }, (_, idx) => ({
+  const periodOptions = useMemo(
+    () =>
+      Array.from({ length: 8 }, (_, idx) => ({
         value: String(idx + 1),
-        label: String(idx + 1),
-        entry: null
-      }));
-    }
-    return daySessions.map((entry, idx) => {
-      const pNum = String(idx + 1);
-      const cleanSub = stripSubjectSessionType(entry.subject);
-      return {
-        value: pNum,
-        label: `${pNum} — ${cleanSub}`,
-        entry
-      };
-    });
-  }, [daySessions]);
+        label: `Period ${idx + 1}`
+      })),
+    []
+  );
 
   const selectedPeriodValue = useMemo(() => {
-    if (selectedTimetableId) {
-      const matched = periodOptions.find(
-        (opt) => opt.entry && String(opt.entry.id) === String(selectedTimetableId)
-      );
-      if (matched) return matched.value;
-    }
     const cleanNum = String(period || "1").split(/[^0-9]/)[0] || "1";
-    return periodOptions.some((o) => o.value === cleanNum) ? cleanNum : periodOptions[0]?.value || "1";
-  }, [periodOptions, selectedTimetableId, period]);
+    return periodOptions.some((o) => o.value === cleanNum) ? cleanNum : "1";
+  }, [periodOptions, period]);
 
   const uniqueSubjects = useMemo(() => {
     const set = new Set();
     if (subject) set.add(subject);
-    timetable.forEach((e) => {
-      if (e.subject) set.add(stripSubjectSessionType(e.subject));
+    historySubjects.forEach((s) => {
+      if (s) set.add(s);
     });
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [timetable, subject]);
+  }, [historySubjects, subject]);
 
   const timeDisplay = startTime && endTime ? formatTimeRange(startTime, endTime) : "";
 
@@ -129,11 +101,8 @@ export default function SessionBar({
             style={{ minWidth: "150px", maxWidth: "250px" }}
             value={selectedPeriodValue}
             onChange={(e) => {
-              const val = e.target.value;
-              const opt = periodOptions.find((o) => o.value === val);
               onSelectPeriod({
-                periodNumber: val,
-                entry: opt?.entry || null
+                periodNumber: e.target.value
               });
             }}
           >
@@ -143,14 +112,6 @@ export default function SessionBar({
               </option>
             ))}
           </select>
-          <button
-            type="button"
-            className="btn-timetable-quick"
-            onClick={onOpenTimetable}
-            title="View full weekly timetable grid"
-          >
-            🗓️ Grid
-          </button>
         </div>
 
         {/* Section Selector */}

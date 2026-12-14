@@ -8,8 +8,6 @@ import TableView from "./components/views/TableView";
 import SubmissionSummary from "./components/SubmissionSummary";
 import QuickKeyModal from "./components/QuickKeyModal";
 import FacultyWhatsAppModal from "./components/FacultyWhatsAppModal";
-import TimetableModal from "./components/TimetableModal";
-import TimetableView from "./components/management/TimetableView";
 import StudentsView from "./components/management/StudentsView";
 import SectionsView from "./components/management/SectionsView";
 import HistoryView from "./components/management/HistoryView";
@@ -18,7 +16,6 @@ import Toast from "./components/Toast";
 import { sound } from "./utils/sound";
 import {
   fetchStudents,
-  fetchTimetable,
   fetchSections,
   fetchSessions,
   saveSession,
@@ -29,8 +26,8 @@ import {
 } from "./services/api";
 import { DEFAULT_SETTINGS } from "../data.js";
 import { generateWhatsAppMessage, openWhatsAppChat } from "./utils/whatsapp";
-import { getDayNameFromDate, getDynamicSessionsForDate } from "./data/timetable";
-import { VALID_DAYS, stripSubjectSessionType, sortStudentsByRoll, compareSectionNames } from "./utils/excel";
+import { getDayNameFromDate } from "./data/timetable";
+import { sortStudentsByRoll, compareSectionNames } from "./utils/excel";
 
 function getTodayDateString() {
   const now = new Date();
@@ -38,24 +35,6 @@ function getTodayDateString() {
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
-}
-
-function getDateForWeekday(baseDateStr, targetDayName) {
-  if (getDayNameFromDate(baseDateStr) === targetDayName) return baseDateStr;
-  const targetIdx = VALID_DAYS.indexOf(targetDayName);
-  if (targetIdx < 0) return baseDateStr;
-  const targetJsDay = targetIdx + 1; // Monday=1..Saturday=6
-  const parts = String(baseDateStr).split("-");
-  const base =
-    parts.length === 3
-      ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
-      : new Date();
-  const diff = targetJsDay - base.getDay();
-  base.setDate(base.getDate() + diff);
-  const y = base.getFullYear();
-  const m = String(base.getMonth() + 1).padStart(2, "0");
-  const d = String(base.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
 }
 
 function buildPresentAttendanceMap(studentList) {
@@ -67,13 +46,11 @@ function buildPresentAttendanceMap(studentList) {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState("dashboard"); // 'dashboard' | 'timetable' | 'students' | 'history'
+  const [activeTab, setActiveTab] = useState("dashboard"); // 'dashboard' | 'students' | 'sections' | 'history'
   const [isInitialLoading, setIsInitialLoading] = useState(true);
 
   const [allStudents, setAllStudents] = useState([]);
-  const [timetable, setTimetable] = useState([]);
   const [savedSections, setSavedSections] = useState([]);
-  const [timetableUploadPresetSection, setTimetableUploadPresetSection] = useState(null);
   const [studentUploadPresetSection, setStudentUploadPresetSection] = useState(null);
   const [settings] = useState({
     ...DEFAULT_SETTINGS,
@@ -83,7 +60,6 @@ export default function App() {
   });
 
   const [date, setDate] = useState(getTodayDateString);
-  const [selectedTimetableId, setSelectedTimetableId] = useState("");
   const [period, setPeriod] = useState("1");
   const [startTime, setStartTime] = useState("");
   const [endTime, setEndTime] = useState("");
@@ -121,7 +97,6 @@ export default function App() {
   });
 
   const [showFacultyModal, setShowFacultyModal] = useState(false);
-  const [showTimetableModal, setShowTimetableModal] = useState(false);
   const [showQuickKeyModal, setShowQuickKeyModal] = useState(false);
   const [duplicateConfirm, setDuplicateConfirm] = useState(null);
 
@@ -185,7 +160,7 @@ export default function App() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
-  // All unique sections across saved sections, student DB, and timetable
+  // All unique sections across saved sections and student DB
   const availableSections = useMemo(() => {
     const seen = new Map();
     const addSec = (val) => {
@@ -196,9 +171,17 @@ export default function App() {
     };
     savedSections.forEach((sec) => addSec(sec.name));
     allStudents.forEach((s) => addSec(s.section));
-    timetable.forEach((t) => addSec(t.section));
     return Array.from(seen.values()).sort(compareSectionNames);
-  }, [savedSections, allStudents, timetable]);
+  }, [savedSections, allStudents]);
+
+  const historySubjects = useMemo(() => {
+    const set = new Set();
+    historySessions.forEach((s) => {
+      const clean = String(s?.subject || "").trim();
+      if (clean) set.add(clean);
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [historySessions]);
 
   // Active students shown on the Attendance Dashboard (ascending: numbers first, then alphabets)
   const dashboardStudents = useMemo(() => {
@@ -227,121 +210,19 @@ export default function App() {
     });
   }, [dashboardStudents]);
 
-  // Apply a timetable entry to the Attendance Dashboard
-  const applyTimetableEntry = (
-    entry,
-    rosterSource = allStudents,
-    silent = false,
-    periodNumOverride = null,
-    ttSource = timetable
-  ) => {
-    setLoadedSnapshotStudents(null);
-    setActiveSessionId(null);
-    setIsSubmitted(false);
-
-    if (!entry) {
-      setSelectedTimetableId("");
-      setStartTime("");
-      setEndTime("");
-      setClassroom("");
-      return;
-    }
-
-    const cleanSubject = stripSubjectSessionType(entry.subject);
-    setSelectedTimetableId(entry.id);
-    setSubject(cleanSubject);
-    setStartTime(entry.startTime || "");
-    setEndTime(entry.endTime || "");
-    setClassroom(entry.classroom || "");
-
-    // Resolve clean Period number (1, 2, 3, 4, 5...)
-    let resolvedPeriod = periodNumOverride ? String(periodNumOverride) : "";
-    if (!resolvedPeriod) {
-      const sameDayList = ttSource
-        .filter(
-          (t) =>
-            t.day === entry.day &&
-            String(t.section || "").trim().toLowerCase() ===
-            String(entry.section || "").trim().toLowerCase()
-        )
-        .sort((a, b) => String(a.startTime || "").localeCompare(String(b.startTime || "")));
-      const idx = sameDayList.findIndex((t) => String(t.id) === String(entry.id));
-      resolvedPeriod = idx >= 0 ? String(idx + 1) : String(entry.period || "1");
-    }
-    setPeriod(resolvedPeriod);
-
-    const targetLower = String(entry.section || "").trim().toLowerCase();
-    const sectionRoster = rosterSource.filter(
-      (s) => s.section && s.section.trim().toLowerCase() === targetLower
-    );
-    const currentRoster = rosterSource.filter(
-      (s) => s.section && s.section.trim().toLowerCase() === String(section || "").trim().toLowerCase()
-    );
-
-    let activeSecLabel = entry.section;
-    let activeRoster = sectionRoster;
-    if (sectionRoster.length > 0) {
-      setSection(entry.section);
-      setAttendance(buildPresentAttendanceMap(sectionRoster));
-    } else if (currentRoster.length > 0) {
-      // Keep current section's students loaded if timetable uses a different section label
-      activeSecLabel = section;
-      activeRoster = currentRoster;
-    } else if (rosterSource.length > 0) {
-      // Fallback to first section that actually has students in the DB
-      const fallbackSec = rosterSource[0].section || entry.section;
-      const fallbackRoster = rosterSource.filter(
-        (s) => s.section && s.section.trim().toLowerCase() === String(fallbackSec).trim().toLowerCase()
-      );
-      setSection(fallbackSec);
-      setAttendance(buildPresentAttendanceMap(fallbackRoster));
-      activeSecLabel = fallbackSec;
-      activeRoster = fallbackRoster;
-    } else {
-      setSection(entry.section);
-      setAttendance({});
-    }
-
-    if (entry.facultyPhone || entry.faculty) {
-      const matched = facultyContacts.find(
-        (f) =>
-          (entry.facultyPhone && f.phone === entry.facultyPhone) ||
-          (entry.faculty && f.name.toLowerCase().includes(entry.faculty.toLowerCase()))
-      );
-      if (matched) {
-        setSelectedFacultyId(matched.id);
-        localStorage.setItem("selected_faculty_id", matched.id);
-      } else if (entry.facultyPhone) {
-        setSelectedFacultyId("custom");
-        setCustomFacultyPhone(entry.facultyPhone);
-      }
-    }
-
-    if (!silent) {
-      showToast(
-        `📅 Period ${resolvedPeriod}: ${cleanSubject} (${activeSecLabel} • ${activeRoster.length} students)`,
-        "info"
-      );
-    }
-  };
-
-  const refreshSections = async (cascadeRefresh = false, wasDelete = false) => {
+  const refreshSections = async (cascadeRefresh = false) => {
     const secs = await fetchSections();
     const nextSecs = Array.isArray(secs) ? secs : [];
     setSavedSections(nextSecs);
 
     let nextRoster = allStudents;
-    let nextTt = timetable;
     if (cascadeRefresh) {
-      const [r, t] = await Promise.all([refreshStudents(), refreshTimetable()]);
-      nextRoster = r;
-      nextTt = t;
+      nextRoster = await refreshStudents();
     }
 
-    if (nextSecs.length === 0 && nextRoster.length === 0 && nextTt.length === 0) {
+    if (nextSecs.length === 0 && nextRoster.length === 0) {
       setSection("");
       setSubject("");
-      setSelectedTimetableId("");
       setStartTime("");
       setEndTime("");
       setClassroom("");
@@ -349,7 +230,7 @@ export default function App() {
       return nextSecs;
     }
 
-    if (nextSecs.length > 0 && nextRoster.length === 0 && nextTt.length === 0) {
+    if (nextSecs.length > 0 && nextRoster.length === 0) {
       const currentExists = nextSecs.some(
         (s) => String(s.name).trim().toLowerCase() === String(section || "").trim().toLowerCase()
       );
@@ -368,56 +249,19 @@ export default function App() {
     return roster || [];
   };
 
-  const refreshTimetable = async (preferredSection = null) => {
-    const entries = await fetchTimetable();
-    if (Array.isArray(entries)) {
-      setTimetable(entries);
-      const targetSec = preferredSection || section || "all";
-      const daySessions = getDynamicSessionsForDate(entries, date, targetSec);
-      const fallbackSessions =
-        daySessions.length > 0 ? daySessions : getDynamicSessionsForDate(entries, date, "all");
-      if (fallbackSessions.length > 0) {
-        const cleanNum = parseInt(String(period || "1").split(/[^0-9]/)[0], 10);
-        const matchIdx =
-          cleanNum >= 1 && cleanNum <= fallbackSessions.length ? cleanNum - 1 : 0;
-        applyTimetableEntry(
-          fallbackSessions[matchIdx],
-          allStudents,
-          true,
-          String(matchIdx + 1),
-          entries
-        );
-      } else {
-        if (preferredSection) setSection(preferredSection);
-        setSelectedTimetableId("");
-        setStartTime("");
-        setEndTime("");
-        setClassroom("");
-      }
-      if (preferredSection) {
-        const secs = await fetchSections();
-        if (Array.isArray(secs)) setSavedSections(secs);
-      }
-    }
-    return entries || [];
-  };
-
   // Initial startup load
   useEffect(() => {
     async function loadInitialData() {
-      const [roster, ttEntries, secs, sessions] = await Promise.all([
+      const [roster, secs, sessions] = await Promise.all([
         fetchStudents(),
-        fetchTimetable(),
         fetchSections(),
         fetchSessions()
       ]);
 
       const resolvedRoster = Array.isArray(roster) ? roster : [];
-      const resolvedTimetable = Array.isArray(ttEntries) ? ttEntries : [];
       const resolvedSections = Array.isArray(secs) ? secs : [];
 
       setAllStudents(resolvedRoster);
-      setTimetable(resolvedTimetable);
       setSavedSections(resolvedSections);
       setHistorySessions(Array.isArray(sessions) ? sessions : []);
 
@@ -431,23 +275,23 @@ export default function App() {
         console.warn("Could not fetch faculty contacts:", err);
       }
 
-      // Auto-select today's Period 1 if scheduled
-      const todayStr = getTodayDateString();
-      const todaySessions = getDynamicSessionsForDate(resolvedTimetable, todayStr, "all");
-      if (todaySessions.length > 0) {
-        applyTimetableEntry(todaySessions[0], resolvedRoster, true, "1", resolvedTimetable);
+      if (resolvedSections.length > 0) {
+        const firstSection = resolvedSections[0].name;
+        setSection(firstSection);
+        const secRoster = resolvedRoster.filter(
+          (s) => s.section && s.section.trim().toLowerCase() === firstSection.trim().toLowerCase()
+        );
+        setAttendance(buildPresentAttendanceMap(secRoster));
       } else if (resolvedRoster.length > 0) {
-        const firstSection = resolvedRoster[0].section || "CSE - Sec 1";
+        const firstSection = resolvedRoster[0].section || "";
         setSection(firstSection);
         const secRoster = resolvedRoster.filter((s) => s.section === firstSection);
         setAttendance(buildPresentAttendanceMap(secRoster));
-      } else if (resolvedSections.length > 0) {
-        setSection(resolvedSections[0].name);
       }
 
-      if (resolvedRoster.length > 0 || resolvedTimetable.length > 0) {
+      if (resolvedRoster.length > 0 || resolvedSections.length > 0) {
         showToast(
-          `Ready: ${resolvedRoster.length} students & ${resolvedTimetable.length} timetable sessions loaded`,
+          `Ready: ${resolvedRoster.length} students across ${resolvedSections.length} sections loaded`,
           "info"
         );
       }
@@ -485,36 +329,11 @@ export default function App() {
     setLoadedSnapshotStudents(null);
     setActiveSessionId(null);
     setIsSubmitted(false);
-
-    const secSessions =
-      section && section !== "ALL"
-        ? getDynamicSessionsForDate(timetable, newDate, section)
-        : [];
-    const sessionsOnDay =
-      secSessions.length > 0 ? secSessions : getDynamicSessionsForDate(timetable, newDate, "all");
-    if (sessionsOnDay.length > 0) {
-      applyTimetableEntry(sessionsOnDay[0], allStudents, false, "1", timetable);
-    } else {
-      setSelectedTimetableId("");
-      setPeriod("1");
-      setStartTime("");
-      setEndTime("");
-      setClassroom("");
-      showToast(`No scheduled classes on ${getDayNameFromDate(newDate)} (Manual mode)`, "info");
-    }
   };
 
-  const handleSelectPeriod = ({ periodNumber, entry }) => {
-    if (entry) {
-      applyTimetableEntry(entry, allStudents, false, periodNumber, timetable);
-    } else {
-      setPeriod(String(periodNumber));
-      setSelectedTimetableId("");
-      setStartTime("");
-      setEndTime("");
-      setClassroom("");
-      setIsSubmitted(false);
-    }
+  const handleSelectPeriod = ({ periodNumber }) => {
+    setPeriod(String(periodNumber));
+    setIsSubmitted(false);
   };
 
   const handleChangeSection = (newSection) => {
@@ -530,33 +349,7 @@ export default function App() {
           (s) => s.section && s.section.trim().toLowerCase() === newSection.trim().toLowerCase()
         );
     setAttendance(buildPresentAttendanceMap(targetRoster));
-
-    const secSessions =
-      newSection !== "ALL"
-        ? getDynamicSessionsForDate(timetable, date, newSection)
-        : getDynamicSessionsForDate(timetable, date, "all");
-    if (secSessions.length > 0) {
-      const cleanNum = parseInt(String(period || "1").split(/[^0-9]/)[0], 10);
-      const matchIdx = cleanNum >= 1 && cleanNum <= secSessions.length ? cleanNum - 1 : 0;
-      const matched = secSessions[matchIdx];
-      setSelectedTimetableId(matched.id);
-      setPeriod(String(matchIdx + 1));
-      setSubject(stripSubjectSessionType(matched.subject));
-      setStartTime(matched.startTime || "");
-      setEndTime(matched.endTime || "");
-      setClassroom(matched.classroom || "");
-    } else {
-      setSelectedTimetableId("");
-    }
-
     showToast(`Loaded ${targetRoster.length} student(s) for ${newSection}`, "info");
-  };
-
-  const handleSelectSlotFromModalOrView = (entry) => {
-    const alignedDate = getDateForWeekday(date, entry.day);
-    setDate(alignedDate);
-    applyTimetableEntry(entry, allStudents, false, null, timetable);
-    setActiveTab("dashboard");
   };
 
   const handleToggleSound = () => {
@@ -691,7 +484,6 @@ export default function App() {
       startTime,
       endTime,
       classroom,
-      timetableEntryId: selectedTimetableId || null,
       subject,
       section,
       facultyName: activeFaculty.name,
@@ -782,7 +574,6 @@ export default function App() {
     setStartTime(sessionItem.startTime || "");
     setEndTime(sessionItem.endTime || "");
     setClassroom(sessionItem.classroom || "");
-    setSelectedTimetableId(sessionItem.timetableEntryId || "");
     if (sessionItem.subject) setSubject(sessionItem.subject);
     if (sessionItem.section) setSection(sessionItem.section);
 
@@ -915,7 +706,6 @@ export default function App() {
         activeSection={section}
         dashboardStudentCount={dashboardStudents.length}
         totalStudentCount={allStudents.length}
-        timetableCount={timetable.length}
         sectionsCount={availableSections.length}
         historyCount={historySessions.length}
         settings={settings}
@@ -948,8 +738,6 @@ export default function App() {
           <SessionBar
             date={date}
             onChangeDate={handleDateChange}
-            timetable={timetable}
-            selectedTimetableId={selectedTimetableId}
             onSelectPeriod={handleSelectPeriod}
             period={period}
             startTime={startTime}
@@ -964,7 +752,7 @@ export default function App() {
             onChangeSection={handleChangeSection}
             availableSections={availableSections}
             studentCount={dashboardStudents.length}
-            onOpenTimetable={() => setShowTimetableModal(true)}
+            historySubjects={historySubjects}
             facultyContacts={facultyContacts}
             selectedFacultyId={selectedFacultyId}
             onChangeFacultyId={handleSelectFacultyId}
@@ -1088,20 +876,6 @@ export default function App() {
         </>
       )}
 
-      {activeTab === "timetable" && (
-        <main>
-          <TimetableView
-            timetable={timetable}
-            availableSections={availableSections}
-            onTimetableUpdated={refreshTimetable}
-            onTakeAttendanceForSession={handleSelectSlotFromModalOrView}
-            uploadPresetSection={timetableUploadPresetSection}
-            onConsumeUploadPreset={() => setTimetableUploadPresetSection(null)}
-            onShowToast={showToast}
-          />
-        </main>
-      )}
-
       {activeTab === "students" && (
         <main>
           <StudentsView
@@ -1120,7 +894,6 @@ export default function App() {
           <SectionsView
             sections={savedSections}
             students={allStudents}
-            timetable={timetable}
             onSectionsUpdated={refreshSections}
             onSelectSectionForAttendance={(secName) => {
               handleChangeSection(secName);
@@ -1129,10 +902,6 @@ export default function App() {
             onUploadStudentsForSection={(secName) => {
               setStudentUploadPresetSection(secName);
               setActiveTab("students");
-            }}
-            onUploadTimetableForSection={(secName) => {
-              setTimetableUploadPresetSection(secName);
-              setActiveTab("timetable");
             }}
             onShowToast={showToast}
           />
@@ -1167,17 +936,6 @@ export default function App() {
         onSaveContacts={handleSaveFacultyContacts}
         selectedId={selectedFacultyId}
         onSelectFaculty={handleSelectFacultyId}
-      />
-
-      {/* Live Weekly Timetable Quick Picker Modal */}
-      <TimetableModal
-        isOpen={showTimetableModal}
-        onClose={() => setShowTimetableModal(false)}
-        timetable={timetable}
-        currentDate={date}
-        selectedTimetableId={selectedTimetableId}
-        onSelectSlot={handleSelectSlotFromModalOrView}
-        onOpenTimetableManager={() => setActiveTab("timetable")}
       />
 
       {/* Duplicate Session Confirmation Dialog */}

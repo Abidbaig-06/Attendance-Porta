@@ -2,7 +2,6 @@ import React from "react";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "Attendance Dashboard", icon: "📋" },
-  { id: "timetable", label: "Timetable", icon: "📅" },
   { id: "students", label: "Students", icon: "👥" },
   { id: "sections", label: "Sections", icon: "🏫" },
   { id: "history", label: "Attendance History", icon: "📜" }
@@ -18,7 +17,6 @@ export default function Header({
   activeSection,
   dashboardStudentCount,
   totalStudentCount,
-  timetableCount,
   sectionsCount,
   historyCount,
   settings,
@@ -30,7 +28,6 @@ export default function Header({
 
   const getBadgeCount = (id) => {
     if (id === "students") return totalStudentCount;
-    if (id === "timetable") return timetableCount;
     if (id === "history") return historyCount;
     return null;
   };
