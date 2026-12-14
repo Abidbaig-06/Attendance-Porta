@@ -4473,6 +4473,97 @@ dialog.native-dialog::backdrop {
   }
 }
 
+/* ==========================================================================
+   PHONE CONTACTS PICKER & VCARD IMPORT (ANDROID PWA / MOBILE)
+   ========================================================================== */
+
+.btn-phone-picker-inline {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-phone-picker-inline:hover:not(:disabled) {
+  background: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.phone-contacts-import-bar {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.phone-contacts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-phone-picker {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+  font-weight: 700;
+  flex: 1 1 180px;
+  justify-content: center;
+}
+
+.btn-phone-picker:hover:not(:disabled) {
+  background: #d1fae5;
+  border-color: #34d399;
+}
+
+.phone-import-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.phone-import-feedback {
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.phone-import-success {
+  background: var(--present-bg);
+  color: #065f46;
+  border: 1px solid var(--present-border);
+}
+
+.phone-import-info {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.phone-import-error {
+  background: var(--absent-bg);
+  color: #991b1b;
+  border: 1px solid var(--absent-border);
+}
+
+@media (max-width: 600px) {
+  .phone-contacts-actions {
+    flex-direction: column;
+  }
+
+  .phone-contacts-actions .btn,
+  .btn-phone-picker {
+    flex: 0 0 auto;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 
 
 

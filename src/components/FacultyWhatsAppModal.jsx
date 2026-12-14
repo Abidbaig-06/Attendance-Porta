@@ -1,4 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
+import {
+  getPhoneContactCapabilities,
+  pickPhoneContacts,
+  parseVCardContacts,
+  mergePhoneContacts
+} from "../utils/phoneContacts";
 
 export default function FacultyWhatsAppModal({
   isOpen,
@@ -6,7 +12,8 @@ export default function FacultyWhatsAppModal({
   contacts,
   onSaveContacts,
   selectedId,
-  onSelectFaculty
+  onSelectFaculty,
+  onShowToast
 }) {
   const [facultyList, setFacultyList] = useState(contacts || []);
   const [newName, setNewName] = useState("");
@@ -14,12 +21,96 @@ export default function FacultyWhatsAppModal({
   const [editingId, setEditingId] = useState(null);
   const [editName, setEditName] = useState("");
   const [editPhone, setEditPhone] = useState("");
+  const [pickingPhone, setPickingPhone] = useState(false);
+  const [importFeedback, setImportFeedback] = useState(null);
+  const vcfInputRef = useRef(null);
+
+  const capabilities = useMemo(() => getPhoneContactCapabilities(), []);
+  const showPhoneAccessControls =
+    capabilities.canPickNatively || capabilities.isMobile || capabilities.isStandalone;
 
   useEffect(() => {
     setFacultyList(contacts || []);
   }, [contacts]);
 
+  useEffect(() => {
+    if (!isOpen) {
+      setImportFeedback(null);
+    }
+  }, [isOpen]);
+
   if (!isOpen) return null;
+
+  const applyImportedContacts = async (incoming, sourceLabel) => {
+    const { updatedContacts, addedContacts, skippedCount } = mergePhoneContacts(
+      facultyList,
+      incoming
+    );
+
+    if (addedContacts.length > 0) {
+      setFacultyList(updatedContacts);
+      await onSaveContacts(updatedContacts);
+      onSelectFaculty(addedContacts[0].id);
+      const dupText = skippedCount > 0 ? ` (${skippedCount} duplicate skipped)` : "";
+      const msg = `Added ${addedContacts.length} contact${addedContacts.length === 1 ? "" : "s"} from ${sourceLabel}${dupText}.`;
+      setImportFeedback({ type: "success", text: msg });
+      if (onShowToast) onShowToast(msg, "success");
+    } else if (skippedCount > 0) {
+      const msg = "Selected contact(s) are already in your saved list.";
+      setImportFeedback({ type: "info", text: msg });
+      if (onShowToast) onShowToast(msg, "info");
+    } else {
+      const msg = "No valid phone numbers found in the selected contacts.";
+      setImportFeedback({ type: "info", text: msg });
+    }
+  };
+
+  const handlePickFromPhone = async () => {
+    if (pickingPhone) return;
+    setPickingPhone(true);
+    setImportFeedback(null);
+    try {
+      const picked = await pickPhoneContacts({ multiple: true });
+      if (picked.length === 0) {
+        setImportFeedback({ type: "info", text: "No contacts with phone numbers selected." });
+        return;
+      }
+      await applyImportedContacts(picked, "phone contacts");
+    } catch (err) {
+      if (err?.name !== "AbortError") {
+        const msg = err?.message || "Unable to access phone contacts.";
+        setImportFeedback({ type: "error", text: msg });
+        if (onShowToast) onShowToast(msg, "error");
+      }
+    } finally {
+      setPickingPhone(false);
+    }
+  };
+
+  const handleVcfUpload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    setImportFeedback(null);
+    try {
+      const text = await file.text();
+      const parsed = parseVCardContacts(text);
+      if (parsed.length === 0) {
+        setImportFeedback({
+          type: "error",
+          text: "No contacts with phone numbers were found in this .vcf file."
+        });
+        return;
+      }
+      await applyImportedContacts(parsed, "contact card (.vcf)");
+    } catch (err) {
+      setImportFeedback({
+        type: "error",
+        text: err?.message || "Failed to read .vcf contact file."
+      });
+    }
+  };
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -129,6 +220,55 @@ export default function FacultyWhatsAppModal({
                 Add Contact
               </button>
             </div>
+
+            {showPhoneAccessControls && (
+              <div className="phone-contacts-import-bar">
+                <div className="phone-contacts-actions">
+                  {capabilities.canPickNatively && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-phone-picker"
+                      onClick={handlePickFromPhone}
+                      disabled={pickingPhone}
+                      id="modalPickPhoneContactsBtn"
+                    >
+                      📱 {pickingPhone ? "Opening Phone Contacts..." : "Pick from Phone Contacts"}
+                    </button>
+                  )}
+
+                  <input
+                    ref={vcfInputRef}
+                    type="file"
+                    accept=".vcf,text/vcard"
+                    onChange={handleVcfUpload}
+                    style={{ display: "none" }}
+                    aria-label="Import contact card (.vcf)"
+                  />
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${capabilities.canPickNatively ? "btn-secondary" : "btn-phone-picker"}`}
+                    onClick={() => vcfInputRef.current?.click()}
+                    id="modalImportVcfContactsBtn"
+                  >
+                    📇 {capabilities.canPickNatively ? "Import .vcf" : "Import from Phone (.vcf)"}
+                  </button>
+                </div>
+
+                {!capabilities.canPickNatively && (
+                  <p className="phone-import-note">
+                    {capabilities.hasContactPicker && !capabilities.isSecureContext
+                      ? "1-tap phone contact picker works over HTTPS / installed Android app; use .vcf contact import here."
+                      : "Share a contact (.vcf) from your phone Contacts app or type the number above."}
+                  </p>
+                )}
+
+                {importFeedback && (
+                  <div className={`phone-import-feedback phone-import-${importFeedback.type}`} role="status">
+                    {importFeedback.text}
+                  </div>
+                )}
+              </div>
+            )}
           </form>
 
           {/* List of Contacts */}

@@ -18,6 +18,8 @@ export default function SessionBar({
   customFacultyPhone,
   onChangeCustomFacultyPhone,
   onOpenManageFaculty,
+  onImportPhoneContacts,
+  onShowToast,
   onMarkAll,
   onInvert,
   onClearAll
@@ -130,6 +132,8 @@ export default function SessionBar({
           customPhone={customFacultyPhone}
           onChangeCustomPhone={onChangeCustomFacultyPhone}
           onOpenManage={onOpenManageFaculty}
+          onImportPhoneContacts={onImportPhoneContacts}
+          onShowToast={onShowToast}
         />
       </div>
 

@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
+import { getPhoneContactCapabilities, pickPhoneContacts } from "../utils/phoneContacts";
 
 export default function FacultyWhatsAppSelect({
   contacts,
@@ -6,8 +7,32 @@ export default function FacultyWhatsAppSelect({
   onChangeFacultyId,
   customPhone,
   onChangeCustomPhone,
-  onOpenManage
+  onOpenManage,
+  onImportPhoneContacts,
+  onShowToast
 }) {
+  const [pickingContacts, setPickingContacts] = useState(false);
+  const { canPickNatively } = useMemo(() => getPhoneContactCapabilities(), []);
+
+  const handleQuickPhonePick = async () => {
+    if (pickingContacts) return;
+    setPickingContacts(true);
+    try {
+      const picked = await pickPhoneContacts({ multiple: true });
+      if (picked.length > 0 && onImportPhoneContacts) {
+        await onImportPhoneContacts(picked);
+      } else if (picked.length === 0 && onShowToast) {
+        onShowToast("No phone numbers found in selected contact", "info");
+      }
+    } catch (err) {
+      if (err?.name !== "AbortError" && onShowToast) {
+        onShowToast(err.message || "Could not open phone contacts", "error");
+      }
+    } finally {
+      setPickingContacts(false);
+    }
+  };
+
   return (
     <div className="whatsapp-selector-container">
       <div className="whatsapp-label-group">
@@ -59,6 +84,19 @@ export default function FacultyWhatsAppSelect({
             title="Enter 10-digit mobile or international number with country code"
             aria-label="Custom Faculty WhatsApp Phone Number"
           />
+        )}
+
+        {canPickNatively && (
+          <button
+            type="button"
+            className="btn btn-sm btn-phone-picker-inline"
+            onClick={handleQuickPhonePick}
+            disabled={pickingContacts}
+            title="Pick contacts directly from your phone"
+            id="quickPickPhoneContactsBtn"
+          >
+            📱 {pickingContacts ? "Opening..." : "Phone"}
+          </button>
         )}
 
         <button

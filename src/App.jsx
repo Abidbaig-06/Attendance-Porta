@@ -27,6 +27,7 @@ import {
 import { DEFAULT_SETTINGS } from "../data.js";
 import { getDayNameFromDate } from "./data/timetable";
 import { sortStudentsByRoll, compareSectionNames } from "./utils/excel";
+import { mergePhoneContacts } from "./utils/phoneContacts";
 
 function getTodayDateString() {
   const now = new Date();
@@ -309,6 +310,27 @@ export default function App() {
   const handleChangeCustomPhone = (phone) => {
     setCustomFacultyPhone(phone);
     localStorage.setItem("custom_faculty_phone", phone);
+  };
+
+  const handleImportPhoneContacts = async (incomingContacts) => {
+    const { updatedContacts, addedContacts, skippedCount } = mergePhoneContacts(
+      facultyContacts,
+      incomingContacts
+    );
+
+    if (addedContacts.length > 0) {
+      await handleSaveFacultyContacts(updatedContacts);
+      handleSelectFacultyId(addedContacts[0].id);
+      const dupNote = skippedCount > 0 ? ` (${skippedCount} duplicate skipped)` : "";
+      showToast(
+        `Added ${addedContacts.length} contact${addedContacts.length === 1 ? "" : "s"} from phone${dupNote}`,
+        "success"
+      );
+    } else if (skippedCount > 0) {
+      showToast("Selected phone contact is already in your saved list", "info");
+    }
+
+    return { addedContacts, skippedCount };
   };
 
   // Date, Period, Section Selection Handlers
@@ -718,6 +740,8 @@ export default function App() {
             customFacultyPhone={customFacultyPhone}
             onChangeCustomFacultyPhone={handleChangeCustomPhone}
             onOpenManageFaculty={() => setShowFacultyModal(true)}
+            onImportPhoneContacts={handleImportPhoneContacts}
+            onShowToast={showToast}
             onMarkAll={handleMarkAll}
             onInvert={handleInvert}
             onClearAll={handleClearAll}
@@ -892,6 +916,7 @@ export default function App() {
         onSaveContacts={handleSaveFacultyContacts}
         selectedId={selectedFacultyId}
         onSelectFaculty={handleSelectFacultyId}
+        onShowToast={showToast}
       />
 
       {/* Duplicate Session Confirmation Dialog */}
