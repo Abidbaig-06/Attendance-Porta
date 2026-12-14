@@ -1,11 +1,14 @@
-const CACHE_NAME = "attendance-portal-v3";
+const CACHE_NAME = "attendance-portal-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
+  "./manifest.webmanifest?v=3",
   "./logo.png",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./favicon.ico?v=3",
+  "./favicon-32x32.png?v=3",
+  "./apple-touch-icon.png?v=3",
+  "./icon-192.png?v=3",
+  "./icon-512.png?v=3"
 ];
 
 self.addEventListener("install", (event) => {
