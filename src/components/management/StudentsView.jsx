@@ -5,7 +5,8 @@ import {
   detectStudentColumnMapping,
   validateStudentImportRows,
   downloadStudentImportTemplate,
-  compareRollNumbers
+  compareRollNumbers,
+  compareSectionNames
 } from "../../utils/excel";
 import {
   createStudent,
@@ -86,7 +87,7 @@ export default function StudentsView({
     students.forEach((s) => {
       if (s.section) set.add(s.section);
     });
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
+    return Array.from(set).sort(compareSectionNames);
   }, [students, timetableSections]);
 
   const sectionCounts = useMemo(() => {

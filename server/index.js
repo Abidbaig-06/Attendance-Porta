@@ -129,6 +129,13 @@ function sortStudentsByRoll(students = []) {
   return [...students].sort((a, b) => compareRollNumbers(a?.roll, b?.roll));
 }
 
+function compareSectionNames(secA, secB) {
+  return normalizeSection(secA).localeCompare(normalizeSection(secB), undefined, {
+    numeric: true,
+    sensitivity: "base"
+  });
+}
+
 function getUniqueSections(items) {
   const seen = new Map();
   items.forEach((item) => {
@@ -137,7 +144,7 @@ function getUniqueSections(items) {
       seen.set(sec.toLowerCase(), sec);
     }
   });
-  return Array.from(seen.values()).sort((a, b) => a.localeCompare(b));
+  return Array.from(seen.values()).sort(compareSectionNames);
 }
 
 function normalizeTime(timeStr) {
@@ -1001,7 +1008,7 @@ app.get("/api/sections", (req, res) => {
     }
   });
 
-  const merged = Array.from(byLower.values()).sort((a, b) => a.name.localeCompare(b.name));
+  const merged = Array.from(byLower.values()).sort((a, b) => compareSectionNames(a.name, b.name));
   if (addedMissing) {
     writeJSON(SECTIONS_FILE, merged);
   }
@@ -1038,7 +1045,7 @@ app.post("/api/sections", (req, res) => {
     createdAt: new Date().toISOString()
   };
 
-  const updated = [...sections, newSec].sort((a, b) => a.name.localeCompare(b.name));
+  const updated = [...sections, newSec].sort((a, b) => compareSectionNames(a.name, b.name));
   writeJSON(SECTIONS_FILE, updated);
 
   res.status(201).json({

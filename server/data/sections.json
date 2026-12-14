@@ -1,8 +1,134 @@
 [
   {
-    "id": "sec_1796962256100_zrnx",
+    "id": "sec_1",
+    "name": "1",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_2",
     "name": "2",
-    "description": "III-2",
-    "createdAt": "2026-12-11T04:10:56.100Z"
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_3",
+    "name": "3",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_4",
+    "name": "4",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_5",
+    "name": "5",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_6",
+    "name": "6",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_7",
+    "name": "7",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_8",
+    "name": "8",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_9",
+    "name": "9",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_10",
+    "name": "10",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_11",
+    "name": "11",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_12",
+    "name": "12",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_13",
+    "name": "13",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_14",
+    "name": "14",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_15",
+    "name": "15",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_16",
+    "name": "16",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_17",
+    "name": "17",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_18",
+    "name": "18",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_19",
+    "name": "19",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_20",
+    "name": "20",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_21",
+    "name": "21",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
+  },
+  {
+    "id": "sec_22",
+    "name": "22",
+    "description": "B.Tech CSE - Year 3 Sem 2",
+    "createdAt": "2026-12-14T08:20:04.315Z"
   }
 ]

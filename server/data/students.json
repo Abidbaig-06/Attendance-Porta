@@ -1,9 +1,21 @@
 [
   {
+    "id": "231FA04416",
+    "roll": "231FA04416",
+    "name": "POTRU THRIVENI",
+    "section": "19"
+  },
+  {
     "id": "231FA04639",
     "roll": "231FA04639",
     "name": "BANDLAMUDI BHUVAN",
     "section": "2"
+  },
+  {
+    "id": "231FA04941",
+    "roll": "231FA04941",
+    "name": "ALOKAM NEERAJ",
+    "section": "1"
   },
   {
     "id": "231FA04F29",
@@ -12,10 +24,292 @@
     "section": "2"
   },
   {
+    "id": "241FA04001",
+    "roll": "241FA04001",
+    "name": "POLINA VARSHITHA KANTHAM",
+    "section": "16"
+  },
+  {
+    "id": "241FA04002",
+    "roll": "241FA04002",
+    "name": "NALAM HASINI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04003",
+    "roll": "241FA04003",
+    "name": "GARIKAPATI PURNA SAI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04004",
+    "roll": "241FA04004",
+    "name": "SHIAK SHAMEED",
+    "section": "18"
+  },
+  {
+    "id": "241FA04006",
+    "roll": "241FA04006",
+    "name": "CHALLA RISHITHA SAI MEGHANA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04007",
+    "roll": "241FA04007",
+    "name": "MANGAMURI VYSHNAVI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04008",
+    "roll": "241FA04008",
+    "name": "CHINTHANIPPU VENKATESWAR RAO",
+    "section": "18"
+  },
+  {
+    "id": "241FA04009",
+    "roll": "241FA04009",
+    "name": "CHANDANAM KESAVA HARSHAVARDHAN",
+    "section": "19"
+  },
+  {
+    "id": "241FA04010",
+    "roll": "241FA04010",
+    "name": "MAGHAM TEJASWI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04011",
+    "roll": "241FA04011",
+    "name": "CHADALAVADA RUCHIR VENKATA CHOWDARY",
+    "section": "16"
+  },
+  {
+    "id": "241FA04012",
+    "roll": "241FA04012",
+    "name": "SIMHADRI HARSHA NAGA SAIRAM",
+    "section": "12"
+  },
+  {
+    "id": "241FA04014",
+    "roll": "241FA04014",
+    "name": "SAMINENI ESWAR SAI KRISHNA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04015",
+    "roll": "241FA04015",
+    "name": "GALAM PAVAN",
+    "section": "6"
+  },
+  {
+    "id": "241FA04016",
+    "roll": "241FA04016",
+    "name": "VANKAYALA SRUJANA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04017",
+    "roll": "241FA04017",
+    "name": "VARALA PRASANNA PUJITHA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04019",
+    "roll": "241FA04019",
+    "name": "SHAIK KARISHMA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04020",
+    "roll": "241FA04020",
+    "name": "PARIMISETTI SUHITHA SREE",
+    "section": "18"
+  },
+  {
+    "id": "241FA04021",
+    "roll": "241FA04021",
+    "name": "RAVULAPALLI VENKATA SUBBARAYUDU",
+    "section": "5"
+  },
+  {
+    "id": "241FA04022",
+    "roll": "241FA04022",
+    "name": "AVULA RAGHAVENDRA REDDY",
+    "section": "5"
+  },
+  {
+    "id": "241FA04023",
+    "roll": "241FA04023",
+    "name": "DHULIPALLA SRUTHI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04024",
+    "roll": "241FA04024",
+    "name": "MUNAGA GNANA PRASANNA LAKSHMI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04025",
+    "roll": "241FA04025",
+    "name": "GUNDALA MALLIKA LAKSHMI NARASIMHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04026",
+    "roll": "241FA04026",
+    "name": "PASULA VYSHNAVI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04027",
+    "roll": "241FA04027",
+    "name": "BONTHU BHARATH MANIKANTA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04028",
+    "roll": "241FA04028",
+    "name": "CHERUVU VENKATA NAGA SUDHA SREENIDHI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04029",
+    "roll": "241FA04029",
+    "name": "PADALA JAGRUTI SRI LAVANYA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04030",
+    "roll": "241FA04030",
+    "name": "AVULURI ARUN KUMAR REDDY",
+    "section": "5"
+  },
+  {
+    "id": "241FA04031",
+    "roll": "241FA04031",
+    "name": "SINGAMANENI JAGADEESWAR",
+    "section": "5"
+  },
+  {
+    "id": "241FA04032",
+    "roll": "241FA04032",
+    "name": "YELLIPAYALA SAI KIRAN KUMAR REDDY",
+    "section": "5"
+  },
+  {
+    "id": "241FA04033",
+    "roll": "241FA04033",
+    "name": "PADIRA CHANDRA SEKHAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04034",
+    "roll": "241FA04034",
+    "name": "BOMMAREDDY GREESHMANTH REDDY",
+    "section": "5"
+  },
+  {
     "id": "241FA04035",
     "roll": "241FA04035",
     "name": "SIKHA SRUJANA",
     "section": "2"
+  },
+  {
+    "id": "241FA04036",
+    "roll": "241FA04036",
+    "name": "KALLAGUNTA YASASWINI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04037",
+    "roll": "241FA04037",
+    "name": "SATISH KUMAR NALLURI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04038",
+    "roll": "241FA04038",
+    "name": "GAVINI ASMITHA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04039",
+    "roll": "241FA04039",
+    "name": "JANNU RAVI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04041",
+    "roll": "241FA04041",
+    "name": "MADDIPATLA MADHU",
+    "section": "10"
+  },
+  {
+    "id": "241FA04042",
+    "roll": "241FA04042",
+    "name": "SIMHADRI RAJESH",
+    "section": "6"
+  },
+  {
+    "id": "241FA04043",
+    "roll": "241FA04043",
+    "name": "MUDDANA VENKATA PRAVEEN",
+    "section": "10"
+  },
+  {
+    "id": "241FA04044",
+    "roll": "241FA04044",
+    "name": "PENDEM UMADEVI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04045",
+    "roll": "241FA04045",
+    "name": "MUPPALLA HEMANTH KUMAR",
+    "section": "6"
+  },
+  {
+    "id": "241FA04046",
+    "roll": "241FA04046",
+    "name": "DONTULA SAMPATH SRIHARI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04047",
+    "roll": "241FA04047",
+    "name": "GALAM ANIL NAGA KUMAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04048",
+    "roll": "241FA04048",
+    "name": "BATTULA ABHISHEK",
+    "section": "1"
+  },
+  {
+    "id": "241FA04050",
+    "roll": "241FA04050",
+    "name": "KANNEGANTI LIKHITHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04051",
+    "roll": "241FA04051",
+    "name": "AMMISETTI MANOHAR",
+    "section": "5"
+  },
+  {
+    "id": "241FA04052",
+    "roll": "241FA04052",
+    "name": "VISSA NAGABABU",
+    "section": "1"
+  },
+  {
+    "id": "241FA04053",
+    "roll": "241FA04053",
+    "name": "SHAIK KALESHA",
+    "section": "15"
   },
   {
     "id": "241FA04054",
@@ -24,10 +318,70 @@
     "section": "2"
   },
   {
+    "id": "241FA04056",
+    "roll": "241FA04056",
+    "name": "AVVARU HIMANI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04057",
+    "roll": "241FA04057",
+    "name": "ANIKET RAJ",
+    "section": "21"
+  },
+  {
+    "id": "241FA04058",
+    "roll": "241FA04058",
+    "name": "NAGISETTY UMA DURGA MANIKANTA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04059",
+    "roll": "241FA04059",
+    "name": "GADDE ASHWITHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04060",
+    "roll": "241FA04060",
+    "name": "KATARU NARASIMHA RAO",
+    "section": "15"
+  },
+  {
+    "id": "241FA04061",
+    "roll": "241FA04061",
+    "name": "CHAPARAPU ASHOK REDDY",
+    "section": "6"
+  },
+  {
     "id": "241FA04062",
     "roll": "241FA04062",
     "name": "GANGIREDDY RUPA SREE",
     "section": "2"
+  },
+  {
+    "id": "241FA04063",
+    "roll": "241FA04063",
+    "name": "LAGADAPATI VENKATESH",
+    "section": "5"
+  },
+  {
+    "id": "241FA04064",
+    "roll": "241FA04064",
+    "name": "SUMIT KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04065",
+    "roll": "241FA04065",
+    "name": "PAGADALA BAAJI GURUNADHAM",
+    "section": "10"
+  },
+  {
+    "id": "241FA04066",
+    "roll": "241FA04066",
+    "name": "MUKIRI JOHN WESLY",
+    "section": "6"
   },
   {
     "id": "241FA04067",
@@ -36,10 +390,268 @@
     "section": "2"
   },
   {
+    "id": "241FA04068",
+    "roll": "241FA04068",
+    "name": "MUTYALA PRUDHVI SRI VARDHAN TEJA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04069",
+    "roll": "241FA04069",
+    "name": "KAKANI SHACHIRITHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04070",
+    "roll": "241FA04070",
+    "name": "SAGAR KUMBHAKAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04071",
+    "roll": "241FA04071",
+    "name": "GURRAM BHAVANA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04072",
+    "roll": "241FA04072",
+    "name": "YAGANTI SRIKEERTHI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04073",
+    "roll": "241FA04073",
+    "name": "KOLA Y SRAVAN KUMAR",
+    "section": "5"
+  },
+  {
+    "id": "241FA04074",
+    "roll": "241FA04074",
+    "name": "BOMMANABOINA DAYANANDA BABU",
+    "section": "15"
+  },
+  {
+    "id": "241FA04075",
+    "roll": "241FA04075",
+    "name": "DAVULURI BHARGAVI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04076",
+    "roll": "241FA04076",
+    "name": "ANKEM NAVYASRI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04077",
+    "roll": "241FA04077",
+    "name": "BONAMUKKALA SAI KARTHIK REDDY",
+    "section": "19"
+  },
+  {
+    "id": "241FA04078",
+    "roll": "241FA04078",
+    "name": "KODI NIHARIKA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04079",
+    "roll": "241FA04079",
+    "name": "SHARABU ASRITHA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04080",
+    "roll": "241FA04080",
+    "name": "YELIKA GOWRI SAILAJA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04081",
+    "roll": "241FA04081",
+    "name": "SYED ADIL",
+    "section": "9"
+  },
+  {
+    "id": "241FA04082",
+    "roll": "241FA04082",
+    "name": "KOTHURU JAGADISH",
+    "section": "13"
+  },
+  {
     "id": "241FA04083",
     "roll": "241FA04083",
     "name": "RAVULA NAGA AMRUTHA",
     "section": "2"
+  },
+  {
+    "id": "241FA04084",
+    "roll": "241FA04084",
+    "name": "MEDA HEMANTH KUMAR",
+    "section": "9"
+  },
+  {
+    "id": "241FA04085",
+    "roll": "241FA04085",
+    "name": "YELAMPALLE BHAVYA REDDY",
+    "section": "22"
+  },
+  {
+    "id": "241FA04086",
+    "roll": "241FA04086",
+    "name": "VUNNAM YASWITHA CHOWDARY",
+    "section": "13"
+  },
+  {
+    "id": "241FA04087",
+    "roll": "241FA04087",
+    "name": "CHINNABATHINI STEPHY",
+    "section": "20"
+  },
+  {
+    "id": "241FA04088",
+    "roll": "241FA04088",
+    "name": "THULIMILLI JOSHNA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04089",
+    "roll": "241FA04089",
+    "name": "ANNAPUREDDY VENKATA DURGA SIVA PRASAD",
+    "section": "13"
+  },
+  {
+    "id": "241FA04090",
+    "roll": "241FA04090",
+    "name": "TELLURI ANIL KUMAR REDDY",
+    "section": "13"
+  },
+  {
+    "id": "241FA04091",
+    "roll": "241FA04091",
+    "name": "NARNEPATI DEVI PRIYA VARSHINI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04092",
+    "roll": "241FA04092",
+    "name": "SYED SAMEEM",
+    "section": "13"
+  },
+  {
+    "id": "241FA04093",
+    "roll": "241FA04093",
+    "name": "VENNA LIKHITHA REDDY",
+    "section": "22"
+  },
+  {
+    "id": "241FA04094",
+    "roll": "241FA04094",
+    "name": "ALLAPARTHI NAGA SHALINI DEVI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04095",
+    "roll": "241FA04095",
+    "name": "CHEBROLU SRUTHI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04096",
+    "roll": "241FA04096",
+    "name": "KUNDURTHI SRIKANTH",
+    "section": "5"
+  },
+  {
+    "id": "241FA04098",
+    "roll": "241FA04098",
+    "name": "DAPPINI ASWITHA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04099",
+    "roll": "241FA04099",
+    "name": "KONDRAKUNTA KRUSHITHA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04100",
+    "roll": "241FA04100",
+    "name": "DODLA MURALI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04101",
+    "roll": "241FA04101",
+    "name": "GUNTUR LEELA SAGAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04102",
+    "roll": "241FA04102",
+    "name": "PASUPULETI VARSHITHA SAI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04103",
+    "roll": "241FA04103",
+    "name": "LINGALA GNANA VAISHNAVI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04104",
+    "roll": "241FA04104",
+    "name": "KAJA BHAVYA SRI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04105",
+    "roll": "241FA04105",
+    "name": "VARIKUTI NAGA SRAVANTHI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04106",
+    "roll": "241FA04106",
+    "name": "KONDAVEETI RAJASRI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04107",
+    "roll": "241FA04107",
+    "name": "MANCHINENI SAI NAGA CHARAN",
+    "section": "13"
+  },
+  {
+    "id": "241FA04108",
+    "roll": "241FA04108",
+    "name": "POKURI PRIYA VYSHNAVI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04109",
+    "roll": "241FA04109",
+    "name": "NUVVULA RAGHA SAI PRIYA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04111",
+    "roll": "241FA04111",
+    "name": "KETHA SREE VARA SIDDHI THRIMURTHULU",
+    "section": "22"
+  },
+  {
+    "id": "241FA04112",
+    "roll": "241FA04112",
+    "name": "KARNATI RANA CHOWDARY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04113",
+    "roll": "241FA04113",
+    "name": "KOTHA VENKATA SAIPAVAN",
+    "section": "19"
   },
   {
     "id": "241FA04114",
@@ -54,10 +666,214 @@
     "section": "2"
   },
   {
+    "id": "241FA04116",
+    "roll": "241FA04116",
+    "name": "CHELLI RITESH KUMAR",
+    "section": "9"
+  },
+  {
+    "id": "241FA04117",
+    "roll": "241FA04117",
+    "name": "MEDIKONDA NAGASRI APOORVA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04118",
+    "roll": "241FA04118",
+    "name": "VURMI GNANA SRI LAKSHMI GAYATHRI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04119",
+    "roll": "241FA04119",
+    "name": "SHAIK ABDUL RAHEEM",
+    "section": "9"
+  },
+  {
+    "id": "241FA04120",
+    "roll": "241FA04120",
+    "name": "JASTI PRASAD",
+    "section": "5"
+  },
+  {
+    "id": "241FA04121",
+    "roll": "241FA04121",
+    "name": "CHANDU HIMABINDHU",
+    "section": "3"
+  },
+  {
+    "id": "241FA04122",
+    "roll": "241FA04122",
+    "name": "CHALLA SAMBASIVA RAO",
+    "section": "22"
+  },
+  {
+    "id": "241FA04123",
+    "roll": "241FA04123",
+    "name": "MURUGESAN KALAI SELVI",
+    "section": "9"
+  },
+  {
     "id": "241FA04124",
     "roll": "241FA04124",
     "name": "VADRANAPU SAIRAM",
     "section": "2"
+  },
+  {
+    "id": "241FA04125",
+    "roll": "241FA04125",
+    "name": "BALLEPALLI LEELA PRAHARSHITHA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04126",
+    "roll": "241FA04126",
+    "name": "CHINNI HEMANTH KUMAR",
+    "section": "6"
+  },
+  {
+    "id": "241FA04127",
+    "roll": "241FA04127",
+    "name": "PICHIKALA HARI PRIYA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04128",
+    "roll": "241FA04128",
+    "name": "GADDAM NAGA SNEHITHA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04129",
+    "roll": "241FA04129",
+    "name": "MIRIYALA NAGA SANTOSH",
+    "section": "9"
+  },
+  {
+    "id": "241FA04130",
+    "roll": "241FA04130",
+    "name": "KANDI JAYA SAI REDDY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04131",
+    "roll": "241FA04131",
+    "name": "DAGANI MUKESH",
+    "section": "9"
+  },
+  {
+    "id": "241FA04132",
+    "roll": "241FA04132",
+    "name": "DHANA LAKSHMI VADRANAM",
+    "section": "9"
+  },
+  {
+    "id": "241FA04133",
+    "roll": "241FA04133",
+    "name": "KAPA VENUGOPAL",
+    "section": "2"
+  },
+  {
+    "id": "241FA04134",
+    "roll": "241FA04134",
+    "name": "KANALA HARI PRIYA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04135",
+    "roll": "241FA04135",
+    "name": "CHANDRA SPOORTHI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04136",
+    "roll": "241FA04136",
+    "name": "RAVELLA MOHANA PRIYA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04137",
+    "roll": "241FA04137",
+    "name": "TANNIRU VEENITHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04138",
+    "roll": "241FA04138",
+    "name": "LANKA HARSHA VARDHAN",
+    "section": "9"
+  },
+  {
+    "id": "241FA04139",
+    "roll": "241FA04139",
+    "name": "VENKATA SRUJIKA PESARLANKA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04140",
+    "roll": "241FA04140",
+    "name": "PADALA KOMAL VENKATA NAGA SAI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04141",
+    "roll": "241FA04141",
+    "name": "THUMMAPUDI YAMUNA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04142",
+    "roll": "241FA04142",
+    "name": "YADARAPU KOMALA JAHNAVI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04143",
+    "roll": "241FA04143",
+    "name": "MUPPA DIVYA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04144",
+    "roll": "241FA04144",
+    "name": "KATHI TEJASWINI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04145",
+    "roll": "241FA04145",
+    "name": "VAISHNAVI VENNA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04146",
+    "roll": "241FA04146",
+    "name": "ANNE HARSHA SAI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04147",
+    "roll": "241FA04147",
+    "name": "TRIPURAMALLU G S S SWARNIKA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04148",
+    "roll": "241FA04148",
+    "name": "TANGU MAHESH REDDY",
+    "section": "5"
+  },
+  {
+    "id": "241FA04150",
+    "roll": "241FA04150",
+    "name": "VALLAPUNENI DIVIJA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04151",
+    "roll": "241FA04151",
+    "name": "BALINA SAI VYSHNAVI",
+    "section": "22"
   },
   {
     "id": "241FA04152",
@@ -66,16 +882,298 @@
     "section": "2"
   },
   {
+    "id": "241FA04153",
+    "roll": "241FA04153",
+    "name": "NAKKA ABHIRAM",
+    "section": "22"
+  },
+  {
+    "id": "241FA04154",
+    "roll": "241FA04154",
+    "name": "SURAGANI TEJA SAI VENKATA KOTESWARI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04155",
+    "roll": "241FA04155",
+    "name": "BALA HARI KRISHNA REDDY",
+    "section": "5"
+  },
+  {
+    "id": "241FA04156",
+    "roll": "241FA04156",
+    "name": "KIKKURI YASHWANT REDDY",
+    "section": "13"
+  },
+  {
+    "id": "241FA04157",
+    "roll": "241FA04157",
+    "name": "KARNATI JHANSI RAM",
+    "section": "22"
+  },
+  {
+    "id": "241FA04158",
+    "roll": "241FA04158",
+    "name": "MANNEPALLI SAI SESHA VARSHITH",
+    "section": "5"
+  },
+  {
+    "id": "241FA04159",
+    "roll": "241FA04159",
+    "name": "PASUMARTHI TEJASRI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04160",
+    "roll": "241FA04160",
+    "name": "LAKKIMSETTY SAI VARSHITHA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04161",
+    "roll": "241FA04161",
+    "name": "ANKEM SRI RAMA TEJA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04162",
+    "roll": "241FA04162",
+    "name": "P KARTIK LAXMI SRINIVAS REDDY",
+    "section": "22"
+  },
+  {
+    "id": "241FA04163",
+    "roll": "241FA04163",
+    "name": "PEDDI NEHA PUSHPA SRI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04164",
+    "roll": "241FA04164",
+    "name": "POTHANABOINA MAHALAKSHMI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04165",
+    "roll": "241FA04165",
+    "name": "MAMILLA PREMALATHA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04166",
+    "roll": "241FA04166",
+    "name": "ADDAGADA PAVANI NAGA JYOTHI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04167",
+    "roll": "241FA04167",
+    "name": "KOTA MOHAN",
+    "section": "13"
+  },
+  {
+    "id": "241FA04168",
+    "roll": "241FA04168",
+    "name": "TAMMISETTI RAJESWAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04169",
+    "roll": "241FA04169",
+    "name": "YENUMULA VENKATA NAGA SAI POOJITHA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04170",
+    "roll": "241FA04170",
+    "name": "SHAIK RESHMA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04171",
+    "roll": "241FA04171",
+    "name": "CHOPPAKATLA POOJITHA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04172",
+    "roll": "241FA04172",
+    "name": "KODALI JEEVANA NAGA BHAVYA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04173",
+    "roll": "241FA04173",
+    "name": "VANGA VENKATA SAI CHARAN",
+    "section": "5"
+  },
+  {
+    "id": "241FA04174",
+    "roll": "241FA04174",
+    "name": "RAAVI CHANDANA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04175",
+    "roll": "241FA04175",
+    "name": "MEKALA ROHITH",
+    "section": "13"
+  },
+  {
+    "id": "241FA04177",
+    "roll": "241FA04177",
+    "name": "YALAM OM VENKATA SAI KUMAR",
+    "section": "13"
+  },
+  {
+    "id": "241FA04178",
+    "roll": "241FA04178",
+    "name": "MATURI MANIKANTA SAI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04179",
+    "roll": "241FA04179",
+    "name": "KOLLURI THANUSH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04180",
+    "roll": "241FA04180",
+    "name": "CHIRUMAMILLA DEEPTHI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04181",
+    "roll": "241FA04181",
+    "name": "RAYANKULA VIVEK",
+    "section": "4"
+  },
+  {
+    "id": "241FA04182",
+    "roll": "241FA04182",
+    "name": "MOGILICHARLA SRI SHIRDI SAI HANUMAN",
+    "section": "4"
+  },
+  {
     "id": "241FA04183",
     "roll": "241FA04183",
     "name": "SHAIK JANI BASHA",
     "section": "2"
   },
   {
+    "id": "241FA04184",
+    "roll": "241FA04184",
+    "name": "GUDE MAHINDRA SAI ARAVIND",
+    "section": "4"
+  },
+  {
+    "id": "241FA04185",
+    "roll": "241FA04185",
+    "name": "PRAYASH KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04186",
+    "roll": "241FA04186",
+    "name": "YETUKURI MOHANA SRINIVAS",
+    "section": "4"
+  },
+  {
+    "id": "241FA04187",
+    "roll": "241FA04187",
+    "name": "PARCHURI THANUJA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04188",
+    "roll": "241FA04188",
+    "name": "KOTAPATI SAI LAKSHMI CHANDRIKA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04189",
+    "roll": "241FA04189",
+    "name": "SIGILISETTY KAVYA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04190",
+    "roll": "241FA04190",
+    "name": "KUPPALA VENKATESWARA RAO",
+    "section": "5"
+  },
+  {
     "id": "241FA04191",
     "roll": "241FA04191",
     "name": "RAMAVATH PAWAN NAIK",
     "section": "2"
+  },
+  {
+    "id": "241FA04192",
+    "roll": "241FA04192",
+    "name": "RAJEEV KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04193",
+    "roll": "241FA04193",
+    "name": "MANDA VENKATA PUSHPALATHA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04194",
+    "roll": "241FA04194",
+    "name": "REGALLA DURGA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04195",
+    "roll": "241FA04195",
+    "name": "KATTULA JAGADEESH",
+    "section": "12"
+  },
+  {
+    "id": "241FA04196",
+    "roll": "241FA04196",
+    "name": "PAREPALLI SRI VENKATA SAIRAM",
+    "section": "12"
+  },
+  {
+    "id": "241FA04197",
+    "roll": "241FA04197",
+    "name": "UNDAVALLI JASWITHA SAI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04198",
+    "roll": "241FA04198",
+    "name": "MUNNANGI POORVAJA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04199",
+    "roll": "241FA04199",
+    "name": "KONDAMUDI SATHWIK",
+    "section": "4"
+  },
+  {
+    "id": "241FA04200",
+    "roll": "241FA04200",
+    "name": "DARLA KAPIL SAKETHA RAM",
+    "section": "4"
+  },
+  {
+    "id": "241FA04201",
+    "roll": "241FA04201",
+    "name": "YARRAMRAJU BHANOJI VARMA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04202",
+    "roll": "241FA04202",
+    "name": "NADELLA YASASWI",
+    "section": "13"
   },
   {
     "id": "241FA04203",
@@ -102,10 +1200,766 @@
     "section": "2"
   },
   {
+    "id": "241FA04209",
+    "roll": "241FA04209",
+    "name": "DASARI JASWANTH",
+    "section": "12"
+  },
+  {
+    "id": "241FA04210",
+    "roll": "241FA04210",
+    "name": "BOLAGANI MOHAN SAI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04211",
+    "roll": "241FA04211",
+    "name": "DARA KRISHNA BALAJI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04212",
+    "roll": "241FA04212",
+    "name": "MANCHALA HARIKA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04213",
+    "roll": "241FA04213",
+    "name": "CHAVA JOSHITHA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04214",
+    "roll": "241FA04214",
+    "name": "BELLAMKONDA BHANU TEJASRI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04215",
+    "roll": "241FA04215",
+    "name": "KATTA SRAVANTHI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04216",
+    "roll": "241FA04216",
+    "name": "GOLAM RASHMITHA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04217",
+    "roll": "241FA04217",
+    "name": "BUSI VENKATA THULASI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04219",
+    "roll": "241FA04219",
+    "name": "NANDHYALA SOWMYAREDDY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04220",
+    "roll": "241FA04220",
+    "name": "BOPPANA VARSHITHA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04221",
+    "roll": "241FA04221",
+    "name": "GADDALAPATI MADHURI BALA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04222",
+    "roll": "241FA04222",
+    "name": "MUMMANENI OM NARAYANA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04224",
+    "roll": "241FA04224",
+    "name": "CHOKKA NIVRITHA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04225",
+    "roll": "241FA04225",
+    "name": "ATCHYUTA HANSIKA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04226",
+    "roll": "241FA04226",
+    "name": "MUKKAPATI MANOJ KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04227",
+    "roll": "241FA04227",
+    "name": "SHAIK MOHAMMAD ILLIYAS",
+    "section": "14"
+  },
+  {
+    "id": "241FA04228",
+    "roll": "241FA04228",
+    "name": "JYOTHIKA PEDDIBOYINA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04229",
+    "roll": "241FA04229",
+    "name": "BADISA VENKATA GOPI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04230",
+    "roll": "241FA04230",
+    "name": "MANNE HARSHA SRIRAM",
+    "section": "12"
+  },
+  {
+    "id": "241FA04231",
+    "roll": "241FA04231",
+    "name": "TARIGOPPULA MANOHAR",
+    "section": "14"
+  },
+  {
+    "id": "241FA04232",
+    "roll": "241FA04232",
+    "name": "KAMMA MEGHANA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04234",
+    "roll": "241FA04234",
+    "name": "DAMMALAPATI HEMA MANIKANTA HARIBABU",
+    "section": "6"
+  },
+  {
+    "id": "241FA04235",
+    "roll": "241FA04235",
+    "name": "BOLLINENI ROSHITHA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04236",
+    "roll": "241FA04236",
+    "name": "ARE VIJAYA LAKSHMI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04237",
+    "roll": "241FA04237",
+    "name": "PARITALA TEJA CHANDRASEKHAR",
+    "section": "4"
+  },
+  {
+    "id": "241FA04238",
+    "roll": "241FA04238",
+    "name": "BHUPATHI KALI AKSHAYA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04239",
+    "roll": "241FA04239",
+    "name": "TAMMISETTI AASISH",
+    "section": "21"
+  },
+  {
+    "id": "241FA04240",
+    "roll": "241FA04240",
+    "name": "VELLALACHERUVU GIRVANI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04241",
+    "roll": "241FA04241",
+    "name": "GANGAVARAPU SAI SREEMANTH",
+    "section": "21"
+  },
+  {
+    "id": "241FA04242",
+    "roll": "241FA04242",
+    "name": "AKHILMANI TIRUNAGARI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04243",
+    "roll": "241FA04243",
+    "name": "GANTA ANIL",
+    "section": "4"
+  },
+  {
+    "id": "241FA04244",
+    "roll": "241FA04244",
+    "name": "YECHURI HASINI CHOWDARY",
+    "section": "4"
+  },
+  {
+    "id": "241FA04245",
+    "roll": "241FA04245",
+    "name": "ALAHARI SAITEJA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04246",
+    "roll": "241FA04246",
+    "name": "EMANI KALI KRISHNA VARA PRASAD",
+    "section": "4"
+  },
+  {
+    "id": "241FA04247",
+    "roll": "241FA04247",
+    "name": "TUMMA SASIDHAR REDDY",
+    "section": "4"
+  },
+  {
+    "id": "241FA04248",
+    "roll": "241FA04248",
+    "name": "ILLURI SAI SUSHMITHA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04249",
+    "roll": "241FA04249",
+    "name": "DESAM MYTHILI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04250",
+    "roll": "241FA04250",
+    "name": "SANDU LAKSHMAN RAO",
+    "section": "4"
+  },
+  {
+    "id": "241FA04251",
+    "roll": "241FA04251",
+    "name": "SHAIK SAMEER",
+    "section": "7"
+  },
+  {
+    "id": "241FA04252",
+    "roll": "241FA04252",
+    "name": "NAGARAJU LIKHITHA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04253",
+    "roll": "241FA04253",
+    "name": "UNDAVALLI GEETHANJALI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04254",
+    "roll": "241FA04254",
+    "name": "APPALA ABHITEJA SAI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04255",
+    "roll": "241FA04255",
+    "name": "SHAIK KHAJA MUSKAN",
+    "section": "7"
+  },
+  {
+    "id": "241FA04257",
+    "roll": "241FA04257",
+    "name": "PATHAN IMRAN KHAN",
+    "section": "4"
+  },
+  {
+    "id": "241FA04258",
+    "roll": "241FA04258",
+    "name": "JONNA KUMAR SIVA SAI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04259",
+    "roll": "241FA04259",
+    "name": "MODAPALLI JAYARAM CHARI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04260",
+    "roll": "241FA04260",
+    "name": "LANKAPALLI TEJA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04261",
+    "roll": "241FA04261",
+    "name": "NEMALA DEVA HARSHA SAI MANIKANTA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04262",
+    "roll": "241FA04262",
+    "name": "GOGISETTY VYSHNAVI NAIDU",
+    "section": "4"
+  },
+  {
+    "id": "241FA04263",
+    "roll": "241FA04263",
+    "name": "MALASANI NIKHITHA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04265",
+    "roll": "241FA04265",
+    "name": "BATTULA VENKATA NAGA KOTI ANIL KUMAR",
+    "section": "1"
+  },
+  {
+    "id": "241FA04266",
+    "roll": "241FA04266",
+    "name": "SYED AKHIF",
+    "section": "12"
+  },
+  {
+    "id": "241FA04267",
+    "roll": "241FA04267",
+    "name": "CHUTTURI BHANU SRIKAR SAI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04268",
+    "roll": "241FA04268",
+    "name": "KATTA HEMA SANKAR VEERA ASWANT",
+    "section": "14"
+  },
+  {
+    "id": "241FA04269",
+    "roll": "241FA04269",
+    "name": "PONNAM BINDHU SRI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04270",
+    "roll": "241FA04270",
+    "name": "REDDY SAVARNIKA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04271",
+    "roll": "241FA04271",
+    "name": "THOTA LAHARI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04272",
+    "roll": "241FA04272",
+    "name": "BITRA HEMAKESH AYYAPPA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04274",
+    "roll": "241FA04274",
+    "name": "HARI JAHNAVI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04275",
+    "roll": "241FA04275",
+    "name": "KANAGALA PARIPURNA PRASAD",
+    "section": "7"
+  },
+  {
+    "id": "241FA04276",
+    "roll": "241FA04276",
+    "name": "SHAIK SHIFA ANJUM",
+    "section": "7"
+  },
+  {
+    "id": "241FA04277",
+    "roll": "241FA04277",
+    "name": "REGULA VENKATA NIKHIL CHOWDARY",
+    "section": "12"
+  },
+  {
+    "id": "241FA04278",
+    "roll": "241FA04278",
+    "name": "MUDRABOINA VIJAYA LAKSHMI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04279",
+    "roll": "241FA04279",
+    "name": "BHUVANAGIRI DHEERAJ",
+    "section": "12"
+  },
+  {
+    "id": "241FA04280",
+    "roll": "241FA04280",
+    "name": "INAVOLU AKASH BHARADWAZ",
+    "section": "12"
+  },
+  {
+    "id": "241FA04281",
+    "roll": "241FA04281",
+    "name": "GANGAVARAPU HARIKA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04282",
+    "roll": "241FA04282",
+    "name": "CHERUKURU RENUKA BHARGAVI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04283",
+    "roll": "241FA04283",
+    "name": "UDAY BAVIREDDY",
+    "section": "7"
+  },
+  {
+    "id": "241FA04284",
+    "roll": "241FA04284",
+    "name": "MEKA SIVA KUMAR",
+    "section": "7"
+  },
+  {
+    "id": "241FA04285",
+    "roll": "241FA04285",
+    "name": "HIMAVATH DANDAMUDI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04286",
+    "roll": "241FA04286",
+    "name": "POTHARLANKA SEMANTHIKA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04287",
+    "roll": "241FA04287",
+    "name": "VEERISETTI BHARGAVI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04288",
+    "roll": "241FA04288",
+    "name": "GOLLAPUDI NAGA PRAMOD GUPTA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04289",
+    "roll": "241FA04289",
+    "name": "PALLAPROLU NIKHIL SAI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04290",
+    "roll": "241FA04290",
+    "name": "TELAGAMSETTY SIVAMEGHANA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04292",
+    "roll": "241FA04292",
+    "name": "GUDIPATI BALA MANIKANTA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04293",
+    "roll": "241FA04293",
+    "name": "MATTUPALLI THIRU SHEKAR",
+    "section": "11"
+  },
+  {
+    "id": "241FA04294",
+    "roll": "241FA04294",
+    "name": "KAMJULA LAHARI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04295",
+    "roll": "241FA04295",
+    "name": "KATTA SAHITHI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04296",
+    "roll": "241FA04296",
+    "name": "PEDDI BHAVYA SRI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04297",
+    "roll": "241FA04297",
+    "name": "KAMISETTY PALLAVI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04298",
+    "roll": "241FA04298",
+    "name": "INUPAMUKKALA SAHITHI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04299",
+    "roll": "241FA04299",
+    "name": "GALI LAKSHMI JAHNAVI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04300",
+    "roll": "241FA04300",
+    "name": "DANDA SRIJA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04301",
+    "roll": "241FA04301",
+    "name": "KORRAPATI NIKHIL",
+    "section": "14"
+  },
+  {
+    "id": "241FA04302",
+    "roll": "241FA04302",
+    "name": "CHANUMOLU POOJITHA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04303",
+    "roll": "241FA04303",
+    "name": "AKANKSHA SAI YEDURURI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04304",
+    "roll": "241FA04304",
+    "name": "DANDE AKHILA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04305",
+    "roll": "241FA04305",
+    "name": "BANDI VENGAMAMBA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04306",
+    "roll": "241FA04306",
+    "name": "SYED NAZIMA",
+    "section": "17"
+  },
+  {
     "id": "241FA04307",
     "roll": "241FA04307",
     "name": "ADAPA PRANITH REDDY",
     "section": "2"
+  },
+  {
+    "id": "241FA04308",
+    "roll": "241FA04308",
+    "name": "CHALLA DEEPIKA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04309",
+    "roll": "241FA04309",
+    "name": "SHAIK RUKSANA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04310",
+    "roll": "241FA04310",
+    "name": "KALLEPALLI SAI VENKATA SATYA PHANI KASYAP",
+    "section": "22"
+  },
+  {
+    "id": "241FA04312",
+    "roll": "241FA04312",
+    "name": "KAVURI PAVAN SAI RAM LIKHITH",
+    "section": "7"
+  },
+  {
+    "id": "241FA04313",
+    "roll": "241FA04313",
+    "name": "POPURI HARSHITHA LAKSHMI KUMARI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04314",
+    "roll": "241FA04314",
+    "name": "NAVULURI CHAYANAND",
+    "section": "14"
+  },
+  {
+    "id": "241FA04315",
+    "roll": "241FA04315",
+    "name": "LAKKOJU SAI RAKESH",
+    "section": "14"
+  },
+  {
+    "id": "241FA04316",
+    "roll": "241FA04316",
+    "name": "CHANDOLU LAKSHMI SAHITHI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04317",
+    "roll": "241FA04317",
+    "name": "BALLEPALLI ASRITHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04318",
+    "roll": "241FA04318",
+    "name": "SHAIK BANIF KHASIM",
+    "section": "14"
+  },
+  {
+    "id": "241FA04319",
+    "roll": "241FA04319",
+    "name": "PORUMALLA MADHAVI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04320",
+    "roll": "241FA04320",
+    "name": "TALARI SANJAY",
+    "section": "14"
+  },
+  {
+    "id": "241FA04321",
+    "roll": "241FA04321",
+    "name": "RAJESH KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04322",
+    "roll": "241FA04322",
+    "name": "PILLI GEETHIKA SAI SANTHOSHINI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04323",
+    "roll": "241FA04323",
+    "name": "RAJAVARAPU KHANISHQ VENKAT",
+    "section": "7"
+  },
+  {
+    "id": "241FA04324",
+    "roll": "241FA04324",
+    "name": "DADINABOINA LOKESH NAGA GOPI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04325",
+    "roll": "241FA04325",
+    "name": "NEKKALAPU NAGA PAVAN SAI SRIRAM",
+    "section": "5"
+  },
+  {
+    "id": "241FA04326",
+    "roll": "241FA04326",
+    "name": "ROHIT MAHAKUD",
+    "section": "16"
+  },
+  {
+    "id": "241FA04327",
+    "roll": "241FA04327",
+    "name": "CHALLAGUNDLA ABHI RISON",
+    "section": "14"
+  },
+  {
+    "id": "241FA04328",
+    "roll": "241FA04328",
+    "name": "BOINA PAVAN SAI PRAVEEN",
+    "section": "7"
+  },
+  {
+    "id": "241FA04329",
+    "roll": "241FA04329",
+    "name": "TAMMISETTI CHIRANJEEVI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04330",
+    "roll": "241FA04330",
+    "name": "MANDAVA JYOTHSNA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04331",
+    "roll": "241FA04331",
+    "name": "PURAM MOHANA SRIJA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04332",
+    "roll": "241FA04332",
+    "name": "SHAIK AJMAL",
+    "section": "7"
+  },
+  {
+    "id": "241FA04333",
+    "roll": "241FA04333",
+    "name": "KUPPAGIRI ANUSHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04334",
+    "roll": "241FA04334",
+    "name": "ADDA SAI LIKHITHA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04335",
+    "roll": "241FA04335",
+    "name": "JAMPANI SRI MANI DEEPAK",
+    "section": "7"
+  },
+  {
+    "id": "241FA04336",
+    "roll": "241FA04336",
+    "name": "MADDULA LAKSHMI PARVATHI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04337",
+    "roll": "241FA04337",
+    "name": "BANDARUPALLI AKHIL",
+    "section": "7"
+  },
+  {
+    "id": "241FA04338",
+    "roll": "241FA04338",
+    "name": "KUNDETI NAGA DHASHMITHA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04339",
+    "roll": "241FA04339",
+    "name": "S VEEKSHITHA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04340",
+    "roll": "241FA04340",
+    "name": "ADUSUMALLI BHARGAVI SAI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04341",
+    "roll": "241FA04341",
+    "name": "VADDE BHUVANA TEJA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04342",
+    "roll": "241FA04342",
+    "name": "TULLIMILLI GOPI PHANINDRA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04343",
+    "roll": "241FA04343",
+    "name": "CHAVA SIRISHA",
+    "section": "5"
   },
   {
     "id": "241FA04344",
@@ -114,10 +1968,82 @@
     "section": "2"
   },
   {
+    "id": "241FA04345",
+    "roll": "241FA04345",
+    "name": "TADIBOINA SIVA KUMAR",
+    "section": "4"
+  },
+  {
+    "id": "241FA04347",
+    "roll": "241FA04347",
+    "name": "CHALLA CHARISHMA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04348",
+    "roll": "241FA04348",
+    "name": "THOTA HARI KRISHNA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04350",
+    "roll": "241FA04350",
+    "name": "KANAGALA DHARAHAS MOURYA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04351",
+    "roll": "241FA04351",
+    "name": "THOTAKURA AMRUTHA SAI SRI CHANDRIKA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04352",
+    "roll": "241FA04352",
+    "name": "SEELAM BHAVANA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04353",
+    "roll": "241FA04353",
+    "name": "PAPPULA GAYATHRI SOWMYA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04355",
+    "roll": "241FA04355",
+    "name": "DODDAKA GOPI NADH",
+    "section": "9"
+  },
+  {
+    "id": "241FA04356",
+    "roll": "241FA04356",
+    "name": "BIKKINA AMRUTHA VALLI",
+    "section": "19"
+  },
+  {
     "id": "241FA04357",
     "roll": "241FA04357",
     "name": "SRIVALLI KATYAYANI TANGIRALA",
     "section": "2"
+  },
+  {
+    "id": "241FA04358",
+    "roll": "241FA04358",
+    "name": "PARIMI VARA PRASAD",
+    "section": "8"
+  },
+  {
+    "id": "241FA04359",
+    "roll": "241FA04359",
+    "name": "BELLAMKONDA BALA VENKATA SAI TEJA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04360",
+    "roll": "241FA04360",
+    "name": "KARANAM MOKSHAGNA",
+    "section": "9"
   },
   {
     "id": "241FA04361",
@@ -132,10 +2058,700 @@
     "section": "2"
   },
   {
+    "id": "241FA04363",
+    "roll": "241FA04363",
+    "name": "KONDAVEETI MANASA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04364",
+    "roll": "241FA04364",
+    "name": "AKURATI YAMINI SRI HARSHITA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04365",
+    "roll": "241FA04365",
+    "name": "PONNAGANTI NAGA VENKATA SIVA GANESH",
+    "section": "22"
+  },
+  {
+    "id": "241FA04366",
+    "roll": "241FA04366",
+    "name": "LELLA PARTHIV REDDY",
+    "section": "19"
+  },
+  {
+    "id": "241FA04367",
+    "roll": "241FA04367",
+    "name": "BADUGU STANLEY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04368",
+    "roll": "241FA04368",
+    "name": "MUPPA VENKATA KUSUMA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04369",
+    "roll": "241FA04369",
+    "name": "BATCHU SATHVIKA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04371",
+    "roll": "241FA04371",
+    "name": "CHEGIREDDY VENKATA NARENDRA REDDY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04372",
+    "roll": "241FA04372",
+    "name": "KATAKAM SRIJA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04374",
+    "roll": "241FA04374",
+    "name": "SIVAPURAM HASINI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04375",
+    "roll": "241FA04375",
+    "name": "BAJI AHAMED BAIG",
+    "section": "6"
+  },
+  {
+    "id": "241FA04376",
+    "roll": "241FA04376",
+    "name": "AMBATI DURGA NAGA LAKSHMI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04378",
+    "roll": "241FA04378",
+    "name": "DOPPALAPUDI KUMARA SWAMI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04379",
+    "roll": "241FA04379",
+    "name": "MOTAMARRI SRIJA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04380",
+    "roll": "241FA04380",
+    "name": "KODURU NAMITHA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04381",
+    "roll": "241FA04381",
+    "name": "VINNAKOTA VIJAYAKRISHNA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04382",
+    "roll": "241FA04382",
+    "name": "MOHAMMAD SALMA SHAHEEN",
+    "section": "13"
+  },
+  {
+    "id": "241FA04383",
+    "roll": "241FA04383",
+    "name": "PALADUGU RAVI TEJA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04384",
+    "roll": "241FA04384",
+    "name": "KALLAM PURNA SEKHAR REDDY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04385",
+    "roll": "241FA04385",
+    "name": "CHENNURI HARINI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04386",
+    "roll": "241FA04386",
+    "name": "VUMMADISETTI SHASHANK",
+    "section": "9"
+  },
+  {
+    "id": "241FA04387",
+    "roll": "241FA04387",
+    "name": "BURA RAAGAAMRUTHA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04388",
+    "roll": "241FA04388",
+    "name": "NELLURI NAVYA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04389",
+    "roll": "241FA04389",
+    "name": "NOONI VARUN SRI RAMA CHOWADARY",
+    "section": "13"
+  },
+  {
+    "id": "241FA04390",
+    "roll": "241FA04390",
+    "name": "RAJABOYINA DEVARAJ",
+    "section": "6"
+  },
+  {
+    "id": "241FA04391",
+    "roll": "241FA04391",
+    "name": "KOMMINENI RAVI DEVI RAJU",
+    "section": "12"
+  },
+  {
+    "id": "241FA04392",
+    "roll": "241FA04392",
+    "name": "VAKA ROHITH",
+    "section": "9"
+  },
+  {
+    "id": "241FA04393",
+    "roll": "241FA04393",
+    "name": "VAKA HARI VENKATA RAM",
+    "section": "8"
+  },
+  {
+    "id": "241FA04394",
+    "roll": "241FA04394",
+    "name": "JAVVAJI ADITHYA RAM",
+    "section": "9"
+  },
+  {
+    "id": "241FA04395",
+    "roll": "241FA04395",
+    "name": "SHAIK FAZAL AHMAD",
+    "section": "9"
+  },
+  {
+    "id": "241FA04396",
+    "roll": "241FA04396",
+    "name": "YADLAPALLI DINESH BABU",
+    "section": "9"
+  },
+  {
+    "id": "241FA04397",
+    "roll": "241FA04397",
+    "name": "DUGGEMPUDI VENKATA NAGA LAKSHMI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04398",
+    "roll": "241FA04398",
+    "name": "BODDOJI PALLAVI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04399",
+    "roll": "241FA04399",
+    "name": "SILARI SUPRAJA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04400",
+    "roll": "241FA04400",
+    "name": "KARRI THRISHA SAI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04401",
+    "roll": "241FA04401",
+    "name": "PATHAN YASIN",
+    "section": "9"
+  },
+  {
+    "id": "241FA04402",
+    "roll": "241FA04402",
+    "name": "NAGIREDDY JAYA SANKAR",
+    "section": "11"
+  },
+  {
+    "id": "241FA04403",
+    "roll": "241FA04403",
+    "name": "HUNENDRA PARVATHANENI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04404",
+    "roll": "241FA04404",
+    "name": "SAMPATHI PRAVALLIKA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04405",
+    "roll": "241FA04405",
+    "name": "VEERISETTY VYSHNAVI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04406",
+    "roll": "241FA04406",
+    "name": "CHALICHAM THANMAI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04407",
+    "roll": "241FA04407",
+    "name": "DARSI THRIMAHESWARI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04408",
+    "roll": "241FA04408",
+    "name": "JAMI SAI GUPTHA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04409",
+    "roll": "241FA04409",
+    "name": "BOLLIMUNTHA PREM SWAROOP",
+    "section": "9"
+  },
+  {
+    "id": "241FA04410",
+    "roll": "241FA04410",
+    "name": "SRIRAM SAIPRAGNESH",
+    "section": "19"
+  },
+  {
+    "id": "241FA04411",
+    "roll": "241FA04411",
+    "name": "VADDI SRIKAR BABU",
+    "section": "6"
+  },
+  {
+    "id": "241FA04412",
+    "roll": "241FA04412",
+    "name": "SHIVAM KUMAR",
+    "section": "14"
+  },
+  {
+    "id": "241FA04413",
+    "roll": "241FA04413",
+    "name": "GHANTA VIGNESH",
+    "section": "11"
+  },
+  {
+    "id": "241FA04414",
+    "roll": "241FA04414",
+    "name": "MADALA DHANUSH DEEPAK",
+    "section": "11"
+  },
+  {
+    "id": "241FA04415",
+    "roll": "241FA04415",
+    "name": "SHAIK MOIN AHMAD",
+    "section": "11"
+  },
+  {
+    "id": "241FA04416",
+    "roll": "241FA04416",
+    "name": "MUPPALA MEGHANA CHOWDARY",
+    "section": "6"
+  },
+  {
+    "id": "241FA04418",
+    "roll": "241FA04418",
+    "name": "VASIREDDY HARIESHWAR",
+    "section": "9"
+  },
+  {
+    "id": "241FA04419",
+    "roll": "241FA04419",
+    "name": "PINNAMANENI ANJANI KUMAR",
+    "section": "19"
+  },
+  {
+    "id": "241FA04420",
+    "roll": "241FA04420",
+    "name": "NALLABOTHULA MANOHAR SAI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04421",
+    "roll": "241FA04421",
+    "name": "BARMA VENNELA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04422",
+    "roll": "241FA04422",
+    "name": "DHARMIREDDI MANJULA DEVI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04423",
+    "roll": "241FA04423",
+    "name": "ALUGUPALLY SUSHMA SWARAJ",
+    "section": "22"
+  },
+  {
+    "id": "241FA04424",
+    "roll": "241FA04424",
+    "name": "JAGARLAPUDI VENKATA SAI MANASWINI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04425",
+    "roll": "241FA04425",
+    "name": "GRANDHI SARVAN",
+    "section": "11"
+  },
+  {
+    "id": "241FA04426",
+    "roll": "241FA04426",
+    "name": "TEPPALI CHAITANYA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04427",
+    "roll": "241FA04427",
+    "name": "KALASANI ANUSRI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04428",
+    "roll": "241FA04428",
+    "name": "GOOLI CHETHAN KARTHIK REDDY",
+    "section": "18"
+  },
+  {
+    "id": "241FA04429",
+    "roll": "241FA04429",
+    "name": "INNAMURI VENKATA BALA SRUJANA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04430",
+    "roll": "241FA04430",
+    "name": "VANGA SUMANTH REDDY",
+    "section": "11"
+  },
+  {
+    "id": "241FA04431",
+    "roll": "241FA04431",
+    "name": "SARIKONDA GAYATHRI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04432",
+    "roll": "241FA04432",
+    "name": "DRONADULA NAGASIRI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04433",
+    "roll": "241FA04433",
+    "name": "KALAKONDA HARSHA VARDHINI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04434",
+    "roll": "241FA04434",
+    "name": "YARRAM VENKATA DEEPTHI SRI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04435",
+    "roll": "241FA04435",
+    "name": "MOPIDEVI THANUJA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04436",
+    "roll": "241FA04436",
+    "name": "YELIKA PAVANI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04437",
+    "roll": "241FA04437",
+    "name": "GANTALA CHARAN MOHAN",
+    "section": "16"
+  },
+  {
+    "id": "241FA04438",
+    "roll": "241FA04438",
+    "name": "SATULURI GOPIKA SRI SAI SUSMITHA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04439",
+    "roll": "241FA04439",
+    "name": "KANDEPU NEHAN SAI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04440",
+    "roll": "241FA04440",
+    "name": "ANNAPUREDDY VARALAKSHMI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04441",
+    "roll": "241FA04441",
+    "name": "NALLURI VENKATA SPURTHIKA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04442",
+    "roll": "241FA04442",
+    "name": "RAPURI VENKATA SUBRAMANYA SAI SREEHARSHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04443",
+    "roll": "241FA04443",
+    "name": "PAGOLU VENKATA RAGHAVA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04444",
+    "roll": "241FA04444",
+    "name": "AYINAVOLU DHARANI CHAND",
+    "section": "20"
+  },
+  {
+    "id": "241FA04445",
+    "roll": "241FA04445",
+    "name": "MEKALA SONY",
+    "section": "17"
+  },
+  {
+    "id": "241FA04446",
+    "roll": "241FA04446",
+    "name": "DUGGEMPUDI RAMESH",
+    "section": "19"
+  },
+  {
+    "id": "241FA04447",
+    "roll": "241FA04447",
+    "name": "BARMA HEMANTH",
+    "section": "16"
+  },
+  {
+    "id": "241FA04448",
+    "roll": "241FA04448",
+    "name": "PALEM USHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04449",
+    "roll": "241FA04449",
+    "name": "YARAGADDA VENKATA NARESH YADAV",
+    "section": "13"
+  },
+  {
+    "id": "241FA04450",
+    "roll": "241FA04450",
+    "name": "POLURU YAGNA SRINIVASA REDDY",
+    "section": "17"
+  },
+  {
+    "id": "241FA04451",
+    "roll": "241FA04451",
+    "name": "BOGGAVARAPU VENKATA CHANDRA KARUNYA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04452",
+    "roll": "241FA04452",
+    "name": "MYNENI SRIVALLIKA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04453",
+    "roll": "241FA04453",
+    "name": "SNEHAL PANCHARIYA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04454",
+    "roll": "241FA04454",
+    "name": "MAINENI SAI SUBHANA SRI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04455",
+    "roll": "241FA04455",
+    "name": "PAPPU BHAGYA SRI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04456",
+    "roll": "241FA04456",
+    "name": "PINNIKA ANUSHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04457",
+    "roll": "241FA04457",
+    "name": "NARIPEDDI YUVATEJA THARANI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04458",
+    "roll": "241FA04458",
+    "name": "POKALA PREM CHAND",
+    "section": "17"
+  },
+  {
+    "id": "241FA04459",
+    "roll": "241FA04459",
+    "name": "PARA HEMANTH",
+    "section": "16"
+  },
+  {
+    "id": "241FA04461",
+    "roll": "241FA04461",
+    "name": "NAMBURI MAHITH",
+    "section": "16"
+  },
+  {
+    "id": "241FA04462",
+    "roll": "241FA04462",
+    "name": "SADINENI SRIHARI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04463",
+    "roll": "241FA04463",
+    "name": "SHAIK AMEENA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04464",
+    "roll": "241FA04464",
+    "name": "VUNNAM SAI GOPI CHAND",
+    "section": "4"
+  },
+  {
+    "id": "241FA04465",
+    "roll": "241FA04465",
+    "name": "NUKA HEMA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04467",
+    "roll": "241FA04467",
+    "name": "KUKKA VEDESWARA SARVANANDU",
+    "section": "10"
+  },
+  {
+    "id": "241FA04468",
+    "roll": "241FA04468",
+    "name": "MALLARAPU JISHNUMATHI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04469",
+    "roll": "241FA04469",
+    "name": "PASUPULETI SHANMUKHA VARDHAN",
+    "section": "16"
+  },
+  {
+    "id": "241FA04470",
+    "roll": "241FA04470",
+    "name": "DEVARAPALLI THARUN",
+    "section": "8"
+  },
+  {
+    "id": "241FA04471",
+    "roll": "241FA04471",
+    "name": "UPPUTURI ROHITHA NAGA LAKSHMI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04472",
+    "roll": "241FA04472",
+    "name": "KATTA HIMA SAI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04473",
+    "roll": "241FA04473",
+    "name": "PANDI VENKATESWARA RAO",
+    "section": "16"
+  },
+  {
+    "id": "241FA04474",
+    "roll": "241FA04474",
+    "name": "TURAKA SANDEEP",
+    "section": "7"
+  },
+  {
+    "id": "241FA04475",
+    "roll": "241FA04475",
+    "name": "MD ASAD RAZA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04476",
+    "roll": "241FA04476",
+    "name": "BOTTU HEMANTH NAGA SAI",
+    "section": "19"
+  },
+  {
     "id": "241FA04477",
     "roll": "241FA04477",
     "name": "SHAIK ASHRAF",
     "section": "2"
+  },
+  {
+    "id": "241FA04478",
+    "roll": "241FA04478",
+    "name": "JONNALA VENKATA SURYA PRATHAP REDDY",
+    "section": "19"
+  },
+  {
+    "id": "241FA04479",
+    "roll": "241FA04479",
+    "name": "JAYANT KUMAR",
+    "section": "10"
+  },
+  {
+    "id": "241FA04480",
+    "roll": "241FA04480",
+    "name": "GUDIPUDI JASWANTH NAIDU",
+    "section": "11"
+  },
+  {
+    "id": "241FA04481",
+    "roll": "241FA04481",
+    "name": "SADINENI JOTHI CHARAN",
+    "section": "3"
+  },
+  {
+    "id": "241FA04482",
+    "roll": "241FA04482",
+    "name": "MULLAPUDI ABHIRAM CHOWDARY",
+    "section": "16"
+  },
+  {
+    "id": "241FA04483",
+    "roll": "241FA04483",
+    "name": "PANGULURI BHARGAV",
+    "section": "10"
+  },
+  {
+    "id": "241FA04484",
+    "roll": "241FA04484",
+    "name": "YEDLAPALLI RAKESH SAI",
+    "section": "7"
   },
   {
     "id": "241FA04485",
@@ -144,10 +2760,496 @@
     "section": "2"
   },
   {
+    "id": "241FA04486",
+    "roll": "241FA04486",
+    "name": "THAMIDHALA NAGA VIVEK REDDY",
+    "section": "19"
+  },
+  {
+    "id": "241FA04488",
+    "roll": "241FA04488",
+    "name": "MANIKONDA PARDHA SARADHI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04489",
+    "roll": "241FA04489",
+    "name": "YADLAPALLI JEEVAN LAKSHMI KUMAR BABU",
+    "section": "6"
+  },
+  {
+    "id": "241FA04491",
+    "roll": "241FA04491",
+    "name": "KANCHARLA SAHITHI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04492",
+    "roll": "241FA04492",
+    "name": "BUTHUKURI SUNITHA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04493",
+    "roll": "241FA04493",
+    "name": "CHERUKURI UHANJALI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04494",
+    "roll": "241FA04494",
+    "name": "KALEPALLI NIKHIL",
+    "section": "17"
+  },
+  {
+    "id": "241FA04495",
+    "roll": "241FA04495",
+    "name": "SHAIK HIBA THARUNNUM",
+    "section": "20"
+  },
+  {
+    "id": "241FA04496",
+    "roll": "241FA04496",
+    "name": "GUGGILAM JUHITHA SUMATHI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04498",
+    "roll": "241FA04498",
+    "name": "POLASAM LAKSHMANA SAI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04499",
+    "roll": "241FA04499",
+    "name": "BATTULA SAMBA SIVENDRA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04500",
+    "roll": "241FA04500",
+    "name": "KOMMINENI SAI SNEHA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04501",
+    "roll": "241FA04501",
+    "name": "MANNEM JYOTHIRLATHA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04502",
+    "roll": "241FA04502",
+    "name": "PASUPULETI LAKSHMI KARTHIK",
+    "section": "17"
+  },
+  {
+    "id": "241FA04504",
+    "roll": "241FA04504",
+    "name": "BALINENI NAGA MOUNIKA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04505",
+    "roll": "241FA04505",
+    "name": "ISUKAPATLA GANESH",
+    "section": "22"
+  },
+  {
+    "id": "241FA04506",
+    "roll": "241FA04506",
+    "name": "VENIGALLA SAMHITH",
+    "section": "22"
+  },
+  {
+    "id": "241FA04507",
+    "roll": "241FA04507",
+    "name": "NANNURI BHANU PRAKASH",
+    "section": "13"
+  },
+  {
+    "id": "241FA04508",
+    "roll": "241FA04508",
+    "name": "AKULA JITHENDRA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04509",
+    "roll": "241FA04509",
+    "name": "JAKKA SWAPNIKA KRISHNA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04510",
+    "roll": "241FA04510",
+    "name": "DEVIREDDY SRI HARI KRISHNA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04511",
+    "roll": "241FA04511",
+    "name": "THUMATI VENKATA ROHITH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04512",
+    "roll": "241FA04512",
+    "name": "SEEMAKURTHI RUPASRI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04513",
+    "roll": "241FA04513",
+    "name": "SARIPELLA BALA SRAVANTHI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04514",
+    "roll": "241FA04514",
+    "name": "THOKALA CHANDANA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04515",
+    "roll": "241FA04515",
+    "name": "SANKA THANVITHA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04517",
+    "roll": "241FA04517",
+    "name": "TUNGALA NAVYA SRI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04518",
+    "roll": "241FA04518",
+    "name": "IDAPALAPATI HARDHIK",
+    "section": "13"
+  },
+  {
+    "id": "241FA04519",
+    "roll": "241FA04519",
+    "name": "KARANAM MOKSHITHA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04520",
+    "roll": "241FA04520",
+    "name": "VANDANAPU HEMANTH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04521",
+    "roll": "241FA04521",
+    "name": "RAMISETTY MOHANA NAGA PRIYA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04522",
+    "roll": "241FA04522",
+    "name": "MANGA MUKESH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04523",
+    "roll": "241FA04523",
+    "name": "SYAMALA HARSHITH REDDY",
+    "section": "1"
+  },
+  {
+    "id": "241FA04524",
+    "roll": "241FA04524",
+    "name": "YARRA LAKSHMI CHAITANYA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04525",
+    "roll": "241FA04525",
+    "name": "LOKARAPU MADHU",
+    "section": "20"
+  },
+  {
+    "id": "241FA04526",
+    "roll": "241FA04526",
+    "name": "POLEPALLI SAI YASHASWINI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04527",
+    "roll": "241FA04527",
+    "name": "KOMMI LASYA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04528",
+    "roll": "241FA04528",
+    "name": "RAVINUTALA PAVAN SAI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04529",
+    "roll": "241FA04529",
+    "name": "SAGI VENKATA SAI RAM",
+    "section": "1"
+  },
+  {
+    "id": "241FA04530",
+    "roll": "241FA04530",
+    "name": "VENNA SRINIVASA REDDY",
+    "section": "5"
+  },
+  {
+    "id": "241FA04531",
+    "roll": "241FA04531",
+    "name": "BYKA MOHAN KRISHNA REDDY",
+    "section": "17"
+  },
+  {
+    "id": "241FA04532",
+    "roll": "241FA04532",
+    "name": "MATURU GEETHIKA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04533",
+    "roll": "241FA04533",
+    "name": "LUKKA VENKATESH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04534",
+    "roll": "241FA04534",
+    "name": "BABUL KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04535",
+    "roll": "241FA04535",
+    "name": "MAGANTI DHANUSH",
+    "section": "13"
+  },
+  {
+    "id": "241FA04536",
+    "roll": "241FA04536",
+    "name": "RANJNA RAY",
+    "section": "22"
+  },
+  {
+    "id": "241FA04537",
+    "roll": "241FA04537",
+    "name": "BHIMA GEETHIKA SAI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04538",
+    "roll": "241FA04538",
+    "name": "VARRI TEJA SAI KIRAN",
+    "section": "1"
+  },
+  {
+    "id": "241FA04539",
+    "roll": "241FA04539",
+    "name": "GURRAM PRASANNA LAKSHMI PRANATHI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04540",
+    "roll": "241FA04540",
+    "name": "SHAIK MOHAMMAD SHOYAB AKMAL",
+    "section": "1"
+  },
+  {
+    "id": "241FA04541",
+    "roll": "241FA04541",
+    "name": "BUGGINENI TEJA SRI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04542",
+    "roll": "241FA04542",
+    "name": "GAJULA SANJANA GAYATRI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04543",
+    "roll": "241FA04543",
+    "name": "KORRAPATI SUPRAJA LAKSHMI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04544",
+    "roll": "241FA04544",
+    "name": "VEMULA BALU",
+    "section": "1"
+  },
+  {
+    "id": "241FA04545",
+    "roll": "241FA04545",
+    "name": "KALISETTI KUMARI MAHITHA",
+    "section": "11"
+  },
+  {
     "id": "241FA04546",
     "roll": "241FA04546",
     "name": "MALLELA LAKSHMI LAVANYA",
     "section": "2"
+  },
+  {
+    "id": "241FA04548",
+    "roll": "241FA04548",
+    "name": "DANDAMUDI HANSIKA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04549",
+    "roll": "241FA04549",
+    "name": "TINKAL KUMAR",
+    "section": "7"
+  },
+  {
+    "id": "241FA04551",
+    "roll": "241FA04551",
+    "name": "MACHIRAJU JASWANTH",
+    "section": "6"
+  },
+  {
+    "id": "241FA04552",
+    "roll": "241FA04552",
+    "name": "AYUSH KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04553",
+    "roll": "241FA04553",
+    "name": "KALAVA SRAVAN KUMAR",
+    "section": "1"
+  },
+  {
+    "id": "241FA04554",
+    "roll": "241FA04554",
+    "name": "VELPULA DEVI NAGA VYSHNAVI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04555",
+    "roll": "241FA04555",
+    "name": "NELLURI BABY RAGHAVI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04556",
+    "roll": "241FA04556",
+    "name": "NALLEBOINA ESWARA SAI MANIKANTA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04557",
+    "roll": "241FA04557",
+    "name": "VANGARA SAI NAGA KOUSHIK",
+    "section": "11"
+  },
+  {
+    "id": "241FA04558",
+    "roll": "241FA04558",
+    "name": "NALLANI TRINADH",
+    "section": "4"
+  },
+  {
+    "id": "241FA04559",
+    "roll": "241FA04559",
+    "name": "MUDUNDI NISHITHAA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04560",
+    "roll": "241FA04560",
+    "name": "KONDURU MAHESWAR",
+    "section": "17"
+  },
+  {
+    "id": "241FA04561",
+    "roll": "241FA04561",
+    "name": "SHAIK AFEESHA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04562",
+    "roll": "241FA04562",
+    "name": "TENETI YAGNESHWAR REDDY",
+    "section": "22"
+  },
+  {
+    "id": "241FA04563",
+    "roll": "241FA04563",
+    "name": "KATASANI SAI ANJANA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04564",
+    "roll": "241FA04564",
+    "name": "GALLA VENKATA NAGA YASASWINI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04565",
+    "roll": "241FA04565",
+    "name": "YEMIREDDY PURUSHOTHAM REDDY",
+    "section": "14"
+  },
+  {
+    "id": "241FA04567",
+    "roll": "241FA04567",
+    "name": "PENUGONDA MANASVI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04569",
+    "roll": "241FA04569",
+    "name": "VANKA DURGA PRASAD",
+    "section": "16"
+  },
+  {
+    "id": "241FA04570",
+    "roll": "241FA04570",
+    "name": "MUVVA BHANU SANJAY",
+    "section": "18"
+  },
+  {
+    "id": "241FA04572",
+    "roll": "241FA04572",
+    "name": "DAVULURI PRAHARSHA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04573",
+    "roll": "241FA04573",
+    "name": "UGGALA GEETHA SIVA CHARAN NAIDU",
+    "section": "20"
+  },
+  {
+    "id": "241FA04574",
+    "roll": "241FA04574",
+    "name": "AMBATI LAKSHMI HEMALATHA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04575",
+    "roll": "241FA04575",
+    "name": "JANGA JASWANTH REDDY",
+    "section": "20"
+  },
+  {
+    "id": "241FA04576",
+    "roll": "241FA04576",
+    "name": "KISARI MANASA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04577",
+    "roll": "241FA04577",
+    "name": "DURISALA RAJESH",
+    "section": "14"
   },
   {
     "id": "241FA04579",
@@ -156,10 +3258,70 @@
     "section": "2"
   },
   {
+    "id": "241FA04580",
+    "roll": "241FA04580",
+    "name": "KALLURI RANI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04582",
+    "roll": "241FA04582",
+    "name": "UGGALA DHANA LAKSHMI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04583",
+    "roll": "241FA04583",
+    "name": "SHAIK SHAKEERA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04584",
+    "roll": "241FA04584",
+    "name": "KORLAPATI LEELA SIRIJA",
+    "section": "18"
+  },
+  {
     "id": "241FA04585",
     "roll": "241FA04585",
     "name": "DARMAVARAPU PAVAN KUMAR",
     "section": "2"
+  },
+  {
+    "id": "241FA04586",
+    "roll": "241FA04586",
+    "name": "MADDUKURU DEEKSHITHA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04587",
+    "roll": "241FA04587",
+    "name": "THATAVARTHI SAI TRIVENI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04589",
+    "roll": "241FA04589",
+    "name": "NALLAPATI RAGHAVENDRA SAI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04590",
+    "roll": "241FA04590",
+    "name": "NAGA NARASIMHA RAO",
+    "section": "6"
+  },
+  {
+    "id": "241FA04591",
+    "roll": "241FA04591",
+    "name": "MARRI MAHESH REDDY",
+    "section": "1"
+  },
+  {
+    "id": "241FA04592",
+    "roll": "241FA04592",
+    "name": "THOPURI CHANDRA SIVA BALAJI",
+    "section": "1"
   },
   {
     "id": "241FA04593",
@@ -168,10 +3330,106 @@
     "section": "2"
   },
   {
+    "id": "241FA04594",
+    "roll": "241FA04594",
+    "name": "RATAKONDA KEERTHI KUMAR",
+    "section": "13"
+  },
+  {
+    "id": "241FA04595",
+    "roll": "241FA04595",
+    "name": "PONNAPALLI LAKSHMI DAMAYANTHI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04596",
+    "roll": "241FA04596",
+    "name": "ARUDALA REVATHI GOPI SREE",
+    "section": "12"
+  },
+  {
+    "id": "241FA04598",
+    "roll": "241FA04598",
+    "name": "BELLAM NAGA VEDIK KRISHNA",
+    "section": "1"
+  },
+  {
     "id": "241FA04599",
     "roll": "241FA04599",
     "name": "VAKA MOHAN REDDY",
     "section": "2"
+  },
+  {
+    "id": "241FA04600",
+    "roll": "241FA04600",
+    "name": "PANGULURI GNANA SINDHU",
+    "section": "20"
+  },
+  {
+    "id": "241FA04601",
+    "roll": "241FA04601",
+    "name": "SANGANA YASWANTH KUMAR REDDY",
+    "section": "16"
+  },
+  {
+    "id": "241FA04602",
+    "roll": "241FA04602",
+    "name": "YENDURI DEVI SWARITHA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04603",
+    "roll": "241FA04603",
+    "name": "KOSURI HIMAJA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04604",
+    "roll": "241FA04604",
+    "name": "GUNTUPALLI SREE VAISHNAVI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04605",
+    "roll": "241FA04605",
+    "name": "SYED ASIYA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04606",
+    "roll": "241FA04606",
+    "name": "BRUNDA ADDAGALLA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04607",
+    "roll": "241FA04607",
+    "name": "MEESALA MUKESH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04608",
+    "roll": "241FA04608",
+    "name": "CHINTHA LAKSHMI PRIYA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04609",
+    "roll": "241FA04609",
+    "name": "KOMATI GAYATHRI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04610",
+    "roll": "241FA04610",
+    "name": "MANDURI GIRIDHAR KRISHNA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04611",
+    "roll": "241FA04611",
+    "name": "ANIRUDH JAGANATH KOSARAJU",
+    "section": "8"
   },
   {
     "id": "241FA04612",
@@ -184,6 +3442,42 @@
     "roll": "241FA04613",
     "name": "VENNU RAVI CHANDRA",
     "section": "2"
+  },
+  {
+    "id": "241FA04614",
+    "roll": "241FA04614",
+    "name": "SHAIK KARIMULLA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04615",
+    "roll": "241FA04615",
+    "name": "YAKKALI BHAVYA SRI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04616",
+    "roll": "241FA04616",
+    "name": "AVVARU POOJITHA SAI DURGA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04617",
+    "roll": "241FA04617",
+    "name": "RAVIPATI RAGHAVENDRA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04618",
+    "roll": "241FA04618",
+    "name": "CHALASANI KEERTHANA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04619",
+    "roll": "241FA04619",
+    "name": "SHAIK ANEES JAHA",
+    "section": "3"
   },
   {
     "id": "241FA04620",
@@ -210,10 +3504,22 @@
     "section": "2"
   },
   {
+    "id": "241FA04624",
+    "roll": "241FA04624",
+    "name": "DEV RAJ",
+    "section": "22"
+  },
+  {
     "id": "241FA04625",
     "roll": "241FA04625",
     "name": "THUMMA VENKATA KRISHNA REDDY",
     "section": "2"
+  },
+  {
+    "id": "241FA04626",
+    "roll": "241FA04626",
+    "name": "MALLADI MADHAVI",
+    "section": "12"
   },
   {
     "id": "241FA04628",
@@ -222,10 +3528,250 @@
     "section": "2"
   },
   {
+    "id": "241FA04629",
+    "roll": "241FA04629",
+    "name": "ANNA MOHIT",
+    "section": "1"
+  },
+  {
+    "id": "241FA04630",
+    "roll": "241FA04630",
+    "name": "SANKARASETTI GANESH",
+    "section": "2"
+  },
+  {
+    "id": "241FA04631",
+    "roll": "241FA04631",
+    "name": "REPALLE CHANVITHA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04632",
+    "roll": "241FA04632",
+    "name": "GURRAM BHAVYA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04633",
+    "roll": "241FA04633",
+    "name": "BHIMANA LAKSHMI ALEKHYA",
+    "section": "19"
+  },
+  {
     "id": "241FA04634",
     "roll": "241FA04634",
     "name": "TANGU GANGADHAR SRIKANTH REDDY",
     "section": "2"
+  },
+  {
+    "id": "241FA04635",
+    "roll": "241FA04635",
+    "name": "PASUPULA JAHNAVI LAKSHMI SNEHA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04636",
+    "roll": "241FA04636",
+    "name": "VAJINEPALLI RISHITHA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04637",
+    "roll": "241FA04637",
+    "name": "TARAMATTA MEGHANA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04639",
+    "roll": "241FA04639",
+    "name": "KOPURI SRI HARSHITHA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04640",
+    "roll": "241FA04640",
+    "name": "NAGUBADI GOPI CHAND",
+    "section": "22"
+  },
+  {
+    "id": "241FA04641",
+    "roll": "241FA04641",
+    "name": "GUNUKULA CHARAN NAGA TEJA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04642",
+    "roll": "241FA04642",
+    "name": "LELLA SRI LAKSHMI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04643",
+    "roll": "241FA04643",
+    "name": "MANNEM MANIDEEP CHOWDARY",
+    "section": "20"
+  },
+  {
+    "id": "241FA04644",
+    "roll": "241FA04644",
+    "name": "THOTA VAMSI KRISHNA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04647",
+    "roll": "241FA04647",
+    "name": "SANAGARI VIKRANTH REDDY",
+    "section": "18"
+  },
+  {
+    "id": "241FA04648",
+    "roll": "241FA04648",
+    "name": "VANKAYALA VASAVI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04649",
+    "roll": "241FA04649",
+    "name": "EDARA LEELADHAR",
+    "section": "14"
+  },
+  {
+    "id": "241FA04650",
+    "roll": "241FA04650",
+    "name": "PUVVADA SWAROOP KOWSHIK",
+    "section": "18"
+  },
+  {
+    "id": "241FA04651",
+    "roll": "241FA04651",
+    "name": "PANGULURI MAHATHI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04652",
+    "roll": "241FA04652",
+    "name": "TELLAMEKALA VENKATA GIRI BABU",
+    "section": "18"
+  },
+  {
+    "id": "241FA04653",
+    "roll": "241FA04653",
+    "name": "REDROUTHU HEMANTH GANESH",
+    "section": "3"
+  },
+  {
+    "id": "241FA04654",
+    "roll": "241FA04654",
+    "name": "SHAIK MAHEY JABEIN",
+    "section": "6"
+  },
+  {
+    "id": "241FA04655",
+    "roll": "241FA04655",
+    "name": "KONA GANGABHAVANI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04656",
+    "roll": "241FA04656",
+    "name": "KANKANAMPATI HIMAJA SRI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04657",
+    "roll": "241FA04657",
+    "name": "MAGANTI SRI VAISHNAVI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04658",
+    "roll": "241FA04658",
+    "name": "MADDULA VENKATA NAGA RAGHAVENDRA JAYANTH",
+    "section": "14"
+  },
+  {
+    "id": "241FA04659",
+    "roll": "241FA04659",
+    "name": "BOLAGANI VIJAYA DURGA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04660",
+    "roll": "241FA04660",
+    "name": "UPPALA YOSHITA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04661",
+    "roll": "241FA04661",
+    "name": "ALAPATI REVANTH SAI SANKAR",
+    "section": "18"
+  },
+  {
+    "id": "241FA04662",
+    "roll": "241FA04662",
+    "name": "GOTTUMUKKALA SAKETH VARMA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04663",
+    "roll": "241FA04663",
+    "name": "MADASU SANJEEV PHANI SAI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04664",
+    "roll": "241FA04664",
+    "name": "TIRUMALASETTY HARSHITHA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04666",
+    "roll": "241FA04666",
+    "name": "GONEPALLI SAI NIRMALA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04667",
+    "roll": "241FA04667",
+    "name": "DASARI VENKATA SUBRAMANYAM",
+    "section": "15"
+  },
+  {
+    "id": "241FA04668",
+    "roll": "241FA04668",
+    "name": "VISHNUMOLAKALA NIKHITHA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04669",
+    "roll": "241FA04669",
+    "name": "NALLAMOTHU SAI HAREESH",
+    "section": "3"
+  },
+  {
+    "id": "241FA04670",
+    "roll": "241FA04670",
+    "name": "RAMISETTY GOUTHAM KARTHIKEYA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04672",
+    "roll": "241FA04672",
+    "name": "SUNKARA DHANUSH KUMAR",
+    "section": "3"
+  },
+  {
+    "id": "241FA04673",
+    "roll": "241FA04673",
+    "name": "RIYA SHAIK",
+    "section": "17"
+  },
+  {
+    "id": "241FA04674",
+    "roll": "241FA04674",
+    "name": "MUMMANENI SUJITH SAI",
+    "section": "3"
   },
   {
     "id": "241FA04675",
@@ -234,10 +3780,874 @@
     "section": "2"
   },
   {
+    "id": "241FA04676",
+    "roll": "241FA04676",
+    "name": "PADALA JOSHITHA SRI RAMYA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04677",
+    "roll": "241FA04677",
+    "name": "MERIKINAPALLI SRI HARI SAI ESWAR",
+    "section": "3"
+  },
+  {
+    "id": "241FA04678",
+    "roll": "241FA04678",
+    "name": "JINNA NIHAL REDDY",
+    "section": "3"
+  },
+  {
+    "id": "241FA04679",
+    "roll": "241FA04679",
+    "name": "AKHILESH KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04680",
+    "roll": "241FA04680",
+    "name": "CHILAMKURI LAKSHMI RASAGNA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04681",
+    "roll": "241FA04681",
+    "name": "SOMU TEENA DURGA ANDALU RAMADEVI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04682",
+    "roll": "241FA04682",
+    "name": "KOLLA JITENDRA KUMAR",
+    "section": "3"
+  },
+  {
+    "id": "241FA04683",
+    "roll": "241FA04683",
+    "name": "SHAIK SAMEER",
+    "section": "4"
+  },
+  {
+    "id": "241FA04684",
+    "roll": "241FA04684",
+    "name": "PESALA NIKHIL KUMAR",
+    "section": "1"
+  },
+  {
+    "id": "241FA04685",
+    "roll": "241FA04685",
+    "name": "MIRIYALA JAYA PRAKASH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04687",
+    "roll": "241FA04687",
+    "name": "KOMMANABOINA NAGA RAMESH",
+    "section": "7"
+  },
+  {
+    "id": "241FA04688",
+    "roll": "241FA04688",
+    "name": "AALA BALA SIVA PUNNARAO",
+    "section": "3"
+  },
+  {
+    "id": "241FA04689",
+    "roll": "241FA04689",
+    "name": "MANNEM BHARGAVI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04690",
+    "roll": "241FA04690",
+    "name": "SHAIK SUMAYYA PARVEEN",
+    "section": "3"
+  },
+  {
+    "id": "241FA04691",
+    "roll": "241FA04691",
+    "name": "KATLA CHANDU",
+    "section": "11"
+  },
+  {
+    "id": "241FA04692",
+    "roll": "241FA04692",
+    "name": "VASIREDDY BHARGAVA SATYA SAI KARTHIK",
+    "section": "1"
+  },
+  {
+    "id": "241FA04693",
+    "roll": "241FA04693",
+    "name": "VENIGALLA YASHODHAR",
+    "section": "3"
+  },
+  {
+    "id": "241FA04694",
+    "roll": "241FA04694",
+    "name": "RAJABOINA BALA VENKATA BALARAMA RAJU",
+    "section": "11"
+  },
+  {
+    "id": "241FA04695",
+    "roll": "241FA04695",
+    "name": "KOTHAGUNDI K N M V KEERTHI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04696",
+    "roll": "241FA04696",
+    "name": "SWARNA ABHINAY",
+    "section": "3"
+  },
+  {
+    "id": "241FA04697",
+    "roll": "241FA04697",
+    "name": "RAVURI PUSHPANJALI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04698",
+    "roll": "241FA04698",
+    "name": "GUNDA SAI MANIKANTA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04699",
+    "roll": "241FA04699",
+    "name": "SHAIK SOHIL ANJUM",
+    "section": "1"
+  },
+  {
+    "id": "241FA04700",
+    "roll": "241FA04700",
+    "name": "PODILI DINESH RAJA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04701",
+    "roll": "241FA04701",
+    "name": "ANNA PRATHYUSHA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04702",
+    "roll": "241FA04702",
+    "name": "PODILI SUSMITHA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04703",
+    "roll": "241FA04703",
+    "name": "KUKKALA POOJITHA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04704",
+    "roll": "241FA04704",
+    "name": "THANMAI KOTHA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04705",
+    "roll": "241FA04705",
+    "name": "GOPI NARASIMHA MANDLA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04706",
+    "roll": "241FA04706",
+    "name": "POGADADANDA KEERTHI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04707",
+    "roll": "241FA04707",
+    "name": "GURRAM RATHNA GEETHIKA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04708",
+    "roll": "241FA04708",
+    "name": "UNDAVALLI LAKSHMI PRAVALLIKA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04709",
+    "roll": "241FA04709",
+    "name": "ADIGARLA JAHNAVI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04710",
+    "roll": "241FA04710",
+    "name": "DUGGIDEVI OMKARESWARA VARSHITH",
+    "section": "21"
+  },
+  {
+    "id": "241FA04711",
+    "roll": "241FA04711",
+    "name": "PAJJURU UDAY KIRAN",
+    "section": "6"
+  },
+  {
+    "id": "241FA04712",
+    "roll": "241FA04712",
+    "name": "VADLAMUDI RUPESH KUMAR",
+    "section": "3"
+  },
+  {
+    "id": "241FA04713",
+    "roll": "241FA04713",
+    "name": "KADAGALA KARTHIK",
+    "section": "22"
+  },
+  {
+    "id": "241FA04714",
+    "roll": "241FA04714",
+    "name": "CHANDU KARTHIK",
+    "section": "6"
+  },
+  {
+    "id": "241FA04715",
+    "roll": "241FA04715",
+    "name": "MODUKURU SRAVYA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04716",
+    "roll": "241FA04716",
+    "name": "ADDAGALLA NITHYA SREE",
+    "section": "20"
+  },
+  {
+    "id": "241FA04717",
+    "roll": "241FA04717",
+    "name": "PANDI AKSHAYA PRAVEENA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04718",
+    "roll": "241FA04718",
+    "name": "UMMALAREDDY PUJITHA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04719",
+    "roll": "241FA04719",
+    "name": "KANNEGANTI JAHNAVI DATTA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04720",
+    "roll": "241FA04720",
+    "name": "THOTA CHAKRITH CHOWDARY",
+    "section": "3"
+  },
+  {
+    "id": "241FA04722",
+    "roll": "241FA04722",
+    "name": "KOTHAGUNDLA KEERTHI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04723",
+    "roll": "241FA04723",
+    "name": "RAMUNI LAKSHMI PRIYA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04724",
+    "roll": "241FA04724",
+    "name": "VALLABHANENI SUSHMA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04725",
+    "roll": "241FA04725",
+    "name": "PANTHAM ANJANEYA TARUN",
+    "section": "17"
+  },
+  {
+    "id": "241FA04726",
+    "roll": "241FA04726",
+    "name": "SINGOTHU DURGA MAHESH VARMA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04727",
+    "roll": "241FA04727",
+    "name": "NUKALA DURGA PRASAD",
+    "section": "21"
+  },
+  {
+    "id": "241FA04728",
+    "roll": "241FA04728",
+    "name": "SYED ABDUL MUNNAF",
+    "section": "9"
+  },
+  {
+    "id": "241FA04729",
+    "roll": "241FA04729",
+    "name": "SHAIK ARSHIYA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04730",
+    "roll": "241FA04730",
+    "name": "AVULA TEJASWINI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04731",
+    "roll": "241FA04731",
+    "name": "RAMISETTY GANESH SAILESWAR",
+    "section": "19"
+  },
+  {
+    "id": "241FA04732",
+    "roll": "241FA04732",
+    "name": "CHALUVADI PATTABHI RAMAIAH",
+    "section": "21"
+  },
+  {
+    "id": "241FA04733",
+    "roll": "241FA04733",
+    "name": "VANIMIREDDY JAHNAVI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04734",
+    "roll": "241FA04734",
+    "name": "GUMMADIDALA ARYAN TIRUMALESH",
+    "section": "15"
+  },
+  {
+    "id": "241FA04735",
+    "roll": "241FA04735",
+    "name": "DADI VIJAYA LAKSHMI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04736",
+    "roll": "241FA04736",
+    "name": "NALLAGORLA KARTHIKEYAN",
+    "section": "3"
+  },
+  {
+    "id": "241FA04737",
+    "roll": "241FA04737",
+    "name": "KANDAVALLI SMILY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04738",
+    "roll": "241FA04738",
+    "name": "SANKA PRANEETHA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04739",
+    "roll": "241FA04739",
+    "name": "VARALA VISHNU VARDHAN",
+    "section": "14"
+  },
+  {
+    "id": "241FA04740",
+    "roll": "241FA04740",
+    "name": "REDDEM ASRITHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04741",
+    "roll": "241FA04741",
+    "name": "REGANDLA VARUN",
+    "section": "3"
+  },
+  {
+    "id": "241FA04742",
+    "roll": "241FA04742",
+    "name": "MANNEMNEDI NAGA MANASA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04743",
+    "roll": "241FA04743",
+    "name": "SHAIK JANI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04744",
+    "roll": "241FA04744",
+    "name": "VALLAPUNENI BHANNUMALLI PRASAD",
+    "section": "14"
+  },
+  {
+    "id": "241FA04745",
+    "roll": "241FA04745",
+    "name": "AYUSH RAJ",
+    "section": "14"
+  },
+  {
+    "id": "241FA04746",
+    "roll": "241FA04746",
+    "name": "POONDLA YASWITHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04747",
+    "roll": "241FA04747",
+    "name": "ASTUTI KUMARI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04748",
+    "roll": "241FA04748",
+    "name": "KONKAYALA LOUKIKA REDDY",
+    "section": "8"
+  },
+  {
+    "id": "241FA04749",
+    "roll": "241FA04749",
+    "name": "VEMULAKONDA KALYANI LAKSHMI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04750",
+    "roll": "241FA04750",
+    "name": "NALLAMEKALA VENKATA NARAYANA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04752",
+    "roll": "241FA04752",
+    "name": "SANAM YASHWANTH",
+    "section": "6"
+  },
+  {
+    "id": "241FA04753",
+    "roll": "241FA04753",
+    "name": "ALA SHANMUKHA VENKATESH",
+    "section": "14"
+  },
+  {
+    "id": "241FA04754",
+    "roll": "241FA04754",
+    "name": "ANGAJAL MANOJ KUMAR",
+    "section": "9"
+  },
+  {
+    "id": "241FA04755",
+    "roll": "241FA04755",
+    "name": "KAPPA KOUSHIK REDDY",
+    "section": "3"
+  },
+  {
+    "id": "241FA04756",
+    "roll": "241FA04756",
+    "name": "VUDALA CHANDAN",
+    "section": "14"
+  },
+  {
+    "id": "241FA04757",
+    "roll": "241FA04757",
+    "name": "BURRI SIDDARDHA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04758",
+    "roll": "241FA04758",
+    "name": "ALLA SHANMUKHA PRIYA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04759",
+    "roll": "241FA04759",
+    "name": "KASINIKOTA JAHNAVI RATNA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04760",
+    "roll": "241FA04760",
+    "name": "KOPPULA VISHNU VARDHAN",
+    "section": "8"
+  },
+  {
+    "id": "241FA04761",
+    "roll": "241FA04761",
+    "name": "CHIRALA VINAY KUMAR REDDY",
+    "section": "15"
+  },
+  {
+    "id": "241FA04762",
+    "roll": "241FA04762",
+    "name": "ANNAPUREDDY GEETHIKA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04763",
+    "roll": "241FA04763",
+    "name": "VELPULA GANESH BABU",
+    "section": "3"
+  },
+  {
+    "id": "241FA04766",
+    "roll": "241FA04766",
+    "name": "SEELAM MARUTHI SRI SAI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04767",
+    "roll": "241FA04767",
+    "name": "ISHAN RAJ",
+    "section": "21"
+  },
+  {
+    "id": "241FA04768",
+    "roll": "241FA04768",
+    "name": "CHEEDELLA SIVA VENKATA NAGA SAI KIRAN",
+    "section": "8"
+  },
+  {
+    "id": "241FA04769",
+    "roll": "241FA04769",
+    "name": "YELAM TULASI VENKATA RAMNA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04770",
+    "roll": "241FA04770",
+    "name": "ANNAPUREDDY YASWANTH",
+    "section": "15"
+  },
+  {
+    "id": "241FA04771",
+    "roll": "241FA04771",
+    "name": "VEMPA KUSUMA SRAVYA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04772",
+    "roll": "241FA04772",
+    "name": "JAVVAJI MONIKA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04773",
+    "roll": "241FA04773",
+    "name": "JAVANGULA CHARITHA SRI SATHYA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04774",
+    "roll": "241FA04774",
+    "name": "TADIVAKA PAVANA SRADDHA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04775",
+    "roll": "241FA04775",
+    "name": "BHARATH REDDY DEVAGIRI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04776",
+    "roll": "241FA04776",
+    "name": "POLANKI GREESHMA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04777",
+    "roll": "241FA04777",
+    "name": "PABOLU ROHITH SAI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04778",
+    "roll": "241FA04778",
+    "name": "UPPALA HEMANTH SREENIVAS",
+    "section": "18"
+  },
+  {
+    "id": "241FA04779",
+    "roll": "241FA04779",
+    "name": "GOLLA ANITHA JYOTHI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04780",
+    "roll": "241FA04780",
+    "name": "MANIKE PHANENDRA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04781",
+    "roll": "241FA04781",
+    "name": "GADAMSETTI MEGHANA CHANDRAKALA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04782",
+    "roll": "241FA04782",
+    "name": "VUPPULURI VENKATA SRIDATTA GANESH",
+    "section": "20"
+  },
+  {
+    "id": "241FA04783",
+    "roll": "241FA04783",
+    "name": "VARADA VEERA VENKATA NAGAJYOTHI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04784",
+    "roll": "241FA04784",
+    "name": "ARRIBOYINA SREERAM",
+    "section": "4"
+  },
+  {
+    "id": "241FA04785",
+    "roll": "241FA04785",
+    "name": "CHALUVADI SOHITH",
+    "section": "22"
+  },
+  {
+    "id": "241FA04786",
+    "roll": "241FA04786",
+    "name": "JYOSHIKA GADDIPATI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04787",
+    "roll": "241FA04787",
+    "name": "MADDULA GAYATHRI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04788",
+    "roll": "241FA04788",
+    "name": "GUNJI RAJYALAKSHMI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04789",
+    "roll": "241FA04789",
+    "name": "VEGIRAJU ARAVIND VARMA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04790",
+    "roll": "241FA04790",
+    "name": "PAVULURI VENKATA SAI DHANUSH",
+    "section": "15"
+  },
+  {
+    "id": "241FA04791",
+    "roll": "241FA04791",
+    "name": "KOLLA TANUJA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04792",
+    "roll": "241FA04792",
+    "name": "GARRE LIKHITA RATNA KUMARI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04793",
+    "roll": "241FA04793",
+    "name": "SYED SHAHID",
+    "section": "6"
+  },
+  {
+    "id": "241FA04794",
+    "roll": "241FA04794",
+    "name": "RAVULAPALLI VENKATA SAI GOPI NADH",
+    "section": "15"
+  },
+  {
+    "id": "241FA04795",
+    "roll": "241FA04795",
+    "name": "MAGULURI DHATHRI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04797",
+    "roll": "241FA04797",
+    "name": "SANIVARAPU DEEKSHITHA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04798",
+    "roll": "241FA04798",
+    "name": "SOMAROUTHU SAI VENKATA SUBHASH",
+    "section": "15"
+  },
+  {
+    "id": "241FA04799",
+    "roll": "241FA04799",
+    "name": "ELAKOTI RAMADEVI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04800",
+    "roll": "241FA04800",
+    "name": "DEVINENI AKHIL CHANDRA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04802",
+    "roll": "241FA04802",
+    "name": "KANNETI VYSHNAVI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04803",
+    "roll": "241FA04803",
+    "name": "PATHAN IRFAN KHAN",
+    "section": "7"
+  },
+  {
+    "id": "241FA04804",
+    "roll": "241FA04804",
+    "name": "TADIKAMALLA SRI LEKHA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04805",
+    "roll": "241FA04805",
+    "name": "MULAKALA KUMARI VENKATA SRI HARSHA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04806",
+    "roll": "241FA04806",
+    "name": "CHABOLU VENKATA KASI RANJITH KUMAR",
+    "section": "7"
+  },
+  {
+    "id": "241FA04807",
+    "roll": "241FA04807",
+    "name": "YALAMANCHILI KARTHIKEYA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04808",
+    "roll": "241FA04808",
+    "name": "ANGIREKULA SAI VENKATA TEJA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04809",
+    "roll": "241FA04809",
+    "name": "KUNDURU VENKATA KASI VARSHINI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04810",
+    "roll": "241FA04810",
+    "name": "CHIMALADINNE BHANU PRAKASH",
+    "section": "15"
+  },
+  {
+    "id": "241FA04811",
+    "roll": "241FA04811",
+    "name": "BATHINENI TANUJA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04812",
+    "roll": "241FA04812",
+    "name": "ABBURI NAMITH CHOWDARY",
+    "section": "18"
+  },
+  {
+    "id": "241FA04813",
+    "roll": "241FA04813",
+    "name": "SHAIK SHAISTHA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04814",
+    "roll": "241FA04814",
+    "name": "ALLAMSETTI PRUDVI VIJAY KUMAR",
+    "section": "19"
+  },
+  {
+    "id": "241FA04815",
+    "roll": "241FA04815",
+    "name": "KANDURI VENKATA AKSHAYA DHANASRI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04816",
+    "roll": "241FA04816",
+    "name": "GANDLA TANUJA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04817",
+    "roll": "241FA04817",
+    "name": "NARISETTY JAYADEEPIKA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04818",
+    "roll": "241FA04818",
+    "name": "BHATTIPROLU VENKATESWARA RAO",
+    "section": "15"
+  },
+  {
+    "id": "241FA04819",
+    "roll": "241FA04819",
+    "name": "DANABOYINA PAVAN SAI",
+    "section": "1"
+  },
+  {
+    "id": "241FA04820",
+    "roll": "241FA04820",
+    "name": "CHAVA JASWANTH",
+    "section": "22"
+  },
+  {
+    "id": "241FA04822",
+    "roll": "241FA04822",
+    "name": "PORANKI GOKULESH VARMA",
+    "section": "15"
+  },
+  {
     "id": "241FA04824",
     "roll": "241FA04824",
     "name": "KAKARAPARTHI JITHENDRA SURYA",
     "section": "2"
+  },
+  {
+    "id": "241FA04825",
+    "roll": "241FA04825",
+    "name": "GAIRUBOINA PRIYA DARSHINI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04827",
+    "roll": "241FA04827",
+    "name": "SADHWIK MUNAGA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04829",
+    "roll": "241FA04829",
+    "name": "MUVVA SREE VEERENDRA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04830",
+    "roll": "241FA04830",
+    "name": "PONNAGANTI SANJAY",
+    "section": "15"
+  },
+  {
+    "id": "241FA04831",
+    "roll": "241FA04831",
+    "name": "KURAPATI NITEESH KUMAR",
+    "section": "4"
   },
   {
     "id": "241FA04832",
@@ -246,16 +4656,394 @@
     "section": "2"
   },
   {
+    "id": "241FA04833",
+    "roll": "241FA04833",
+    "name": "KOKKIRALA PAVANI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04834",
+    "roll": "241FA04834",
+    "name": "SHAIK MAHABOOB ARMAN",
+    "section": "1"
+  },
+  {
+    "id": "241FA04836",
+    "roll": "241FA04836",
+    "name": "NAGA PRAVALLIKA DENABOINA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04837",
+    "roll": "241FA04837",
+    "name": "RAMANA SUDHAMSU SAI",
+    "section": "1"
+  },
+  {
+    "id": "241FA04838",
+    "roll": "241FA04838",
+    "name": "BHAVIRISETTY DHARANI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04839",
+    "roll": "241FA04839",
+    "name": "SAPAVATH LIKITH DATTA TEJA SAI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04840",
+    "roll": "241FA04840",
+    "name": "NIRAJ KUMAR",
+    "section": "4"
+  },
+  {
+    "id": "241FA04841",
+    "roll": "241FA04841",
+    "name": "TENETI ESWARA REDDY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04842",
+    "roll": "241FA04842",
+    "name": "GELLI VEDA VYSHNAVI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04843",
+    "roll": "241FA04843",
+    "name": "VUNNAM TULASI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04844",
+    "roll": "241FA04844",
+    "name": "KANDRU CHAITANYA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04845",
+    "roll": "241FA04845",
+    "name": "YAMALA LOKESH",
+    "section": "22"
+  },
+  {
+    "id": "241FA04846",
+    "roll": "241FA04846",
+    "name": "KADIYALA VENKATA SWATHI",
+    "section": "13"
+  },
+  {
+    "id": "241FA04847",
+    "roll": "241FA04847",
+    "name": "GADHAMSETTY GLADESS CHANDRA LEELA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04848",
+    "roll": "241FA04848",
+    "name": "SRIBHASHYAM VENKATA SAI GOPAL",
+    "section": "20"
+  },
+  {
+    "id": "241FA04849",
+    "roll": "241FA04849",
+    "name": "CHEPUMUDI SIVAJI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04850",
+    "roll": "241FA04850",
+    "name": "POTHURI GEETHANVITHA SRI LAKSHMI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04851",
+    "roll": "241FA04851",
+    "name": "VINUKONDA VEERA NAGA VINAY",
+    "section": "3"
+  },
+  {
+    "id": "241FA04852",
+    "roll": "241FA04852",
+    "name": "THALLAPALLI JYOSHNA PRAMODA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04853",
+    "roll": "241FA04853",
+    "name": "KOMMA MRUDHULA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04854",
+    "roll": "241FA04854",
+    "name": "BONDILI SIVA SANTHOSH SINGH",
+    "section": "11"
+  },
+  {
+    "id": "241FA04855",
+    "roll": "241FA04855",
+    "name": "MANDLA NAGESWARI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04856",
+    "roll": "241FA04856",
+    "name": "GUNTURI RITHIKA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04857",
+    "roll": "241FA04857",
+    "name": "PINNELLI BINDU SRI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04858",
+    "roll": "241FA04858",
+    "name": "POTHURI KRISHNA MANI TEJA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04859",
+    "roll": "241FA04859",
+    "name": "VADDEPALLI YASWANTH",
+    "section": "18"
+  },
+  {
+    "id": "241FA04860",
+    "roll": "241FA04860",
+    "name": "BURRI HEMALATHA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04861",
+    "roll": "241FA04861",
+    "name": "KARANAM SINDHUSREE",
+    "section": "13"
+  },
+  {
+    "id": "241FA04862",
+    "roll": "241FA04862",
+    "name": "BANDI DEVI SRIDHAR KUMAR REDDY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04863",
+    "roll": "241FA04863",
+    "name": "KATLA NEELIMA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04864",
+    "roll": "241FA04864",
+    "name": "AKURATHI KOMALI KUMARI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04865",
+    "roll": "241FA04865",
+    "name": "YADAGIRI RAVI TEJA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04866",
+    "roll": "241FA04866",
+    "name": "PALADUGU SIRISHA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04867",
+    "roll": "241FA04867",
+    "name": "TELLA VAISHNAVI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04868",
+    "roll": "241FA04868",
+    "name": "TAMMINENI BHARGAV REDDY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04869",
+    "roll": "241FA04869",
+    "name": "PATIBANDLA PHANINDRA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04870",
+    "roll": "241FA04870",
+    "name": "KANDULA GANESH BALAJI",
+    "section": "9"
+  },
+  {
     "id": "241FA04871",
     "roll": "241FA04871",
     "name": "TANNIRU ABHILASH",
     "section": "2"
   },
   {
+    "id": "241FA04872",
+    "roll": "241FA04872",
+    "name": "SHABANA SHAIK",
+    "section": "8"
+  },
+  {
+    "id": "241FA04873",
+    "roll": "241FA04873",
+    "name": "PALYALA VASUDEV",
+    "section": "5"
+  },
+  {
+    "id": "241FA04874",
+    "roll": "241FA04874",
+    "name": "RAGIPATI ASHIK ABEED",
+    "section": "13"
+  },
+  {
+    "id": "241FA04875",
+    "roll": "241FA04875",
+    "name": "TATIPARTHI SAHITHI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04877",
+    "roll": "241FA04877",
+    "name": "GURRAM DIVYA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04878",
+    "roll": "241FA04878",
+    "name": "PANGA SRESHTA RANI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04879",
+    "roll": "241FA04879",
+    "name": "UDUMULA RAKESH REDDY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04880",
+    "roll": "241FA04880",
+    "name": "GANJI SUMALATHA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04881",
+    "roll": "241FA04881",
+    "name": "YASWANTH CHOWDARY GARAPATI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04882",
+    "roll": "241FA04882",
+    "name": "DARA SINDHU",
+    "section": "18"
+  },
+  {
+    "id": "241FA04884",
+    "roll": "241FA04884",
+    "name": "VANUKURI HASITHA SAI LAKSHMI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04885",
+    "roll": "241FA04885",
+    "name": "SHAIK ZABIYA TAHSEEN",
+    "section": "20"
+  },
+  {
     "id": "241FA04886",
     "roll": "241FA04886",
     "name": "JADDA MAHESH",
-    "section": "2"
+    "section": "1"
+  },
+  {
+    "id": "241FA04887",
+    "roll": "241FA04887",
+    "name": "VEESAMNIRAJ KUMAR",
+    "section": "8"
+  },
+  {
+    "id": "241FA04888",
+    "roll": "241FA04888",
+    "name": "PEDDIBOYINA YUKTHA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04889",
+    "roll": "241FA04889",
+    "name": "KAKARLAPUDI AKSHAYA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04890",
+    "roll": "241FA04890",
+    "name": "PERUMALLA DEVIKA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04891",
+    "roll": "241FA04891",
+    "name": "SHAIK SAHIL SIDDIQ",
+    "section": "1"
+  },
+  {
+    "id": "241FA04892",
+    "roll": "241FA04892",
+    "name": "DANABOINA KOMALI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04893",
+    "roll": "241FA04893",
+    "name": "MAHARSHI BUDDA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04894",
+    "roll": "241FA04894",
+    "name": "EMADABATHUNI NAGA SAI JAIDEEP",
+    "section": "8"
+  },
+  {
+    "id": "241FA04895",
+    "roll": "241FA04895",
+    "name": "ALLATIPALLI MANASA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04896",
+    "roll": "241FA04896",
+    "name": "AALOK KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04897",
+    "roll": "241FA04897",
+    "name": "SOMAROWTHU SAI DEEPIKA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04898",
+    "roll": "241FA04898",
+    "name": "CHALUVADI ABHINAY KUMAR",
+    "section": "13"
+  },
+  {
+    "id": "241FA04899",
+    "roll": "241FA04899",
+    "name": "SAMBA SIVA RAO NARALASETTY",
+    "section": "3"
+  },
+  {
+    "id": "241FA04900",
+    "roll": "241FA04900",
+    "name": "MALLAVARAPU KIRAN REDDY",
+    "section": "1"
   },
   {
     "id": "241FA04901",
@@ -264,10 +5052,358 @@
     "section": "2"
   },
   {
+    "id": "241FA04903",
+    "roll": "241FA04903",
+    "name": "PAGADALA SASHANKPANY",
+    "section": "11"
+  },
+  {
+    "id": "241FA04904",
+    "roll": "241FA04904",
+    "name": "SAMPATI SAI TEJA REDDY",
+    "section": "1"
+  },
+  {
     "id": "241FA04905",
     "roll": "241FA04905",
     "name": "KURUBA DEVA RAJU",
     "section": "2"
+  },
+  {
+    "id": "241FA04906",
+    "roll": "241FA04906",
+    "name": "MADAPURA GIRISH SHREYA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04907",
+    "roll": "241FA04907",
+    "name": "DADI VINAY BABU",
+    "section": "20"
+  },
+  {
+    "id": "241FA04908",
+    "roll": "241FA04908",
+    "name": "KUCHINAPUDI JATHIN TEJ",
+    "section": "1"
+  },
+  {
+    "id": "241FA04909",
+    "roll": "241FA04909",
+    "name": "RAMINENI VENKATA THANMAIE",
+    "section": "3"
+  },
+  {
+    "id": "241FA04910",
+    "roll": "241FA04910",
+    "name": "RAJA SAI MOHITH",
+    "section": "13"
+  },
+  {
+    "id": "241FA04911",
+    "roll": "241FA04911",
+    "name": "CHINNAM MEGHANA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04912",
+    "roll": "241FA04912",
+    "name": "MEDAPATI DEELIP MANIKANTA YASWANTH REDDY",
+    "section": "16"
+  },
+  {
+    "id": "241FA04913",
+    "roll": "241FA04913",
+    "name": "KOSURU KHAAYA SRI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04914",
+    "roll": "241FA04914",
+    "name": "CHELLUBOINA SRI RATNANJALI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04915",
+    "roll": "241FA04915",
+    "name": "SANGANA MANISHA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04916",
+    "roll": "241FA04916",
+    "name": "MEKA NAVYA GEETHIKA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04917",
+    "roll": "241FA04917",
+    "name": "VAKADA JYOTHI PRAKASH NAIDU",
+    "section": "16"
+  },
+  {
+    "id": "241FA04918",
+    "roll": "241FA04918",
+    "name": "PAMIDI GAYATHRI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04919",
+    "roll": "241FA04919",
+    "name": "TATHIREDDY HIMASRI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04920",
+    "roll": "241FA04920",
+    "name": "DAMARLA BHANDHAVI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04921",
+    "roll": "241FA04921",
+    "name": "DASARI YASESWINI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04922",
+    "roll": "241FA04922",
+    "name": "MANDALAPU TANUJA SRI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04923",
+    "roll": "241FA04923",
+    "name": "KATTUBOINA SANDHYA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04924",
+    "roll": "241FA04924",
+    "name": "YEPURI AJAY KUMAR",
+    "section": "17"
+  },
+  {
+    "id": "241FA04925",
+    "roll": "241FA04925",
+    "name": "JAMMULA SRI VENKATA SAI LEELAVATHI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04926",
+    "roll": "241FA04926",
+    "name": "PAPPU LAKSHYA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04927",
+    "roll": "241FA04927",
+    "name": "PASALA GEETHASRI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04928",
+    "roll": "241FA04928",
+    "name": "ISANAKA RESHMITHA SRIHASINI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04930",
+    "roll": "241FA04930",
+    "name": "ANANTHU RAVI KUMAR",
+    "section": "18"
+  },
+  {
+    "id": "241FA04931",
+    "roll": "241FA04931",
+    "name": "SHAIK ARFA ANJUM",
+    "section": "20"
+  },
+  {
+    "id": "241FA04932",
+    "roll": "241FA04932",
+    "name": "KAMMA LAKSHMI SAHITHI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04933",
+    "roll": "241FA04933",
+    "name": "BALINENI GOPI",
+    "section": "1"
+  },
+  {
+    "id": "241FA04934",
+    "roll": "241FA04934",
+    "name": "JOGI LASYA PHANI SRI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04935",
+    "roll": "241FA04935",
+    "name": "PATTABHI YASWANTH NARENDRA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04936",
+    "roll": "241FA04936",
+    "name": "ARAVAPALLI RESHMAN",
+    "section": "17"
+  },
+  {
+    "id": "241FA04937",
+    "roll": "241FA04937",
+    "name": "MISALA GOUTAM",
+    "section": "11"
+  },
+  {
+    "id": "241FA04938",
+    "roll": "241FA04938",
+    "name": "BURAGAPU AKSHITHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04939",
+    "roll": "241FA04939",
+    "name": "VANGAVOLU SYAM PRASAD",
+    "section": "14"
+  },
+  {
+    "id": "241FA04940",
+    "roll": "241FA04940",
+    "name": "GONUGUNTLA SPANDANA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04941",
+    "roll": "241FA04941",
+    "name": "MUDRABOINA MADHURI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04942",
+    "roll": "241FA04942",
+    "name": "KUNTA SRINIVASU",
+    "section": "11"
+  },
+  {
+    "id": "241FA04943",
+    "roll": "241FA04943",
+    "name": "SAMMATA HARI KARTHIKEYA REDDY",
+    "section": "1"
+  },
+  {
+    "id": "241FA04944",
+    "roll": "241FA04944",
+    "name": "GUNTURU SRI ABHINAYA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04945",
+    "roll": "241FA04945",
+    "name": "GAVINI JAYA SRI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04946",
+    "roll": "241FA04946",
+    "name": "GADDE NAVEEN KUMAR",
+    "section": "3"
+  },
+  {
+    "id": "241FA04947",
+    "roll": "241FA04947",
+    "name": "OBINENI ALEKHYA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04948",
+    "roll": "241FA04948",
+    "name": "NARIKELAPU SRILAKSHMI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04949",
+    "roll": "241FA04949",
+    "name": "SYED BASHU PARVEJ",
+    "section": "8"
+  },
+  {
+    "id": "241FA04950",
+    "roll": "241FA04950",
+    "name": "VELUGOTI BHAVYA SRI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04951",
+    "roll": "241FA04951",
+    "name": "MANTHRI CHANDHANA SRI ALEKHYA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04952",
+    "roll": "241FA04952",
+    "name": "ASHU KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04953",
+    "roll": "241FA04953",
+    "name": "UPPALAPATI VIVEK SAI VARMA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04955",
+    "roll": "241FA04955",
+    "name": "SRISAILAPU SIVA MANIKANTA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04956",
+    "roll": "241FA04956",
+    "name": "KALLUBAVI AKSHAYA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04957",
+    "roll": "241FA04957",
+    "name": "GOWTHAM CHOWDARY EDPUGANTI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04958",
+    "roll": "241FA04958",
+    "name": "BAILADUGU VARAPRASAD",
+    "section": "1"
+  },
+  {
+    "id": "241FA04959",
+    "roll": "241FA04959",
+    "name": "DHANEKULA MANVITHA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04960",
+    "roll": "241FA04960",
+    "name": "RAYAPATI MAHESH BABU",
+    "section": "8"
+  },
+  {
+    "id": "241FA04961",
+    "roll": "241FA04961",
+    "name": "SANDU LAKSHMI VENKATA NAGA SIVA VYSHNAVI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04962",
+    "roll": "241FA04962",
+    "name": "KARUMANCHI KEDARESWAR",
+    "section": "17"
+  },
+  {
+    "id": "241FA04963",
+    "roll": "241FA04963",
+    "name": "NALLURI MEGHANADH",
+    "section": "17"
   },
   {
     "id": "241FA04964",
@@ -276,10 +5412,280 @@
     "section": "2"
   },
   {
+    "id": "241FA04965",
+    "roll": "241FA04965",
+    "name": "JETTY VENKATA JAGADEESH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04966",
+    "roll": "241FA04966",
+    "name": "PERNI SIVA PRAKASH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04967",
+    "roll": "241FA04967",
+    "name": "LOKESH YARRAMSETTY",
+    "section": "11"
+  },
+  {
+    "id": "241FA04968",
+    "roll": "241FA04968",
+    "name": "KONGARA SUMANJALI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04969",
+    "roll": "241FA04969",
+    "name": "YARLAGADDA CHAITANYA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04970",
+    "roll": "241FA04970",
+    "name": "VIKKURTHI BHAVYA SRI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04971",
+    "roll": "241FA04971",
+    "name": "SHAIK MULLA SOHAIL BASHA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04972",
+    "roll": "241FA04972",
+    "name": "RATAKONDA ANJALI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04973",
+    "roll": "241FA04973",
+    "name": "PULI SARANYA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04974",
+    "roll": "241FA04974",
+    "name": "PARIMI VALLI SRI HASINI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04975",
+    "roll": "241FA04975",
+    "name": "MADDULA SOMANADH SUJITH",
+    "section": "17"
+  },
+  {
+    "id": "241FA04976",
+    "roll": "241FA04976",
+    "name": "ALAPATI MEGHA SYAM",
+    "section": "17"
+  },
+  {
+    "id": "241FA04978",
+    "roll": "241FA04978",
+    "name": "KARETI YESWITHANJANI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04979",
+    "roll": "241FA04979",
+    "name": "KILARI GEETHIKA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04980",
+    "roll": "241FA04980",
+    "name": "TANANKI VENKATA DEEKSHITH",
+    "section": "1"
+  },
+  {
     "id": "241FA04981",
     "roll": "241FA04981",
     "name": "KOLLI MEDHA GAYATHRI",
     "section": "2"
+  },
+  {
+    "id": "241FA04982",
+    "roll": "241FA04982",
+    "name": "BHUNAM BHAVYA NAGA SAI SRI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04983",
+    "roll": "241FA04983",
+    "name": "MANYAM KAVYA SRI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04984",
+    "roll": "241FA04984",
+    "name": "RAMINENI PAVAN TEJA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04985",
+    "roll": "241FA04985",
+    "name": "TOLUCHURI SADASIVA RAO",
+    "section": "19"
+  },
+  {
+    "id": "241FA04986",
+    "roll": "241FA04986",
+    "name": "BANDARU SRI LAKSHMI SIVANI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04987",
+    "roll": "241FA04987",
+    "name": "GATTU RAJA VENKATA SIVA MANIKANTA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04988",
+    "roll": "241FA04988",
+    "name": "YEDDULA CHAKRESH ROYAL",
+    "section": "6"
+  },
+  {
+    "id": "241FA04989",
+    "roll": "241FA04989",
+    "name": "MARNENI MOHANA KRISHNA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04990",
+    "roll": "241FA04990",
+    "name": "JALLIPALLI NAGA HASINI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04991",
+    "roll": "241FA04991",
+    "name": "KOTAPATI MOKSHA SRI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04992",
+    "roll": "241FA04992",
+    "name": "KANAMARLAPUDI ASWIN KUMAR",
+    "section": "20"
+  },
+  {
+    "id": "241FA04993",
+    "roll": "241FA04993",
+    "name": "KANTIPUDI SAHITHI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04994",
+    "roll": "241FA04994",
+    "name": "PAKALAPATI BHAVYA MANJUSHA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04995",
+    "roll": "241FA04995",
+    "name": "DAVULURI HANSIKA KEERTHI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04996",
+    "roll": "241FA04996",
+    "name": "YADLAPALLI BHAVANI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04997",
+    "roll": "241FA04997",
+    "name": "YADLAPALLI LAVANYA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04998",
+    "roll": "241FA04998",
+    "name": "JAGARLAMUDI SOUMYA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04999",
+    "roll": "241FA04999",
+    "name": "KUMBA PRABHU PRASAD",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A01",
+    "roll": "241FA04A01",
+    "name": "VEESAM JAYANTH",
+    "section": "5"
+  },
+  {
+    "id": "241FA04A02",
+    "roll": "241FA04A02",
+    "name": "MUTTINA HRUDAY KUMAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A03",
+    "roll": "241FA04A03",
+    "name": "GANDU HEMA REDDY",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A05",
+    "roll": "241FA04A05",
+    "name": "GOGINENI DEEKSHITHA CHOWDARY",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A06",
+    "roll": "241FA04A06",
+    "name": "CHENNUPATI HARIKA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04A07",
+    "roll": "241FA04A07",
+    "name": "SHAIK ATHIQ",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A08",
+    "roll": "241FA04A08",
+    "name": "SODISETTY CHAITRA HASINI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A09",
+    "roll": "241FA04A09",
+    "name": "SHAIK KARISHMA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A10",
+    "roll": "241FA04A10",
+    "name": "CHENNAM RAM CHARAN SAI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A12",
+    "roll": "241FA04A12",
+    "name": "EKAMBARAM DIVYA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A13",
+    "roll": "241FA04A13",
+    "name": "ALAKUNTA PUJASREE",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A14",
+    "roll": "241FA04A14",
+    "name": "THOTA NAGA SRUTHY",
+    "section": "12"
   },
   {
     "id": "241FA04A15",
@@ -288,10 +5694,472 @@
     "section": "2"
   },
   {
+    "id": "241FA04A16",
+    "roll": "241FA04A16",
+    "name": "BOPPUDI SAI MAHITHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A17",
+    "roll": "241FA04A17",
+    "name": "BEJJAM BHARATH SAI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A19",
+    "roll": "241FA04A19",
+    "name": "GURRAM SRI RAM",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A20",
+    "roll": "241FA04A20",
+    "name": "CHAVVA SARITHA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04A21",
+    "roll": "241FA04A21",
+    "name": "KOGANTI SRAVYASRI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04A22",
+    "roll": "241FA04A22",
+    "name": "YARRAKULA ANJAN KUMAR",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A23",
+    "roll": "241FA04A23",
+    "name": "SHAIK TAJ BAL SHAIDA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A24",
+    "roll": "241FA04A24",
+    "name": "KOLLA TEJASWI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A25",
+    "roll": "241FA04A25",
+    "name": "POLU SAIBODHANA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A26",
+    "roll": "241FA04A26",
+    "name": "POTTURI VENKATA NAGA VISHNU VARDHAN",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A27",
+    "roll": "241FA04A27",
+    "name": "EDA THIRUMALA SAI REDDY",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A28",
+    "roll": "241FA04A28",
+    "name": "MANNEM SAI DARSHITHA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A29",
+    "roll": "241FA04A29",
+    "name": "THUMMURI SAI REVATHI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04A30",
+    "roll": "241FA04A30",
+    "name": "YECHURI KRISHNA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04A32",
+    "roll": "241FA04A32",
+    "name": "SINGAMSETTY RAMA BRAHMA HITESH",
+    "section": "3"
+  },
+  {
+    "id": "241FA04A33",
+    "roll": "241FA04A33",
+    "name": "VEMULAKONDA YATISHA LAKSHMI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A34",
+    "roll": "241FA04A34",
+    "name": "MUKKU REVANTH PHANINDRA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A35",
+    "roll": "241FA04A35",
+    "name": "MADALA SRAVANI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04A36",
+    "roll": "241FA04A36",
+    "name": "GOTTAM HARITHA LAKSHMI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A37",
+    "roll": "241FA04A37",
+    "name": "CHODISETTY GANGA SRINIVAS",
+    "section": "5"
+  },
+  {
+    "id": "241FA04A38",
+    "roll": "241FA04A38",
+    "name": "BALUSU AJAY BABU",
+    "section": "11"
+  },
+  {
+    "id": "241FA04A39",
+    "roll": "241FA04A39",
+    "name": "CHANDANAM DHANA VENKATA SAI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A40",
+    "roll": "241FA04A40",
+    "name": "BIJJAM VENKATA HARSHITHA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04A41",
+    "roll": "241FA04A41",
+    "name": "BASIT ABBAS",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A42",
+    "roll": "241FA04A42",
+    "name": "KONAGAMLLA M N V S S R S TARUN PUNNA RAO",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A43",
+    "roll": "241FA04A43",
+    "name": "GOKANABOYINA V VENKATA SATYANARAYANA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A44",
+    "roll": "241FA04A44",
+    "name": "SRIJAN KUMAR",
+    "section": "14"
+  },
+  {
+    "id": "241FA04A45",
+    "roll": "241FA04A45",
+    "name": "PUNUGOTI JAYA CHANDRA REDDY",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A46",
+    "roll": "241FA04A46",
+    "name": "SHAIK NOUSHEN",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A47",
+    "roll": "241FA04A47",
+    "name": "NARAPURAM RANGA SHANMUKHA SAI VISHAL",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A48",
+    "roll": "241FA04A48",
+    "name": "DIVYANSHU RAJ",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A49",
+    "roll": "241FA04A49",
+    "name": "SYED AFREEN",
+    "section": "3"
+  },
+  {
+    "id": "241FA04A51",
+    "roll": "241FA04A51",
+    "name": "PIYUSH KUMAR",
+    "section": "14"
+  },
+  {
+    "id": "241FA04A52",
+    "roll": "241FA04A52",
+    "name": "BANDARUPALLI NAVYA SRI",
+    "section": "6"
+  },
+  {
+    "id": "241FA04A53",
+    "roll": "241FA04A53",
+    "name": "MAMILLAPALLI TRIPURA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A54",
+    "roll": "241FA04A54",
+    "name": "SHAIK MASEERA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A55",
+    "roll": "241FA04A55",
+    "name": "DARIMADUGU LAKSHMI GANESH",
+    "section": "14"
+  },
+  {
+    "id": "241FA04A56",
+    "roll": "241FA04A56",
+    "name": "LABALA SAI KIRAN",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A57",
+    "roll": "241FA04A57",
+    "name": "GOLI CHINA BABU REDDY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A58",
+    "roll": "241FA04A58",
+    "name": "VUNNAM MOUNIKA CHOWDARY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A59",
+    "roll": "241FA04A59",
+    "name": "DEVARASETTY CHETHANA LAXMI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A60",
+    "roll": "241FA04A60",
+    "name": "PADMANABHUNI ANAND BABU",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A61",
+    "roll": "241FA04A61",
+    "name": "SANIMELLA MOHAN MAHESH REDDY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A62",
+    "roll": "241FA04A62",
+    "name": "POKALA AKSHAYA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A63",
+    "roll": "241FA04A63",
+    "name": "KUNDURU VENKATA KARTHIK REDDY",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A64",
+    "roll": "241FA04A64",
+    "name": "THUMMURI TEJA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A65",
+    "roll": "241FA04A65",
+    "name": "TALASILA KOWSIK",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A66",
+    "roll": "241FA04A66",
+    "name": "PULLAMSHETTI NIVEDITHA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A67",
+    "roll": "241FA04A67",
+    "name": "BOMMU LAHARI",
+    "section": "8"
+  },
+  {
     "id": "241FA04A68",
     "roll": "241FA04A68",
     "name": "CHANDU VENKATA LAKSHMI SAI ANUHYA",
     "section": "2"
+  },
+  {
+    "id": "241FA04A69",
+    "roll": "241FA04A69",
+    "name": "DORNALA DIVYA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A70",
+    "roll": "241FA04A70",
+    "name": "SHAIK MOHAMMAD HASHIM",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A71",
+    "roll": "241FA04A71",
+    "name": "CHEBROLU VENKATA SAI GAYATHRI SOWPARNIKA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A72",
+    "roll": "241FA04A72",
+    "name": "VAKA SANDEEP",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A74",
+    "roll": "241FA04A74",
+    "name": "SHAIK SAMI AFROZ",
+    "section": "12"
+  },
+  {
+    "id": "241FA04A75",
+    "roll": "241FA04A75",
+    "name": "VARDHINENI DEEPTHIKA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04A76",
+    "roll": "241FA04A76",
+    "name": "BANDARU THARUN KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A77",
+    "roll": "241FA04A77",
+    "name": "KAKARLA RIZWANA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04A78",
+    "roll": "241FA04A78",
+    "name": "DODDA KEERTHI REDDY",
+    "section": "4"
+  },
+  {
+    "id": "241FA04A79",
+    "roll": "241FA04A79",
+    "name": "SHASHANK VARMA GEDELA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04A80",
+    "roll": "241FA04A80",
+    "name": "VANKAYALAPATI AMRUTHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A81",
+    "roll": "241FA04A81",
+    "name": "JAMMANABOINA PRABHAKAR",
+    "section": "4"
+  },
+  {
+    "id": "241FA04A82",
+    "roll": "241FA04A82",
+    "name": "ANGULURI NAGA VENKATA LAKSHMI SINDHU SREE",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A83",
+    "roll": "241FA04A83",
+    "name": "SARIKONDA NAVYA SRI LAKSHMI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04A85",
+    "roll": "241FA04A85",
+    "name": "AVALA TARAKA LAKSHMI",
+    "section": "1"
+  },
+  {
+    "id": "241FA04A86",
+    "roll": "241FA04A86",
+    "name": "MADINENI PRASANTH",
+    "section": "21"
+  },
+  {
+    "id": "241FA04A87",
+    "roll": "241FA04A87",
+    "name": "NAGASARAPU VENKATA SAI ANILA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A88",
+    "roll": "241FA04A88",
+    "name": "PALLA JAYA SRI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A89",
+    "roll": "241FA04A89",
+    "name": "MANUKONDA AUSRITHA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04A90",
+    "roll": "241FA04A90",
+    "name": "JAMA JEEVAN",
+    "section": "4"
+  },
+  {
+    "id": "241FA04A91",
+    "roll": "241FA04A91",
+    "name": "GUDE MANISHA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04A92",
+    "roll": "241FA04A92",
+    "name": "PONNAPATI NAVYA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04A93",
+    "roll": "241FA04A93",
+    "name": "PUSALA ANSHITHA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04A94",
+    "roll": "241FA04A94",
+    "name": "GORANTLA HEMANTH KUMAR",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A95",
+    "roll": "241FA04A95",
+    "name": "POTHUREDDY THOSHITHA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04A96",
+    "roll": "241FA04A96",
+    "name": "MANDATI HAMESHITHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04A97",
+    "roll": "241FA04A97",
+    "name": "SHAIK ASHAREEF",
+    "section": "16"
+  },
+  {
+    "id": "241FA04A98",
+    "roll": "241FA04A98",
+    "name": "VENKATA PAVAN KUMAR CHILLARA",
+    "section": "8"
   },
   {
     "id": "241FA04A99",
@@ -300,16 +6168,106 @@
     "section": "2"
   },
   {
+    "id": "241FA04B01",
+    "roll": "241FA04B01",
+    "name": "KOTA CHARAN",
+    "section": "11"
+  },
+  {
+    "id": "241FA04B02",
+    "roll": "241FA04B02",
+    "name": "PULIGADDA KOMALA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B03",
+    "roll": "241FA04B03",
+    "name": "KOTA SATYA ANVESH",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B04",
+    "roll": "241FA04B04",
+    "name": "KOTTE SESHAGIRI",
+    "section": "8"
+  },
+  {
     "id": "241FA04B05",
     "roll": "241FA04B05",
     "name": "SUNKARA HEMANTH KRISHNA MURTHY",
     "section": "2"
   },
   {
+    "id": "241FA04B06",
+    "roll": "241FA04B06",
+    "name": "GUNJI NAVA NANDU",
+    "section": "4"
+  },
+  {
+    "id": "241FA04B07",
+    "roll": "241FA04B07",
+    "name": "RUPESH KUMAR",
+    "section": "7"
+  },
+  {
+    "id": "241FA04B08",
+    "roll": "241FA04B08",
+    "name": "MUNAGALA VENKAT NANDHAN REDDY",
+    "section": "16"
+  },
+  {
+    "id": "241FA04B09",
+    "roll": "241FA04B09",
+    "name": "PUJALA BALA GANESH",
+    "section": "4"
+  },
+  {
+    "id": "241FA04B10",
+    "roll": "241FA04B10",
+    "name": "PARUCHURI RUPA SRI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B12",
+    "roll": "241FA04B12",
+    "name": "KOVI BINDU HASINI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B13",
+    "roll": "241FA04B13",
+    "name": "MANCHU AVINASH",
+    "section": "4"
+  },
+  {
+    "id": "241FA04B14",
+    "roll": "241FA04B14",
+    "name": "KALLURI SAI VARSHINI",
+    "section": "1"
+  },
+  {
+    "id": "241FA04B15",
+    "roll": "241FA04B15",
+    "name": "PASUPULETI GEETHIKA VALLI",
+    "section": "3"
+  },
+  {
     "id": "241FA04B17",
     "roll": "241FA04B17",
     "name": "YENIMI REEDY VENKATA PRANAY KUMAR REDDY",
     "section": "2"
+  },
+  {
+    "id": "241FA04B18",
+    "roll": "241FA04B18",
+    "name": "TALABHADRA SAI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04B19",
+    "roll": "241FA04B19",
+    "name": "S T N VENKATA SATHYANARAYANA BOPPANA",
+    "section": "10"
   },
   {
     "id": "241FA04B20",
@@ -330,10 +6288,346 @@
     "section": "2"
   },
   {
+    "id": "241FA04B23",
+    "roll": "241FA04B23",
+    "name": "JULAKANTI RAMA LAKSHMI SAI BHAVANA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04B24",
+    "roll": "241FA04B24",
+    "name": "DODDAPANENI AMRUTHA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04B25",
+    "roll": "241FA04B25",
+    "name": "VADLAMUDI LAKSHMI PRAVALLIKA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04B26",
+    "roll": "241FA04B26",
+    "name": "PELLURI BINDHU MADHURI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04B27",
+    "roll": "241FA04B27",
+    "name": "DODDAPUNENI AMRUTHA VARSHINI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04B29",
+    "roll": "241FA04B29",
+    "name": "SIGINAM HEPSIBHA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04B30",
+    "roll": "241FA04B30",
+    "name": "KANNADARI HARINI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B31",
+    "roll": "241FA04B31",
+    "name": "MALLELA KALYANI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04B32",
+    "roll": "241FA04B32",
+    "name": "PERNETI RAJESWARI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04B33",
+    "roll": "241FA04B33",
+    "name": "ANUMOLA LOKESH GUPTHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B34",
+    "roll": "241FA04B34",
+    "name": "MAKIREDDI ARAVIND",
+    "section": "16"
+  },
+  {
+    "id": "241FA04B35",
+    "roll": "241FA04B35",
+    "name": "UPPALA HEMALATHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B36",
+    "roll": "241FA04B36",
+    "name": "SAJJA NAGA SAI SRIRAM",
+    "section": "8"
+  },
+  {
+    "id": "241FA04B37",
+    "roll": "241FA04B37",
+    "name": "PATTAN REHAAN BASHA",
+    "section": "12"
+  },
+  {
+    "id": "241FA04B38",
+    "roll": "241FA04B38",
+    "name": "CHINTHAMALLA BLESSY SAHITHI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04B39",
+    "roll": "241FA04B39",
+    "name": "SHAIK AASIFA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04B40",
+    "roll": "241FA04B40",
+    "name": "MUTHIREDDY PRAKASH",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B41",
+    "roll": "241FA04B41",
+    "name": "BADIGUNCHALA YASWANTH",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B42",
+    "roll": "241FA04B42",
+    "name": "VENATI SUJITHA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04B43",
+    "roll": "241FA04B43",
+    "name": "CHUNDU AJAY KUMAR",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B44",
+    "roll": "241FA04B44",
+    "name": "GANGISETTY VENKATA NAGA PUSHPA JYOTHIRMAI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04B45",
+    "roll": "241FA04B45",
+    "name": "GADE CHETAN",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B46",
+    "roll": "241FA04B46",
+    "name": "KOMMINA SPANDANNA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B47",
+    "roll": "241FA04B47",
+    "name": "KATREDDY SUBBA REDDY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04B48",
+    "roll": "241FA04B48",
+    "name": "MANOJ KUMAR BEHARA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04B49",
+    "roll": "241FA04B49",
+    "name": "KOYI AKSHAYA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04B50",
+    "roll": "241FA04B50",
+    "name": "BUKKI HEMANTH SAI KUMAR",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B51",
+    "roll": "241FA04B51",
+    "name": "BAGUDU VISHNU VARDHAN BABU",
+    "section": "16"
+  },
+  {
+    "id": "241FA04B52",
+    "roll": "241FA04B52",
+    "name": "CHIRUMAMILLA GEETHA SRI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04B53",
+    "roll": "241FA04B53",
+    "name": "CHATTALA SAI GOPI KRISHNA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B54",
+    "roll": "241FA04B54",
+    "name": "MALLINENI VINEETHA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B55",
+    "roll": "241FA04B55",
+    "name": "LOKKU CHARUNYA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04B56",
+    "roll": "241FA04B56",
+    "name": "MYNENI HANSITH VENKAT SAI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B57",
+    "roll": "241FA04B57",
+    "name": "BONDILI DEVI RAGHUVEERA BAI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04B58",
+    "roll": "241FA04B58",
+    "name": "MALASANI KEERTHI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04B59",
+    "roll": "241FA04B59",
+    "name": "SAYYAD HUSSAIN",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B60",
+    "roll": "241FA04B60",
+    "name": "GUGGILAM RAHITHYA NAGA VENKATA SAI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B61",
+    "roll": "241FA04B61",
+    "name": "BOMMAVARAPU SHALEM SANTHOSH",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B62",
+    "roll": "241FA04B62",
+    "name": "CHITTURI ARCHANA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B63",
+    "roll": "241FA04B63",
+    "name": "MUSUGU POOJITHA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B64",
+    "roll": "241FA04B64",
+    "name": "NADIMPALLI PAVITRA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B65",
+    "roll": "241FA04B65",
+    "name": "SHANAGA SILPA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04B66",
+    "roll": "241FA04B66",
+    "name": "JANGALA SIKHA JOYCEE",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B67",
+    "roll": "241FA04B67",
+    "name": "VAVILLAPALLI GIRIDHAR",
+    "section": "6"
+  },
+  {
+    "id": "241FA04B68",
+    "roll": "241FA04B68",
+    "name": "KANDIMALLA ESWARA RAJU",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B69",
+    "roll": "241FA04B69",
+    "name": "GRANDHI HEMANTH SAI KUMAR",
+    "section": "19"
+  },
+  {
     "id": "241FA04B70",
     "roll": "241FA04B70",
     "name": "SATHENAPALLI MODITHA KRISHNA",
     "section": "2"
+  },
+  {
+    "id": "241FA04B71",
+    "roll": "241FA04B71",
+    "name": "PEETHA ANJALI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04B72",
+    "roll": "241FA04B72",
+    "name": "RAMANABOINA VENKATA KAVYA",
+    "section": "8"
+  },
+  {
+    "id": "241FA04B73",
+    "roll": "241FA04B73",
+    "name": "ALURI H S SAI MANIKANTA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B74",
+    "roll": "241FA04B74",
+    "name": "CHADALAWADA NIHARIKA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B75",
+    "roll": "241FA04B75",
+    "name": "MEKALA KISHOR",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B76",
+    "roll": "241FA04B76",
+    "name": "PULIGADDA RAKESH",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B77",
+    "roll": "241FA04B77",
+    "name": "KONIKI MANOJ KUMAR",
+    "section": "12"
+  },
+  {
+    "id": "241FA04B78",
+    "roll": "241FA04B78",
+    "name": "MALIPEDDI RAHUL",
+    "section": "10"
+  },
+  {
+    "id": "241FA04B79",
+    "roll": "241FA04B79",
+    "name": "NAGALINGAM TEJASWI",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B80",
+    "roll": "241FA04B80",
+    "name": "RASAMSETTY KEERTHANA",
+    "section": "12"
   },
   {
     "id": "241FA04B82",
@@ -342,10 +6636,1138 @@
     "section": "2"
   },
   {
+    "id": "241FA04B83",
+    "roll": "241FA04B83",
+    "name": "KOTAMSETTY NUTHANA SRI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04B85",
+    "roll": "241FA04B85",
+    "name": "KOTA PUJITHA PRASANNA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B86",
+    "roll": "241FA04B86",
+    "name": "KAMBHAMPATI GIRI CHARAN",
+    "section": "20"
+  },
+  {
+    "id": "241FA04B87",
+    "roll": "241FA04B87",
+    "name": "MANNEM TULASI ANJANEYA PRASAD",
+    "section": "10"
+  },
+  {
     "id": "241FA04B88",
     "roll": "241FA04B88",
     "name": "MYLA KRISHNA PAVANI",
     "section": "2"
+  },
+  {
+    "id": "241FA04B89",
+    "roll": "241FA04B89",
+    "name": "BATHULA TRIVENI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04B90",
+    "roll": "241FA04B90",
+    "name": "ARYAN PATEL",
+    "section": "21"
+  },
+  {
+    "id": "241FA04B91",
+    "roll": "241FA04B91",
+    "name": "ANKIT RAI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04B92",
+    "roll": "241FA04B92",
+    "name": "SNEH RANJAN",
+    "section": "16"
+  },
+  {
+    "id": "241FA04B93",
+    "roll": "241FA04B93",
+    "name": "RAMINENI LALITHA CHOWDARI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04B94",
+    "roll": "241FA04B94",
+    "name": "KADAVAKOLLU KRUPA GHAGAN",
+    "section": "19"
+  },
+  {
+    "id": "241FA04B95",
+    "roll": "241FA04B95",
+    "name": "NADIPUDI VEERA MANIKANTA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04B96",
+    "roll": "241FA04B96",
+    "name": "NAGUBANDI S V S S M BAVITHA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04B97",
+    "roll": "241FA04B97",
+    "name": "SHAIK LEENA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04B98",
+    "roll": "241FA04B98",
+    "name": "PERAM GOPI KRISHNA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04B99",
+    "roll": "241FA04B99",
+    "name": "KANKANALA VENKATA SURYA YASWIN",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C01",
+    "roll": "241FA04C01",
+    "name": "NAKKANABOINA SANDHYA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C02",
+    "roll": "241FA04C02",
+    "name": "KALLI RISHITHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04C03",
+    "roll": "241FA04C03",
+    "name": "ADDANKI VENKATESH",
+    "section": "5"
+  },
+  {
+    "id": "241FA04C04",
+    "roll": "241FA04C04",
+    "name": "ANKEM CHARAN TEJA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C05",
+    "roll": "241FA04C05",
+    "name": "MENDEM NAGASHREE",
+    "section": "17"
+  },
+  {
+    "id": "241FA04C06",
+    "roll": "241FA04C06",
+    "name": "BONDILI SARDAR KARTIKEYA SINGH",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C07",
+    "roll": "241FA04C07",
+    "name": "MUVVALA NANDINI",
+    "section": "22"
+  },
+  {
+    "id": "241FA04C08",
+    "roll": "241FA04C08",
+    "name": "BOMMASANI JAGADEESH VENKATA SAI MANIDEEP",
+    "section": "11"
+  },
+  {
+    "id": "241FA04C09",
+    "roll": "241FA04C09",
+    "name": "POPURI LAHARI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C10",
+    "roll": "241FA04C10",
+    "name": "AMULOTHU UDAYA CHANDRIKA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04C11",
+    "roll": "241FA04C11",
+    "name": "CHEBROLU BHAVANI NAGA PRASAD",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C12",
+    "roll": "241FA04C12",
+    "name": "CHALLA JYOTHENDRA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C13",
+    "roll": "241FA04C13",
+    "name": "KAMINENI HIMABINDU",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C14",
+    "roll": "241FA04C14",
+    "name": "BOLLA SOMA SRI VALLI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04C15",
+    "roll": "241FA04C15",
+    "name": "MEKALA MOHANA VENKATA PRAVEEN CHAND",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C16",
+    "roll": "241FA04C16",
+    "name": "NERELLA NAGA SRIPRADA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C17",
+    "roll": "241FA04C17",
+    "name": "VINAY VADRANAM",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C18",
+    "roll": "241FA04C18",
+    "name": "NARNE KAVITHA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04C19",
+    "roll": "241FA04C19",
+    "name": "LATCHI JASMITHA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04C20",
+    "roll": "241FA04C20",
+    "name": "MALLELA SREE GEETHA PARVATHI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C21",
+    "roll": "241FA04C21",
+    "name": "VICHARAPU REVANTH",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C22",
+    "roll": "241FA04C22",
+    "name": "IPPILI TARUN",
+    "section": "12"
+  },
+  {
+    "id": "241FA04C23",
+    "roll": "241FA04C23",
+    "name": "CHAVVAKULA DIVYA MANJARI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C24",
+    "roll": "241FA04C24",
+    "name": "ARLA GANGOTRI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C25",
+    "roll": "241FA04C25",
+    "name": "THOTA VIJAYENDRA RAGHU NARAYANA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C26",
+    "roll": "241FA04C26",
+    "name": "SHAIK IRFAN",
+    "section": "9"
+  },
+  {
+    "id": "241FA04C27",
+    "roll": "241FA04C27",
+    "name": "PENDEM CHANDRIKA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C28",
+    "roll": "241FA04C28",
+    "name": "TIRUMALASETTI MURALI KRISHNA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C29",
+    "roll": "241FA04C29",
+    "name": "AITHAPU MANOGNA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C30",
+    "roll": "241FA04C30",
+    "name": "BODDEPALLI KAYURA SAI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04C31",
+    "roll": "241FA04C31",
+    "name": "KURUPATI ABHIRAM",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C32",
+    "roll": "241FA04C32",
+    "name": "MORLA MANASA PRIYA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04C34",
+    "roll": "241FA04C34",
+    "name": "NEELI NIKHIL SRI SAI SIVESH",
+    "section": "9"
+  },
+  {
+    "id": "241FA04C35",
+    "roll": "241FA04C35",
+    "name": "PINNIBOYINA VENKATA NAGA LAKSHMI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C37",
+    "roll": "241FA04C37",
+    "name": "THOTTEMPUDI VENKATA SAI REETHIKA CHOWDARY",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C38",
+    "roll": "241FA04C38",
+    "name": "TABREZ AHMAD",
+    "section": "21"
+  },
+  {
+    "id": "241FA04C39",
+    "roll": "241FA04C39",
+    "name": "VEERANKI SRUTHI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C40",
+    "roll": "241FA04C40",
+    "name": "DUGGINENI MADHU LASYA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C42",
+    "roll": "241FA04C42",
+    "name": "MULE VENKATA ADITHYA REDDY",
+    "section": "6"
+  },
+  {
+    "id": "241FA04C43",
+    "roll": "241FA04C43",
+    "name": "VUDUTHA SUGUN PREETHI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C44",
+    "roll": "241FA04C44",
+    "name": "SUSHMA MAKINENI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C45",
+    "roll": "241FA04C45",
+    "name": "SURAM VINITH KUMAR REDDY",
+    "section": "1"
+  },
+  {
+    "id": "241FA04C46",
+    "roll": "241FA04C46",
+    "name": "EDARA ARAVINDA SAI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C47",
+    "roll": "241FA04C47",
+    "name": "NAGA SAI CHANDU BANDLAMUDI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C48",
+    "roll": "241FA04C48",
+    "name": "VUNNAM CHANDU",
+    "section": "9"
+  },
+  {
+    "id": "241FA04C49",
+    "roll": "241FA04C49",
+    "name": "TIWARI KAVYA MAHESWARI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C50",
+    "roll": "241FA04C50",
+    "name": "SHAIK NIJAMUDDIN",
+    "section": "9"
+  },
+  {
+    "id": "241FA04C51",
+    "roll": "241FA04C51",
+    "name": "ASA VENKATA JHANSI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C53",
+    "roll": "241FA04C53",
+    "name": "MEDHARAMETLA MANIDEEP",
+    "section": "1"
+  },
+  {
+    "id": "241FA04C54",
+    "roll": "241FA04C54",
+    "name": "MEKA GIRIDHAR",
+    "section": "9"
+  },
+  {
+    "id": "241FA04C55",
+    "roll": "241FA04C55",
+    "name": "THUMATI SAI TEJASWINI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04C56",
+    "roll": "241FA04C56",
+    "name": "GANGULI KUMAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C57",
+    "roll": "241FA04C57",
+    "name": "MERUVA JAYANTH",
+    "section": "12"
+  },
+  {
+    "id": "241FA04C58",
+    "roll": "241FA04C58",
+    "name": "MANDAPATI SIVA SANKARA NARAYANA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04C59",
+    "roll": "241FA04C59",
+    "name": "NUNAVATH BHARANI NAYAK",
+    "section": "6"
+  },
+  {
+    "id": "241FA04C60",
+    "roll": "241FA04C60",
+    "name": "JAGRITI KUMARI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C62",
+    "roll": "241FA04C62",
+    "name": "TELAPROLU ARUN TEJA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04C63",
+    "roll": "241FA04C63",
+    "name": "MULPURI BASAVA MOHAN REDDY",
+    "section": "1"
+  },
+  {
+    "id": "241FA04C64",
+    "roll": "241FA04C64",
+    "name": "CHINTAKAYALA PRAVALLIKA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04C65",
+    "roll": "241FA04C65",
+    "name": "ETUKURI VENKATA MURALI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C67",
+    "roll": "241FA04C67",
+    "name": "GANDLA ROSHITHA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C68",
+    "roll": "241FA04C68",
+    "name": "ANNA VENKATA GNANA PRANITHA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04C69",
+    "roll": "241FA04C69",
+    "name": "KOTA HASINI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04C70",
+    "roll": "241FA04C70",
+    "name": "METTA KANCHANA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04C71",
+    "roll": "241FA04C71",
+    "name": "VENNELA HEMANTH KUMAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C73",
+    "roll": "241FA04C73",
+    "name": "VADLAPATLA LIKITHA SRI TULASI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C74",
+    "roll": "241FA04C74",
+    "name": "NAGIREDDY SUDHARSHAN REDDY",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C75",
+    "roll": "241FA04C75",
+    "name": "GAJAVALLI RUKESH GOPALA KRISHNA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C76",
+    "roll": "241FA04C76",
+    "name": "THALLAM VENKATA SUNEEL",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C77",
+    "roll": "241FA04C77",
+    "name": "GOVINDU NANI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C78",
+    "roll": "241FA04C78",
+    "name": "CHELLINGI VARSHINI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C79",
+    "roll": "241FA04C79",
+    "name": "VASIREDDY DIVYA SRI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04C80",
+    "roll": "241FA04C80",
+    "name": "YADLAPALLI NAVYA VENKATA SRI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C81",
+    "roll": "241FA04C81",
+    "name": "PARIMI NAVEEN",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C82",
+    "roll": "241FA04C82",
+    "name": "MADDUKURI YUKTHA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C83",
+    "roll": "241FA04C83",
+    "name": "PAVULURI VENNELA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04C84",
+    "roll": "241FA04C84",
+    "name": "INDUKURI ROHIT VENKATA KOTI REDDY",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C85",
+    "roll": "241FA04C85",
+    "name": "MOPARTHI HARSHITHA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C86",
+    "roll": "241FA04C86",
+    "name": "GALAM SAI ROHITH",
+    "section": "19"
+  },
+  {
+    "id": "241FA04C88",
+    "roll": "241FA04C88",
+    "name": "NADELLA SAI SATHVIKA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04C89",
+    "roll": "241FA04C89",
+    "name": "DANDU BALA VAMSI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C90",
+    "roll": "241FA04C90",
+    "name": "BHEEMAVARAPU PRANAY",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C92",
+    "roll": "241FA04C92",
+    "name": "POKURI HIMAJA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C93",
+    "roll": "241FA04C93",
+    "name": "CHINTALAPUDI VENKATA PRADEEP",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C94",
+    "roll": "241FA04C94",
+    "name": "DEVIREDDY SNEHITHA REDDY",
+    "section": "18"
+  },
+  {
+    "id": "241FA04C95",
+    "roll": "241FA04C95",
+    "name": "KANISETTI RESHMA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C96",
+    "roll": "241FA04C96",
+    "name": "TADIMALLA SREE SATYA DHATRI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04C97",
+    "roll": "241FA04C97",
+    "name": "RAMINENI HARSHA VARDHAN",
+    "section": "15"
+  },
+  {
+    "id": "241FA04C98",
+    "roll": "241FA04C98",
+    "name": "SURAGANI JASWANTH",
+    "section": "20"
+  },
+  {
+    "id": "241FA04C99",
+    "roll": "241FA04C99",
+    "name": "MEDISETTI KARTHIK",
+    "section": "15"
+  },
+  {
+    "id": "241FA04D01",
+    "roll": "241FA04D01",
+    "name": "CHALAMALASETTI JAYA DEEP SATYA SAI",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D02",
+    "roll": "241FA04D02",
+    "name": "PATHIPATI BHUVAN CHAND REDDY",
+    "section": "6"
+  },
+  {
+    "id": "241FA04D03",
+    "roll": "241FA04D03",
+    "name": "DEEVI SAHITHI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04D04",
+    "roll": "241FA04D04",
+    "name": "BANDARU ANJANEYULU",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D05",
+    "roll": "241FA04D05",
+    "name": "VUYYURU ASISH",
+    "section": "19"
+  },
+  {
+    "id": "241FA04D06",
+    "roll": "241FA04D06",
+    "name": "VAKA KHUSHUL",
+    "section": "10"
+  },
+  {
+    "id": "241FA04D07",
+    "roll": "241FA04D07",
+    "name": "GRANDHI LAKSHMI NARAYANA",
+    "section": "10"
+  },
+  {
+    "id": "241FA04D08",
+    "roll": "241FA04D08",
+    "name": "GONUGUNTLA LEELA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04D09",
+    "roll": "241FA04D09",
+    "name": "CHENNUPATI CHARAN TEJA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04D10",
+    "roll": "241FA04D10",
+    "name": "NADALA SABEEHA SULTANA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D11",
+    "roll": "241FA04D11",
+    "name": "INAGALLA RAMYA SRI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D12",
+    "roll": "241FA04D12",
+    "name": "GUDIBANDI TARUN REDDY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D13",
+    "roll": "241FA04D13",
+    "name": "YERNENI REESHMA",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D14",
+    "roll": "241FA04D14",
+    "name": "PUSHADAPU LOKESH",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D15",
+    "roll": "241FA04D15",
+    "name": "SHAIK IRSHAD",
+    "section": "6"
+  },
+  {
+    "id": "241FA04D16",
+    "roll": "241FA04D16",
+    "name": "MACHAVARAPU TANMAI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04D17",
+    "roll": "241FA04D17",
+    "name": "GOPISETTY HEMA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D18",
+    "roll": "241FA04D18",
+    "name": "KOLLA LILA MANOHARA VIKAS CHOWDARY",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D19",
+    "roll": "241FA04D19",
+    "name": "YECHURI LAKSHMI SRAVYA",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D20",
+    "roll": "241FA04D20",
+    "name": "GOPU VYSHNAVI",
+    "section": "10"
+  },
+  {
+    "id": "241FA04D22",
+    "roll": "241FA04D22",
+    "name": "BODE KARTHIK",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D23",
+    "roll": "241FA04D23",
+    "name": "TADIKONDA SIVA NAGA MALLESWARI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D24",
+    "roll": "241FA04D24",
+    "name": "PUSULURI DHANUSH PHANI VISHNU VARDHAN BABU",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D25",
+    "roll": "241FA04D25",
+    "name": "MOHAMMAD MUTAHARUN",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D26",
+    "roll": "241FA04D26",
+    "name": "NANDIGAM MANOJ KUMAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D27",
+    "roll": "241FA04D27",
+    "name": "KOTHURI SYAM NAGENDRA",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D28",
+    "roll": "241FA04D28",
+    "name": "PALLA VARUN GOPAL",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D29",
+    "roll": "241FA04D29",
+    "name": "RAJAT KUMAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D30",
+    "roll": "241FA04D30",
+    "name": "ALAPARTHY LOHITH SAI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04D31",
+    "roll": "241FA04D31",
+    "name": "ANISH SINGH",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D32",
+    "roll": "241FA04D32",
+    "name": "THUMMALAPALLI JASWANTH",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D33",
+    "roll": "241FA04D33",
+    "name": "MADDUKURI LIKITH SAI",
+    "section": "15"
+  },
+  {
+    "id": "241FA04D34",
+    "roll": "241FA04D34",
+    "name": "SHUBHAM KUMAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D35",
+    "roll": "241FA04D35",
+    "name": "KAKARLA VENKATA KALYANI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D36",
+    "roll": "241FA04D36",
+    "name": "SHAIK SUNERIYA SHABNUM",
+    "section": "13"
+  },
+  {
+    "id": "241FA04D37",
+    "roll": "241FA04D37",
+    "name": "PONNAPATI KARUNAKAR REDDY",
+    "section": "18"
+  },
+  {
+    "id": "241FA04D38",
+    "roll": "241FA04D38",
+    "name": "MADDALI JAGADEESH KUMAR",
+    "section": "18"
+  },
+  {
+    "id": "241FA04D39",
+    "roll": "241FA04D39",
+    "name": "TEDLA BHAVYASRI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04D40",
+    "roll": "241FA04D40",
+    "name": "PALADUGU KARTHIK",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D41",
+    "roll": "241FA04D41",
+    "name": "BIKKASANI GEETHANJALI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D42",
+    "roll": "241FA04D42",
+    "name": "PUPPALA RUPESH SESHA SAI",
+    "section": "18"
+  },
+  {
+    "id": "241FA04D43",
+    "roll": "241FA04D43",
+    "name": "SINGALAREDDY RAVINDRA REDDY",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D44",
+    "roll": "241FA04D44",
+    "name": "PINNIBOINA SRI VIDYA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04D45",
+    "roll": "241FA04D45",
+    "name": "MURADANDA HALYA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04D46",
+    "roll": "241FA04D46",
+    "name": "GOKAVARAPU TEJASWAROOP",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D47",
+    "roll": "241FA04D47",
+    "name": "EMANI HEMA SAI SHREE",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D48",
+    "roll": "241FA04D48",
+    "name": "NUKA CHANNA VARDHANA CHOWDARY",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D49",
+    "roll": "241FA04D49",
+    "name": "AVULA YASWANTH REDDY",
+    "section": "19"
+  },
+  {
+    "id": "241FA04D50",
+    "roll": "241FA04D50",
+    "name": "CHENNU RISHMITHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04D51",
+    "roll": "241FA04D51",
+    "name": "CHINKA SIVA SAI KRISHNA PRASAD",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D52",
+    "roll": "241FA04D52",
+    "name": "DADDINAPALLI VARSHINI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D54",
+    "roll": "241FA04D54",
+    "name": "VARADA GOPIKA VENKATA SRI SAI KALYANI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D55",
+    "roll": "241FA04D55",
+    "name": "AMMISETTY RESHMA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D56",
+    "roll": "241FA04D56",
+    "name": "KOTARU SAI DHANUSHKA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D57",
+    "roll": "241FA04D57",
+    "name": "RAYIDI VYSHNAVI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D58",
+    "roll": "241FA04D58",
+    "name": "NIMMAKURI MOUNISH SAI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D59",
+    "roll": "241FA04D59",
+    "name": "GOURI RAHULU",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D60",
+    "roll": "241FA04D60",
+    "name": "KONAGANTI SINDHU",
+    "section": "5"
+  },
+  {
+    "id": "241FA04D61",
+    "roll": "241FA04D61",
+    "name": "JAMMULA NIKHIL",
+    "section": "19"
+  },
+  {
+    "id": "241FA04D62",
+    "roll": "241FA04D62",
+    "name": "KORAMPALLI SRINIVAS",
+    "section": "12"
+  },
+  {
+    "id": "241FA04D63",
+    "roll": "241FA04D63",
+    "name": "MOLAKA SANTHOSH REDDY",
+    "section": "22"
+  },
+  {
+    "id": "241FA04D64",
+    "roll": "241FA04D64",
+    "name": "BOMMISETTY KEERTHANA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04D65",
+    "roll": "241FA04D65",
+    "name": "GONELA SHIVANI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04D66",
+    "roll": "241FA04D66",
+    "name": "GOPALAM LEELA MANASA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04D68",
+    "roll": "241FA04D68",
+    "name": "KANDULA GOPINATH",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D69",
+    "roll": "241FA04D69",
+    "name": "DAGGUMALLI DIVYA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D70",
+    "roll": "241FA04D70",
+    "name": "MANDADI CHIRANJEEVI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D71",
+    "roll": "241FA04D71",
+    "name": "KOPPULA KEERTHI REDDY",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D72",
+    "roll": "241FA04D72",
+    "name": "MALAMPATI MAHITHA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D73",
+    "roll": "241FA04D73",
+    "name": "MADAPAKULA SAI RAMYA SRI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D74",
+    "roll": "241FA04D74",
+    "name": "VAGICHARLA V N S M L POOJITHA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D75",
+    "roll": "241FA04D75",
+    "name": "AKULA SRIRAM",
+    "section": "16"
+  },
+  {
+    "id": "241FA04D76",
+    "roll": "241FA04D76",
+    "name": "VAJJA PADMA PRANAVI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D77",
+    "roll": "241FA04D77",
+    "name": "KALISETTY DEV HARSHA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04D78",
+    "roll": "241FA04D78",
+    "name": "JASTI HEMANTH SAI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D79",
+    "roll": "241FA04D79",
+    "name": "TUMULURI RAJINI",
+    "section": "12"
+  },
+  {
+    "id": "241FA04D80",
+    "roll": "241FA04D80",
+    "name": "PALAVALLI KARTHIK REDDY",
+    "section": "13"
+  },
+  {
+    "id": "241FA04D81",
+    "roll": "241FA04D81",
+    "name": "BHEEMIREDDY LALITHA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D82",
+    "roll": "241FA04D82",
+    "name": "MOHAMMED SAHAZAD KHAN",
+    "section": "5"
+  },
+  {
+    "id": "241FA04D83",
+    "roll": "241FA04D83",
+    "name": "SHAIK ISMAIL JABIVULLA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D84",
+    "roll": "241FA04D84",
+    "name": "MOHAMMAD DINUL NAWAJ",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D85",
+    "roll": "241FA04D85",
+    "name": "DHIKONDA MAHALAKSHMI",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D86",
+    "roll": "241FA04D86",
+    "name": "JYOTI KUMARI",
+    "section": "21"
   },
   {
     "id": "241FA04D87",
@@ -354,16 +7776,694 @@
     "section": "2"
   },
   {
+    "id": "241FA04D88",
+    "roll": "241FA04D88",
+    "name": "SHAIK SAHIL",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D89",
+    "roll": "241FA04D89",
+    "name": "GALI MANOLINI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D90",
+    "roll": "241FA04D90",
+    "name": "NUSALA VENU",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D91",
+    "roll": "241FA04D91",
+    "name": "THOTA RUDRA PAVAN",
+    "section": "4"
+  },
+  {
+    "id": "241FA04D92",
+    "roll": "241FA04D92",
+    "name": "NAREDLA VARUN SAI TEJ",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D93",
+    "roll": "241FA04D93",
+    "name": "REDDY BHANDHAVI YOJITHA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04D94",
+    "roll": "241FA04D94",
+    "name": "MANNAVA YASHASWI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04D96",
+    "roll": "241FA04D96",
+    "name": "HARDHIK ALLAMSETTY",
+    "section": "1"
+  },
+  {
+    "id": "241FA04D97",
+    "roll": "241FA04D97",
+    "name": "PIDIKITI VENKATA PAVAN KUMAR",
+    "section": "11"
+  },
+  {
+    "id": "241FA04D98",
+    "roll": "241FA04D98",
+    "name": "ANGADALA VENKATA DHANUSH",
+    "section": "19"
+  },
+  {
+    "id": "241FA04D99",
+    "roll": "241FA04D99",
+    "name": "SUNKARA SRAVYA LAKSHMI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04E01",
+    "roll": "241FA04E01",
+    "name": "BHOGADI LAKSHMI CHARISHMA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E02",
+    "roll": "241FA04E02",
+    "name": "KRISH NAVIN SINGH",
+    "section": "7"
+  },
+  {
+    "id": "241FA04E03",
+    "roll": "241FA04E03",
+    "name": "MAKKENA RAMATULASI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E06",
+    "roll": "241FA04E06",
+    "name": "THIMMAPURAM HEMANTH",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E07",
+    "roll": "241FA04E07",
+    "name": "MOGULLURI AKSHAYA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04E08",
+    "roll": "241FA04E08",
+    "name": "SANAMPUDI MITHILESH",
+    "section": "11"
+  },
+  {
+    "id": "241FA04E10",
+    "roll": "241FA04E10",
+    "name": "GOLI ANKITHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E11",
+    "roll": "241FA04E11",
+    "name": "MADDI SAI SWETHA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E12",
+    "roll": "241FA04E12",
+    "name": "VARIKUTI PUJA SRI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E13",
+    "roll": "241FA04E13",
+    "name": "SINGAM VENKATA CHARAN KUMAR REDDY",
+    "section": "22"
+  },
+  {
+    "id": "241FA04E14",
+    "roll": "241FA04E14",
+    "name": "THATIKONDA KEDHAR",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E15",
+    "roll": "241FA04E15",
+    "name": "MALASANI MEGHANA",
+    "section": "3"
+  },
+  {
+    "id": "241FA04E16",
+    "roll": "241FA04E16",
+    "name": "GORRE VISHNU SAI PRATHEEKA",
+    "section": "5"
+  },
+  {
+    "id": "241FA04E17",
+    "roll": "241FA04E17",
+    "name": "PEDAPUDI YAKSHITA UDAY",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E18",
+    "roll": "241FA04E18",
+    "name": "PEDAMALLU PARDHA SARADHI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E19",
+    "roll": "241FA04E19",
+    "name": "PASUPULETI SATHWIK",
+    "section": "7"
+  },
+  {
+    "id": "241FA04E20",
+    "roll": "241FA04E20",
+    "name": "CHENCHALA MUKESH KUMAR",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E21",
+    "roll": "241FA04E21",
+    "name": "KORAPATI RENU SREE",
+    "section": "3"
+  },
+  {
+    "id": "241FA04E22",
+    "roll": "241FA04E22",
+    "name": "LINGINENI PADMA SRI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E23",
+    "roll": "241FA04E23",
+    "name": "BATCHU VENKATA CHENNA LAKSHMI SUJITHA",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E24",
+    "roll": "241FA04E24",
+    "name": "SHAIK MUSHTAAQ",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E25",
+    "roll": "241FA04E25",
+    "name": "DUDALA HEMANJALI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E26",
+    "roll": "241FA04E26",
+    "name": "KORLAPATI SATYA SAI DURGA SATWIK",
+    "section": "8"
+  },
+  {
+    "id": "241FA04E27",
+    "roll": "241FA04E27",
+    "name": "MATTA VENKATA DEEPAK",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E28",
+    "roll": "241FA04E28",
+    "name": "BONTA VIJAYA LAKSHMI",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E29",
+    "roll": "241FA04E29",
+    "name": "NALLABHOTULA NAGA MANI KANTA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04E30",
+    "roll": "241FA04E30",
+    "name": "ELCHURI YASWANTH",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E31",
+    "roll": "241FA04E31",
+    "name": "PARVATHAREDDY MAHESH ANJAN KUMAR",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E32",
+    "roll": "241FA04E32",
+    "name": "KALAKA GOPI",
+    "section": "11"
+  },
+  {
+    "id": "241FA04E33",
+    "roll": "241FA04E33",
+    "name": "NALLAMALA VARSHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E34",
+    "roll": "241FA04E34",
+    "name": "MARTHA MOUNIKA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E35",
+    "roll": "241FA04E35",
+    "name": "PALLI MOHITH",
+    "section": "11"
+  },
+  {
+    "id": "241FA04E36",
+    "roll": "241FA04E36",
+    "name": "NANDIGAM SHANMUKHA GANESH",
+    "section": "8"
+  },
+  {
+    "id": "241FA04E37",
+    "roll": "241FA04E37",
+    "name": "KOMMANABOINA SREERAM",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E38",
+    "roll": "241FA04E38",
+    "name": "VINAY BABU MORU",
+    "section": "3"
+  },
+  {
+    "id": "241FA04E39",
+    "roll": "241FA04E39",
+    "name": "GURRAM GANGA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04E40",
+    "roll": "241FA04E40",
+    "name": "MALLACHERUVU KRISHNA ADITYA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E41",
+    "roll": "241FA04E41",
+    "name": "YARLAGADDA TARA SAI GANESH",
+    "section": "8"
+  },
+  {
+    "id": "241FA04E42",
+    "roll": "241FA04E42",
+    "name": "VUNDAVALLI SREE RAM",
+    "section": "1"
+  },
+  {
+    "id": "241FA04E43",
+    "roll": "241FA04E43",
+    "name": "YEMINENI KANESH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04E44",
+    "roll": "241FA04E44",
+    "name": "THUMATI KEERTHI SRI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04E45",
+    "roll": "241FA04E45",
+    "name": "KALLURI SIVA NAGA SUDHEER",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E46",
+    "roll": "241FA04E46",
+    "name": "ETUKALA CHANDRA SHEKAR",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E47",
+    "roll": "241FA04E47",
+    "name": "POTHURAJU LEELA AVINASH",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E48",
+    "roll": "241FA04E48",
+    "name": "KANUGOLU DIVYA SRI NAGA DURGA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E49",
+    "roll": "241FA04E49",
+    "name": "SEKH SAHIL",
+    "section": "19"
+  },
+  {
+    "id": "241FA04E50",
+    "roll": "241FA04E50",
+    "name": "YESAPOGU JOSH RUFUS",
+    "section": "19"
+  },
+  {
+    "id": "241FA04E51",
+    "roll": "241FA04E51",
+    "name": "GONUGUNTA NITEESH",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E52",
+    "roll": "241FA04E52",
+    "name": "MOHITH KONDEBOYENA",
+    "section": "11"
+  },
+  {
+    "id": "241FA04E53",
+    "roll": "241FA04E53",
+    "name": "DASARI LAKSHMI PRIYA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E54",
+    "roll": "241FA04E54",
+    "name": "SHAIK MOHAMMED SUHEL",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E55",
+    "roll": "241FA04E55",
+    "name": "YARLAGADDA NARENDRA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E56",
+    "roll": "241FA04E56",
+    "name": "LAKKAKULA SAI PRIYANKA",
+    "section": "2"
+  },
+  {
+    "id": "241FA04E57",
+    "roll": "241FA04E57",
+    "name": "KATTA MADHUMITHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E58",
+    "roll": "241FA04E58",
+    "name": "VUNNAM HYNDAVI CHOWDARY",
+    "section": "13"
+  },
+  {
+    "id": "241FA04E59",
+    "roll": "241FA04E59",
+    "name": "KAIPU DEEPIKA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04E60",
+    "roll": "241FA04E60",
+    "name": "MOTAPOTHULA VENKATA NAGA HARSHA SUHITH",
+    "section": "1"
+  },
+  {
+    "id": "241FA04E61",
+    "roll": "241FA04E61",
+    "name": "PANJAGALA SAI RAMYA SRI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04E62",
+    "roll": "241FA04E62",
+    "name": "PAMULA KRANTHI KIRAN",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E63",
+    "roll": "241FA04E63",
+    "name": "INAVOLU LIKHITH",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E65",
+    "roll": "241FA04E65",
+    "name": "VELAGATURI MANOJ KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E66",
+    "roll": "241FA04E66",
+    "name": "VINIT RAJAK",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E67",
+    "roll": "241FA04E67",
+    "name": "DASARI SANTHOSH",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E68",
+    "roll": "241FA04E68",
+    "name": "MATTA NAGA DEEPIKA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E69",
+    "roll": "241FA04E69",
+    "name": "SAMMETA ABHISHEK REDDY",
+    "section": "11"
+  },
+  {
+    "id": "241FA04E70",
+    "roll": "241FA04E70",
+    "name": "PALAM PRAVEEN KUMAR",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E71",
+    "roll": "241FA04E71",
+    "name": "SYED ALTHAF HUSSAIN",
+    "section": "1"
+  },
+  {
+    "id": "241FA04E73",
+    "roll": "241FA04E73",
+    "name": "KARANAM VENKATA SUJATHA",
+    "section": "17"
+  },
+  {
+    "id": "241FA04E74",
+    "roll": "241FA04E74",
+    "name": "BOKKA KOUSHAL",
+    "section": "11"
+  },
+  {
+    "id": "241FA04E75",
+    "roll": "241FA04E75",
+    "name": "KONETI SURYA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E76",
+    "roll": "241FA04E76",
+    "name": "MANNAM AMRUTHA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E77",
+    "roll": "241FA04E77",
+    "name": "DOPPALAPUDI RAKESH",
+    "section": "6"
+  },
+  {
+    "id": "241FA04E79",
+    "roll": "241FA04E79",
+    "name": "UDUGU VEDAVYAS NAIDU",
+    "section": "10"
+  },
+  {
+    "id": "241FA04E80",
+    "roll": "241FA04E80",
+    "name": "KAKKERA PRANAV",
+    "section": "1"
+  },
+  {
+    "id": "241FA04E81",
+    "roll": "241FA04E81",
+    "name": "JALE RAJASRI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04E82",
+    "roll": "241FA04E82",
+    "name": "SANE HARIKA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04E83",
+    "roll": "241FA04E83",
+    "name": "DIWAS KUMAR SUMAN",
+    "section": "14"
+  },
+  {
+    "id": "241FA04E86",
+    "roll": "241FA04E86",
+    "name": "GADDAM BHANUPRAKASH CHOWDARY",
+    "section": "1"
+  },
+  {
+    "id": "241FA04E87",
+    "roll": "241FA04E87",
+    "name": "BUSHA UMA MAHESWARI",
+    "section": "5"
+  },
+  {
+    "id": "241FA04E88",
+    "roll": "241FA04E88",
+    "name": "JASTI SURYA MANIKANTA",
+    "section": "15"
+  },
+  {
     "id": "241FA04E89",
     "roll": "241FA04E89",
     "name": "PATIBANDLA ROHITH KRISHNA",
     "section": "2"
   },
   {
+    "id": "241FA04E90",
+    "roll": "241FA04E90",
+    "name": "DESETTI KAVYANJALI",
+    "section": "14"
+  },
+  {
     "id": "241FA04E91",
     "roll": "241FA04E91",
     "name": "NAYUDU NAVADHEER",
-    "section": "2"
+    "section": "6"
+  },
+  {
+    "id": "241FA04E93",
+    "roll": "241FA04E93",
+    "name": "BANAVATHU SIRI VENNELA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E94",
+    "roll": "241FA04E94",
+    "name": "SANDU HARI SAI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04E95",
+    "roll": "241FA04E95",
+    "name": "SALLAGUNDLA PENCHULA JEEVAN PRASAD",
+    "section": "14"
+  },
+  {
+    "id": "241FA04E97",
+    "roll": "241FA04E97",
+    "name": "PANCHUMARTHI HARSHAVARDHAN",
+    "section": "19"
+  },
+  {
+    "id": "241FA04E98",
+    "roll": "241FA04E98",
+    "name": "MITTAPALLI AARTHI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F01",
+    "roll": "241FA04F01",
+    "name": "GADE SREE POOJA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F02",
+    "roll": "241FA04F02",
+    "name": "KODALI JASWANTH CHOWDARY",
+    "section": "9"
+  },
+  {
+    "id": "241FA04F03",
+    "roll": "241FA04F03",
+    "name": "CHAKKA VENKATA SAI LOHITHA KRISHNA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F04",
+    "roll": "241FA04F04",
+    "name": "SEELAMNENI MEGHANA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04F05",
+    "roll": "241FA04F05",
+    "name": "RAVIPATI HARSHINI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04F06",
+    "roll": "241FA04F06",
+    "name": "JALLELA KARTHIK",
+    "section": "1"
+  },
+  {
+    "id": "241FA04F07",
+    "roll": "241FA04F07",
+    "name": "KONDA JASHIKA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F08",
+    "roll": "241FA04F08",
+    "name": "GOSU MANI VARDHAN",
+    "section": "1"
+  },
+  {
+    "id": "241FA04F09",
+    "roll": "241FA04F09",
+    "name": "GUMMADI GOWTHAM KRISHNA",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F10",
+    "roll": "241FA04F10",
+    "name": "PADAMATA BHARGAV",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F11",
+    "roll": "241FA04F11",
+    "name": "MATHUKUMALLI VENKATA DIVYA SRI SAI",
+    "section": "9"
+  },
+  {
+    "id": "241FA04F12",
+    "roll": "241FA04F12",
+    "name": "VEERAMACHA M N V SWAROOP",
+    "section": "1"
+  },
+  {
+    "id": "241FA04F13",
+    "roll": "241FA04F13",
+    "name": "SUDHABATTULA DHINESH KUMAR",
+    "section": "1"
+  },
+  {
+    "id": "241FA04F14",
+    "roll": "241FA04F14",
+    "name": "KILARI NARESH",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F15",
+    "roll": "241FA04F15",
+    "name": "KINTALI KARTEEK",
+    "section": "8"
+  },
+  {
+    "id": "241FA04F16",
+    "roll": "241FA04F16",
+    "name": "POLISETTI ABHILASH KUMAR",
+    "section": "8"
   },
   {
     "id": "241FA04F17",
@@ -372,10 +8472,106 @@
     "section": "2"
   },
   {
+    "id": "241FA04F18",
+    "roll": "241FA04F18",
+    "name": "VARAPARLA NARASIMHA NAIDU",
+    "section": "19"
+  },
+  {
     "id": "241FA04F20",
     "roll": "241FA04F20",
     "name": "MAYALURI SHASHIKANTH REDDY",
-    "section": "2"
+    "section": "1"
+  },
+  {
+    "id": "241FA04F21",
+    "roll": "241FA04F21",
+    "name": "BANDARU DURGA SARANYA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F23",
+    "roll": "241FA04F23",
+    "name": "KALAGOTLA KOWSAR",
+    "section": "19"
+  },
+  {
+    "id": "241FA04F25",
+    "roll": "241FA04F25",
+    "name": "SUDHIDEVARA ABHINASH CHOWDARY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F26",
+    "roll": "241FA04F26",
+    "name": "HARSH RAJ",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F27",
+    "roll": "241FA04F27",
+    "name": "VELPULA CHANDRA SHEKHAR REDDY",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F28",
+    "roll": "241FA04F28",
+    "name": "BOMMU JOHN RONALD",
+    "section": "19"
+  },
+  {
+    "id": "241FA04F29",
+    "roll": "241FA04F29",
+    "name": "SOMU PAVAN SAI KRISHNA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04F30",
+    "roll": "241FA04F30",
+    "name": "BATTINI NIKHILESWAR",
+    "section": "6"
+  },
+  {
+    "id": "241FA04F31",
+    "roll": "241FA04F31",
+    "name": "MEDURI DHONI SAI BADRA THILAK",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F32",
+    "roll": "241FA04F32",
+    "name": "BHAVIRISETTY NITHIN SAI",
+    "section": "19"
+  },
+  {
+    "id": "241FA04F33",
+    "roll": "241FA04F33",
+    "name": "THATIKONDA BHANU PRAKASH",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F34",
+    "roll": "241FA04F34",
+    "name": "VALETI RAGHAVA",
+    "section": "6"
+  },
+  {
+    "id": "241FA04F35",
+    "roll": "241FA04F35",
+    "name": "GUTLAPALLI MANASA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F36",
+    "roll": "241FA04F36",
+    "name": "VEERAMACHU LIKHITHA",
+    "section": "15"
+  },
+  {
+    "id": "241FA04F37",
+    "roll": "241FA04F37",
+    "name": "SATYAPRAKASH",
+    "section": "21"
   },
   {
     "id": "241FA04F38",
@@ -384,10 +8580,40 @@
     "section": "2"
   },
   {
+    "id": "241FA04F39",
+    "roll": "241FA04F39",
+    "name": "MALIREDDY YASWANTH REDDY",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F40",
+    "roll": "241FA04F40",
+    "name": "MANDADI KAVYA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F41",
+    "roll": "241FA04F41",
+    "name": "SAYYAD MUBARAK",
+    "section": "19"
+  },
+  {
     "id": "241FA04F42",
     "roll": "241FA04F42",
     "name": "AVVARU SAI CHAITANYA",
     "section": "2"
+  },
+  {
+    "id": "241FA04F43",
+    "roll": "241FA04F43",
+    "name": "GUDISE BHAVANA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F44",
+    "roll": "241FA04F44",
+    "name": "MANIKANTA SAKETI",
+    "section": "14"
   },
   {
     "id": "241FA04F46",
@@ -396,16 +8622,154 @@
     "section": "2"
   },
   {
+    "id": "241FA04F47",
+    "roll": "241FA04F47",
+    "name": "CHERUKURI NIKITHA SRI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F49",
+    "roll": "241FA04F49",
+    "name": "PANKAJ KUMAR CHAURASIYA",
+    "section": "22"
+  },
+  {
+    "id": "241FA04F51",
+    "roll": "241FA04F51",
+    "name": "KUNDAM NAGA JAYATHI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F53",
+    "roll": "241FA04F53",
+    "name": "YARRAGUNTLA PADMA SRI",
+    "section": "3"
+  },
+  {
+    "id": "241FA04F54",
+    "roll": "241FA04F54",
+    "name": "MYDHILI MARELLA",
+    "section": "20"
+  },
+  {
+    "id": "241FA04F55",
+    "roll": "241FA04F55",
+    "name": "KAMJULA REVANTH",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F56",
+    "roll": "241FA04F56",
+    "name": "ACHYUT ANAND",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F57",
+    "roll": "241FA04F57",
+    "name": "KAMINENI BHAVITHA",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F58",
+    "roll": "241FA04F58",
+    "name": "OGURI YAMINI TEJESWINI",
+    "section": "7"
+  },
+  {
+    "id": "241FA04F59",
+    "roll": "241FA04F59",
+    "name": "BALU TRINADH NEKKALAPUDI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F60",
+    "roll": "241FA04F60",
+    "name": "ABDUL HAFEEZ BATLA",
+    "section": "18"
+  },
+  {
+    "id": "241FA04F61",
+    "roll": "241FA04F61",
+    "name": "MARISETTI MOHAN CHANDRA DURGA SAI KIRAN",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F63",
+    "roll": "241FA04F63",
+    "name": "MUNUGOTI SRIVALLI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F64",
+    "roll": "241FA04F64",
+    "name": "HARSH NANDAN KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F65",
+    "roll": "241FA04F65",
+    "name": "TANANKI NIKHIL SAI",
+    "section": "14"
+  },
+  {
     "id": "241FA04F66",
     "roll": "241FA04F66",
     "name": "PULI NAGENDRA BABU",
     "section": "2"
   },
   {
+    "id": "241FA04F67",
+    "roll": "241FA04F67",
+    "name": "CHINTHAPALLI SWETHA",
+    "section": "19"
+  },
+  {
+    "id": "241FA04F68",
+    "roll": "241FA04F68",
+    "name": "GUDIMELLI JASWANTHI",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F69",
+    "roll": "241FA04F69",
+    "name": "SAMARTH VARMA MANDAPATI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04F70",
+    "roll": "241FA04F70",
+    "name": "SHUBHAM KUMAR",
+    "section": "10"
+  },
+  {
+    "id": "241FA04F71",
+    "roll": "241FA04F71",
+    "name": "CHALAKANTI SAI SANKEERTHI",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F72",
+    "roll": "241FA04F72",
+    "name": "AVINASH KUMAR",
+    "section": "21"
+  },
+  {
     "id": "241FA04F73",
     "roll": "241FA04F73",
     "name": "NARAM ROHITH KUMAR",
     "section": "2"
+  },
+  {
+    "id": "241FA04F74",
+    "roll": "241FA04F74",
+    "name": "SITESH KUMAR",
+    "section": "14"
+  },
+  {
+    "id": "241FA04F75",
+    "roll": "241FA04F75",
+    "name": "AASHISH KUMAR",
+    "section": "18"
   },
   {
     "id": "241FA04F76",
@@ -417,7 +8781,31 @@
     "id": "241FA04F77",
     "roll": "241FA04F77",
     "name": "MULE VIJAY SEKHAR REDDY",
-    "section": "2"
+    "section": "1"
+  },
+  {
+    "id": "241FA04F79",
+    "roll": "241FA04F79",
+    "name": "SATHALA RAKESH SAI",
+    "section": "8"
+  },
+  {
+    "id": "241FA04F80",
+    "roll": "241FA04F80",
+    "name": "RAJU KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F81",
+    "roll": "241FA04F81",
+    "name": "MD KAFAITULLAH",
+    "section": "3"
+  },
+  {
+    "id": "241FA04F82",
+    "roll": "241FA04F82",
+    "name": "DIDLA SUSANNA",
+    "section": "18"
   },
   {
     "id": "241FA04F83",
@@ -430,5 +8818,167 @@
     "roll": "241FA04F84",
     "name": "MOHAMMED GAMAL MOHAMMED ABDEEN",
     "section": "2"
+  },
+  {
+    "id": "241FA04F85",
+    "roll": "241FA04F85",
+    "name": "SATYAJEET RAJ",
+    "section": "13"
+  },
+  {
+    "id": "241FA04F86",
+    "roll": "241FA04F86",
+    "name": "MODATHER GAMARELDEN AHMED OMER",
+    "section": "3"
+  },
+  {
+    "id": "241FA04F87",
+    "roll": "241FA04F87",
+    "name": "GUDIVADA VASU DEVA RAO",
+    "section": "3"
+  },
+  {
+    "id": "241FA04F88",
+    "roll": "241FA04F88",
+    "name": "HARSHVARDHAN KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "241FA04F89",
+    "roll": "241FA04F89",
+    "name": "SUSHANT KUMAR",
+    "section": "10"
+  },
+  {
+    "id": "241FA04F90",
+    "roll": "241FA04F90",
+    "name": "RAKESH KUMAR",
+    "section": "13"
+  },
+  {
+    "id": "241FA04F92",
+    "roll": "241FA04F92",
+    "name": "MD SONU",
+    "section": "18"
+  },
+  {
+    "id": "241FA04F93",
+    "roll": "241FA04F93",
+    "name": "ABHISHEK KUMAR",
+    "section": "21"
+  },
+  {
+    "id": "241FA04F94",
+    "roll": "241FA04F94",
+    "name": "KARISHMA KUMARI SAH",
+    "section": "5"
+  },
+  {
+    "id": "241FA04F95",
+    "roll": "241FA04F95",
+    "name": "ZIKPI MERKEL SAMUELA",
+    "section": "1"
+  },
+  {
+    "id": "241FA04F96",
+    "roll": "241FA04F96",
+    "name": "MANIK SHAH",
+    "section": "5"
+  },
+  {
+    "id": "241FA04F97",
+    "roll": "241FA04F97",
+    "name": "RAKESH THAKUR LOHAR",
+    "section": "16"
+  },
+  {
+    "id": "241FA04F98",
+    "roll": "241FA04F98",
+    "name": "MUKESH PANDEY",
+    "section": "10"
+  },
+  {
+    "id": "241FA04F99",
+    "roll": "241FA04F99",
+    "name": "REMON LAMICHHANE",
+    "section": "16"
+  },
+  {
+    "id": "241FA04G01",
+    "roll": "241FA04G01",
+    "name": "ODETI SAI BHAVAGNA",
+    "section": "7"
+  },
+  {
+    "id": "241FA04G02",
+    "roll": "241FA04G02",
+    "name": "THOKALA SATHVIK SANKAR",
+    "section": "11"
+  },
+  {
+    "id": "251LA04001",
+    "roll": "251LA04001",
+    "name": "SHUBHAM SAGAR SANJAY KUMAR",
+    "section": "22"
+  },
+  {
+    "id": "251LA04002",
+    "roll": "251LA04002",
+    "name": "NAYUDU BHARATH",
+    "section": "5"
+  },
+  {
+    "id": "251LA04003",
+    "roll": "251LA04003",
+    "name": "SHAIK FIROZ",
+    "section": "19"
+  },
+  {
+    "id": "251LA04004",
+    "roll": "251LA04004",
+    "name": "KOTA SRI LAKSHMI",
+    "section": "15"
+  },
+  {
+    "id": "251LA04005",
+    "roll": "251LA04005",
+    "name": "VARE BHUVANESWARI",
+    "section": "8"
+  },
+  {
+    "id": "251LA04007",
+    "roll": "251LA04007",
+    "name": "THUMMA BALA JAISON REDDY",
+    "section": "8"
+  },
+  {
+    "id": "251LA04008",
+    "roll": "251LA04008",
+    "name": "BINGI MANIKANTA",
+    "section": "8"
+  },
+  {
+    "id": "251LA04009",
+    "roll": "251LA04009",
+    "name": "SHAIK SAMEER",
+    "section": "19"
+  },
+  {
+    "id": "251LA04010",
+    "roll": "251LA04010",
+    "name": "RAVULA IMMANUEL PRANEETH",
+    "section": "8"
+  },
+  {
+    "id": "251LA04011",
+    "roll": "251LA04011",
+    "name": "GULLAPALLI PUJITHA",
+    "section": "8"
+  },
+  {
+    "id": "251LA04012",
+    "roll": "251LA04012",
+    "name": "PRIYA POOJITHA ANNAM",
+    "section": "8"
   }
 ]

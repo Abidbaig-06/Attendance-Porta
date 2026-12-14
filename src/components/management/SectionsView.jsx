@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import ConfirmDialog from "../ConfirmDialog";
 import { createSection, deleteSection } from "../../services/api";
+import { compareSectionNames } from "../../utils/excel";
 
 export default function SectionsView({
   sections = [],
@@ -69,7 +70,7 @@ export default function SectionsView({
       map.get(key).timetableIds.push(tt.id);
     });
 
-    return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+    return Array.from(map.values()).sort((a, b) => compareSectionNames(a.name, b.name));
   }, [sections, students, timetable]);
 
   const handleAddSection = async (e) => {

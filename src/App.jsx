@@ -30,7 +30,7 @@ import {
 import { DEFAULT_SETTINGS } from "../data.js";
 import { generateWhatsAppMessage, openWhatsAppChat } from "./utils/whatsapp";
 import { getDayNameFromDate, getDynamicSessionsForDate } from "./data/timetable";
-import { VALID_DAYS, stripSubjectSessionType, sortStudentsByRoll } from "./utils/excel";
+import { VALID_DAYS, stripSubjectSessionType, sortStudentsByRoll, compareSectionNames } from "./utils/excel";
 
 function getTodayDateString() {
   const now = new Date();
@@ -197,7 +197,7 @@ export default function App() {
     savedSections.forEach((sec) => addSec(sec.name));
     allStudents.forEach((s) => addSec(s.section));
     timetable.forEach((t) => addSec(t.section));
-    return Array.from(seen.values()).sort((a, b) => a.localeCompare(b));
+    return Array.from(seen.values()).sort(compareSectionNames);
   }, [savedSections, allStudents, timetable]);
 
   // Active students shown on the Attendance Dashboard (ascending: numbers first, then alphabets)

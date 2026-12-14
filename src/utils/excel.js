@@ -44,6 +44,12 @@ export function sortStudentsByRoll(students = []) {
   return [...students].sort((a, b) => compareRollNumbers(a?.roll, b?.roll));
 }
 
+export function compareSectionNames(secA, secB) {
+  return String(secA || "")
+    .trim()
+    .localeCompare(String(secB || "").trim(), undefined, { numeric: true, sensitivity: "base" });
+}
+
 export function getSubjectColor(subject, explicitColor) {
   if (explicitColor && /^#[0-9A-Fa-f]{6}$/.test(explicitColor)) return explicitColor;
   const str = String(subject || "");
@@ -239,9 +245,14 @@ export function detectStudentColumnMapping(headers) {
       "roll no",
       "rollno",
       "roll",
+      "registerno",
+      "register no",
+      "regdno",
+      "regd no",
       "reg no",
       "registration",
       "htno",
+      "hallticket",
       "student id"
     ]),
     nameCol: findCol(["student name", "full name", "name", "student"]),

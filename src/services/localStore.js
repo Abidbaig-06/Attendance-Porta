@@ -2,7 +2,7 @@ import seedStudents from "../../server/data/students.json";
 import seedTimetable from "../../server/data/timetable.json";
 import seedSections from "../../server/data/sections.json";
 import seedFaculty from "../../server/data/faculty.json";
-import { sortStudentsByRoll } from "../utils/excel.js";
+import { sortStudentsByRoll, compareSectionNames } from "../utils/excel.js";
 
 const KEYS = {
   STUDENTS: "portal_students_v1",
@@ -12,7 +12,8 @@ const KEYS = {
   FACULTY: "faculty_whatsapp_contacts_v3"
 };
 
-const SEED_SIG_KEY = "portal_seed_signature_v1";
+const SEED_SIG_KEY = "portal_seed_signature_v2";
+const USER_CUSTOMIZED_KEY = "portal_user_customized_v1";
 
 const DEFAULT_SEEDS = {
   [KEYS.STUDENTS]: Array.isArray(seedStudents) ? seedStudents : [],
@@ -28,6 +29,7 @@ const SEED_SIGNATURE = JSON.stringify({
   sc: DEFAULT_SEEDS[KEYS.SECTIONS].length,
   fc: DEFAULT_SEEDS[KEYS.FACULTY].length,
   stFirst: DEFAULT_SEEDS[KEYS.STUDENTS][0]?.roll || "",
+  stLast: DEFAULT_SEEDS[KEYS.STUDENTS][DEFAULT_SEEDS[KEYS.STUDENTS].length - 1]?.roll || "",
   ttFirst: DEFAULT_SEEDS[KEYS.TIMETABLE][0]?.id || "",
   scFirst: DEFAULT_SEEDS[KEYS.SECTIONS][0]?.name || ""
 });
@@ -41,20 +43,14 @@ function ensureSeededLocalStorage() {
   try {
     const prevSig = localStorage.getItem(SEED_SIG_KEY);
     const sigChanged = prevSig !== SEED_SIGNATURE;
+    const isCustomized = localStorage.getItem(USER_CUSTOMIZED_KEY) === "true";
 
     Object.entries(DEFAULT_SEEDS).forEach(([key, seedList]) => {
       const raw = localStorage.getItem(key);
       if (raw === null) {
         localStorage.setItem(key, JSON.stringify(seedList));
-      } else if (sigChanged && seedList.length > 0) {
-        try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length === 0) {
-            localStorage.setItem(key, JSON.stringify(seedList));
-          }
-        } catch {
-          localStorage.setItem(key, JSON.stringify(seedList));
-        }
+      } else if (sigChanged && !isCustomized && key !== KEYS.SESSIONS) {
+        localStorage.setItem(key, JSON.stringify(seedList));
       }
     });
 
@@ -96,9 +92,12 @@ function readList(key) {
   }
 }
 
-function writeList(key, list) {
+function writeList(key, list, markCustomized = true) {
   try {
     localStorage.setItem(key, JSON.stringify(list));
+    if (markCustomized && key !== KEYS.SESSIONS) {
+      localStorage.setItem(USER_CUSTOMIZED_KEY, "true");
+    }
   } catch (err) {
     console.warn(`Unable to persist ${key} in localStorage:`, err);
   }
@@ -173,7 +172,7 @@ function getUniqueSections(items) {
       list.push(sec);
     }
   });
-  return list.sort((a, b) => a.localeCompare(b));
+  return list.sort(compareSectionNames);
 }
 
 function makeError(message, status = 400, payload = {}) {
@@ -263,11 +262,11 @@ function sortTimetableEntries(entries) {
 
 // --- Mirrors for keeping localStorage synchronized when local Express is reachable ---
 export const syncLocalMirrors = {
-  students: (list) => writeList(KEYS.STUDENTS, Array.isArray(list) ? list : []),
-  timetable: (list) => writeList(KEYS.TIMETABLE, Array.isArray(list) ? list : []),
-  sections: (list) => writeList(KEYS.SECTIONS, Array.isArray(list) ? list : []),
-  sessions: (list) => writeList(KEYS.SESSIONS, Array.isArray(list) ? list : []),
-  faculty: (list) => writeList(KEYS.FACULTY, Array.isArray(list) ? list : [])
+  students: (list) => writeList(KEYS.STUDENTS, Array.isArray(list) ? list : [], false),
+  timetable: (list) => writeList(KEYS.TIMETABLE, Array.isArray(list) ? list : [], false),
+  sections: (list) => writeList(KEYS.SECTIONS, Array.isArray(list) ? list : [], false),
+  sessions: (list) => writeList(KEYS.SESSIONS, Array.isArray(list) ? list : [], false),
+  faculty: (list) => writeList(KEYS.FACULTY, Array.isArray(list) ? list : [], false)
 };
 
 // --- Local CRUD implementations matching Express backend responses ---
@@ -759,7 +758,7 @@ export const localStore = {
       description: String(description || "").trim(),
       createdAt: new Date().toISOString()
     };
-    const next = [...current, newSec];
+    const next = [...current, newSec].sort((a, b) => compareSectionNames(a.name, b.name));
     writeList(KEYS.SECTIONS, next);
     return { success: true, data: newSec };
   },
