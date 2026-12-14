@@ -65,52 +65,34 @@ export default function Header({
           </div>
         </div>
 
-        <div className="header-actions">
-          {canInstallApp && (
-            <button
-              type="button"
-              onClick={onInstallApp}
-              className="btn btn-secondary btn-sm"
-              title="Install Attendance Portal as a Desktop App"
-              style={{
-                background: "#eff6ff",
-                color: "#1d4ed8",
-                borderColor: "#bfdbfe"
-              }}
-            >
-              ⬇️ Install App
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={onToggleSound}
-            className="btn btn-secondary btn-sm"
-            title="Toggle audio synthesizer feedback"
-            id="soundToggleBtn"
-          >
-            {soundEnabled ? "🔊 Sound ON" : "🔇 Sound OFF"}
-          </button>
-
-          {activeTab === "dashboard" ? (
-            <button
-              type="button"
-              onClick={onSubmit}
-              className="btn btn-primary btn-sm"
-              title="Submit & Review Attendance"
-              id="headerSubmitBtn"
-            >
-              {isSubmitted ? "🔄 Update Submission" : "🚀 Submit Attendance"}
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onChangeTab("dashboard")}
-              className="btn btn-primary btn-sm"
-            >
-              📋 Back to Attendance
-            </button>
-          )}
-        </div>
+        {(canInstallApp || activeTab !== "dashboard") && (
+          <div className="header-actions">
+            {canInstallApp && (
+              <button
+                type="button"
+                onClick={onInstallApp}
+                className="btn btn-secondary btn-sm"
+                title="Install Attendance Portal as a Desktop App"
+                style={{
+                  background: "#eff6ff",
+                  color: "#1d4ed8",
+                  borderColor: "#bfdbfe"
+                }}
+              >
+                ⬇️ Install App
+              </button>
+            )}
+            {activeTab !== "dashboard" && (
+              <button
+                type="button"
+                onClick={() => onChangeTab("dashboard")}
+                className="btn btn-primary btn-sm"
+              >
+                📋 Back to Attendance
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Integrated Primary Navigation */}
