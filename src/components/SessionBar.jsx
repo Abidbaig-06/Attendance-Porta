@@ -1,22 +1,16 @@
 import React, { useMemo } from "react";
 import FacultyWhatsAppSelect from "./FacultyWhatsAppSelect";
-import { getDayNameFromDate } from "../data/timetable";
-import { formatTimeRange } from "../utils/excel";
 
 export default function SessionBar({
   date,
   onChangeDate,
   onSelectPeriod,
   period,
-  startTime,
-  endTime,
-  classroom,
   subject,
   onChangeSubject,
   section,
   onChangeSection,
   availableSections,
-  studentCount,
   historySubjects = [],
   facultyContacts,
   selectedFacultyId,
@@ -30,7 +24,6 @@ export default function SessionBar({
   onInvert,
   onClearAll
 }) {
-  const dayName = useMemo(() => getDayNameFromDate(date), [date]);
 
   const periodOptions = useMemo(
     () =>
@@ -55,30 +48,8 @@ export default function SessionBar({
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [historySubjects, subject]);
 
-  const timeDisplay = startTime && endTime ? formatTimeRange(startTime, endTime) : "";
-
   return (
     <section className="session-bar" aria-label="Session Information">
-      {/* Active Session Context Banner */}
-      <div className="session-context-banner">
-        <div className="session-context-pills">
-          <span className="ctx-pill ctx-pill-day">
-            📅 {date} ({dayName})
-          </span>
-          <span className="ctx-pill ctx-pill-time">
-            🔢 Period {selectedPeriodValue}
-            {timeDisplay ? ` (${timeDisplay})` : ""}
-          </span>
-          <span className="ctx-pill ctx-pill-subject">📘 {subject || "Select Subject"}</span>
-          <span className="ctx-pill ctx-pill-section">🏫 Section: {section || "All"}</span>
-          {classroom && <span className="ctx-pill ctx-pill-room">Room {classroom}</span>}
-        </div>
-        <div className="session-context-roster">
-          Loaded <strong>{studentCount}</strong> student{studentCount === 1 ? "" : "s"} for{" "}
-          <strong>{section || "All Sections"}</strong>
-        </div>
-      </div>
-
       <div className="session-inputs">
         {/* Date Control */}
         <div className="control-group">
