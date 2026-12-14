@@ -6,9 +6,7 @@ export default function FacultyWhatsAppSelect({
   onChangeFacultyId,
   customPhone,
   onChangeCustomPhone,
-  onOpenManage,
-  autoSendWhatsApp,
-  onToggleAutoSend
+  onOpenManage
 }) {
   return (
     <div className="whatsapp-selector-container">
@@ -73,18 +71,6 @@ export default function FacultyWhatsAppSelect({
           ⚙️ Contacts
         </button>
       </div>
-
-      <label
-        className="whatsapp-autosend-toggle"
-        title="Automatically open WhatsApp with absent roll numbers when you click Submit Attendance"
-      >
-        <input
-          type="checkbox"
-          checked={autoSendWhatsApp}
-          onChange={(e) => onToggleAutoSend(e.target.checked)}
-        />
-        <span className="autosend-label">Auto-send on Submit</span>
-      </label>
     </div>
   );
 }

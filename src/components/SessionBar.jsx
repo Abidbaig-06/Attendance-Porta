@@ -18,8 +18,6 @@ export default function SessionBar({
   customFacultyPhone,
   onChangeCustomFacultyPhone,
   onOpenManageFaculty,
-  autoSendWhatsApp,
-  onToggleAutoSendWhatsApp,
   onMarkAll,
   onInvert,
   onClearAll
@@ -132,8 +130,6 @@ export default function SessionBar({
           customPhone={customFacultyPhone}
           onChangeCustomPhone={onChangeCustomFacultyPhone}
           onOpenManage={onOpenManageFaculty}
-          autoSendWhatsApp={autoSendWhatsApp}
-          onToggleAutoSend={onToggleAutoSendWhatsApp}
         />
       </div>
 

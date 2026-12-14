@@ -25,7 +25,6 @@ import {
   saveFacultyContacts
 } from "./services/api";
 import { DEFAULT_SETTINGS } from "../data.js";
-import { generateWhatsAppMessage, openWhatsAppChat } from "./utils/whatsapp";
 import { getDayNameFromDate } from "./data/timetable";
 import { sortStudentsByRoll, compareSectionNames } from "./utils/excel";
 
@@ -89,11 +88,6 @@ export default function App() {
 
   const [customFacultyPhone, setCustomFacultyPhone] = useState(() => {
     return localStorage.getItem("custom_faculty_phone") || "";
-  });
-
-  const [autoSendWhatsApp, setAutoSendWhatsApp] = useState(() => {
-    const saved = localStorage.getItem("auto_send_whatsapp");
-    return saved !== null ? saved === "true" : true;
   });
 
   const [showFacultyModal, setShowFacultyModal] = useState(false);
@@ -317,12 +311,6 @@ export default function App() {
     localStorage.setItem("custom_faculty_phone", phone);
   };
 
-  const handleToggleAutoSend = (val) => {
-    setAutoSendWhatsApp(val);
-    localStorage.setItem("auto_send_whatsapp", String(val));
-    showToast(val ? "WhatsApp auto-send enabled" : "WhatsApp auto-send disabled", "info");
-  };
-
   // Date, Period, Section Selection Handlers
   const handleDateChange = (newDate) => {
     setDate(newDate);
@@ -515,41 +503,10 @@ export default function App() {
 
       setHistorySessions((prev) => [saved, ...prev.filter((s) => s.id !== saved.id)]);
 
-      if (autoSendWhatsApp && activeFaculty.phone) {
-        const waMessage = generateWhatsAppMessage({
-          date,
-          period,
-          section,
-          subject,
-          facultyName: activeFaculty.name,
-          total: dashboardStudents.length,
-          presentCount,
-          absentCount,
-          absentStudents
-        });
-
-        const { cleanNumber, opened } = openWhatsAppChat({
-          phone: activeFaculty.phone,
-          message: waMessage
-        });
-
-        if (opened) {
-          showToast(
-            `Attendance Saved! Opening WhatsApp for ${activeFaculty.name} (+${cleanNumber})...`,
-            "success"
-          );
-        } else {
-          showToast(
-            `Attendance Saved! (Click 'Send to WhatsApp' in summary below)`,
-            "info"
-          );
-        }
-      } else {
-        showToast(
-          `Attendance Saved! ${presentCount} Present, ${absentCount} Absent (${percentage}%)`,
-          "success"
-        );
-      }
+      showToast(
+        `Attendance Saved! ${presentCount} Present, ${absentCount} Absent (${percentage}%)`,
+        "success"
+      );
 
       setTimeout(() => {
         if (summaryRef.current) {
@@ -761,8 +718,6 @@ export default function App() {
             customFacultyPhone={customFacultyPhone}
             onChangeCustomFacultyPhone={handleChangeCustomPhone}
             onOpenManageFaculty={() => setShowFacultyModal(true)}
-            autoSendWhatsApp={autoSendWhatsApp}
-            onToggleAutoSendWhatsApp={handleToggleAutoSend}
             onMarkAll={handleMarkAll}
             onInvert={handleInvert}
             onClearAll={handleClearAll}

@@ -416,30 +416,6 @@ body {
   border-color: #86efac;
 }
 
-.whatsapp-autosend-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  cursor: pointer;
-  user-select: none;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  white-space: nowrap;
-  margin-left: 0.25rem;
-}
-
-.whatsapp-autosend-toggle input[type="checkbox"] {
-  cursor: pointer;
-  accent-color: #25D366;
-  width: 14px;
-  height: 14px;
-}
-
-.whatsapp-autosend-toggle:hover .autosend-label {
-  color: #128C7E;
-}
-
 .period-select {
   cursor: pointer;
   min-width: 90px;
@@ -3827,10 +3803,6 @@ dialog.native-dialog::backdrop {
     flex: 1 1 160px;
     min-width: 0;
     width: 100%;
-  }
-
-  .whatsapp-autosend-toggle {
-    margin-left: 0;
   }
 
   .session-quick-stats {
