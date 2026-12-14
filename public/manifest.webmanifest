@@ -1,13 +1,13 @@
 {
   "name": "Faculty Attendance Portal",
   "short_name": "Attendance Portal",
-  "description": "Standalone Faculty Attendance, Timetable, Sections & Excel Student Management Portal.",
+  "description": "Standalone Faculty Attendance, Sections & Excel Student Management Portal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "theme_color": "#2563eb",
-  "background_color": "#f8fafc",
+  "background_color": "#ffffff",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -20,12 +20,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }

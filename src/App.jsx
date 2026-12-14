@@ -684,7 +684,9 @@ export default function App() {
       <div className="app-container">
         <div className="setup-entry-wrapper">
           <div className="setup-entry-card" style={{ textAlign: "center", padding: "3rem 2rem" }}>
-            <div className="brand-logo" style={{ margin: "0 auto 1rem auto" }}>AP</div>
+            <div className="brand-logo" style={{ margin: "0 auto 1rem auto", width: "56px", height: "56px" }}>
+              <img src="./logo.png" alt="Attendance Portal Logo" className="brand-logo-img" />
+            </div>
             <h2 style={{ margin: 0 }}>Loading Attendance Portal...</h2>
           </div>
         </div>

@@ -36,7 +36,9 @@ export default function Header({
     <header className="app-header">
       <div className="app-header-top">
         <div className="brand-section">
-          <div className="brand-logo" aria-hidden="true">AP</div>
+          <div className="brand-logo">
+            <img src="./logo.png" alt="Attendance Portal Logo" className="brand-logo-img" />
+          </div>
           <div className="brand-info">
             <h1>
               Attendance Portal
