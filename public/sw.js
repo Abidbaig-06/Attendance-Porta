@@ -1,4 +1,4 @@
-const CACHE_NAME = "attendance-portal-v4";
+const CACHE_NAME = "attendance-portal-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -38,6 +38,14 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes("/api/")) return;
+  // Never cache unhashed Vite dev modules or HMR endpoints
+  if (
+    url.pathname.startsWith("/src/") ||
+    url.pathname.startsWith("/node_modules/") ||
+    url.pathname.startsWith("/@")
+  ) {
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(
