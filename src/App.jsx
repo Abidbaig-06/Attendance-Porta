@@ -18,6 +18,10 @@ import {
   fetchStudents,
   fetchSections,
   fetchSessions,
+  fetchTimetable,
+  fetchMicrosoftStatus,
+  fetchSharePointTimetableStatus,
+  syncSharePointTimetable,
   saveSession,
   deleteSession,
   clearAllSessions,
@@ -28,6 +32,14 @@ import { DEFAULT_SETTINGS } from "../data.js";
 import { getDayNameFromDate } from "./data/timetable";
 import { sortStudentsByRoll, compareSectionNames } from "./utils/excel";
 import { mergePhoneContacts } from "./utils/phoneContacts";
+import {
+  computeSubjectAttendanceStats,
+  findMatchingRecordedSession,
+  getWeekdayFromDateString,
+  sectionsMatch
+} from "./utils/timetableHelpers";
+import TodaysTimetable from "./components/TodaysTimetable";
+import TimetableView from "./components/management/TimetableView";
 
 function getTodayDateString() {
   const now = new Date();
@@ -65,7 +77,14 @@ export default function App() {
   const [endTime, setEndTime] = useState("");
   const [classroom, setClassroom] = useState("");
   const [subject, setSubject] = useState("");
+  const [subjectCode, setSubjectCode] = useState("");
   const [section, setSection] = useState("");
+
+  const [timetableEntries, setTimetableEntries] = useState([]);
+  const [timetableMeta, setTimetableMeta] = useState({});
+  const [microsoftAuth, setMicrosoftAuth] = useState({});
+  const [activeTimetableEntryId, setActiveTimetableEntryId] = useState(null);
+  const [isSyncingTimetable, setIsSyncingTimetable] = useState(false);
 
   const [loadedSnapshotStudents, setLoadedSnapshotStudents] = useState(null);
   const [activeSessionId, setActiveSessionId] = useState(null);
@@ -175,8 +194,21 @@ export default function App() {
       const clean = String(s?.subject || "").trim();
       if (clean) set.add(clean);
     });
+    timetableEntries.forEach((t) => {
+      if (!t?.isFreePeriod && t?.subject) {
+        set.add(String(t.subject).trim());
+      }
+    });
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [historySessions]);
+  }, [historySessions, timetableEntries]);
+
+  const subjectStatsMap = useMemo(() => {
+    const map = {};
+    computeSubjectAttendanceStats(historySessions, timetableEntries).forEach((item) => {
+      map[item.subject.toLowerCase()] = item;
+    });
+    return map;
+  }, [historySessions, timetableEntries]);
 
   // Active students shown on the Attendance Dashboard (ascending: numbers first, then alphabets)
   const dashboardStudents = useMemo(() => {
@@ -247,18 +279,24 @@ export default function App() {
   // Initial startup load
   useEffect(() => {
     async function loadInitialData() {
-      const [roster, secs, sessions] = await Promise.all([
+      const [roster, secs, sessions, ttList, spStatus] = await Promise.all([
         fetchStudents(),
         fetchSections(),
-        fetchSessions()
+        fetchSessions(),
+        fetchTimetable(),
+        fetchSharePointTimetableStatus()
       ]);
 
       const resolvedRoster = Array.isArray(roster) ? roster : [];
       const resolvedSections = Array.isArray(secs) ? secs : [];
+      const resolvedTimetable = Array.isArray(ttList) ? ttList : [];
 
       setAllStudents(resolvedRoster);
       setSavedSections(resolvedSections);
       setHistorySessions(Array.isArray(sessions) ? sessions : []);
+      setTimetableEntries(resolvedTimetable);
+      if (spStatus?.meta) setTimetableMeta(spStatus.meta);
+      if (spStatus?.auth) setMicrosoftAuth(spStatus.auth);
 
       try {
         const customFaculty = await fetchFacultyContacts();
@@ -290,6 +328,19 @@ export default function App() {
           "info"
         );
       }
+
+      // Silently check SharePoint for updates if already authorized (uses remote ETag cache)
+      if (spStatus?.auth?.authenticated) {
+        syncSharePointTimetable({ force: false })
+          .then((syncRes) => {
+            if (syncRes?.meta) setTimetableMeta(syncRes.meta);
+            if (syncRes?.success && Array.isArray(syncRes.data) && !syncRes.notModified) {
+              setTimetableEntries(syncRes.data);
+            }
+          })
+          .catch(() => {});
+      }
+
       setIsInitialLoading(false);
     }
     loadInitialData();
@@ -333,17 +384,145 @@ export default function App() {
     return { addedContacts, skippedCount };
   };
 
+  const refreshMicrosoftStatus = async () => {
+    const authStatus = await fetchMicrosoftStatus();
+    setMicrosoftAuth(authStatus || {});
+    return authStatus;
+  };
+
+  const handleSyncSharePointTimetable = async ({ shareUrl, force = true } = {}) => {
+    setIsSyncingTimetable(true);
+    try {
+      const res = await syncSharePointTimetable({ shareUrl, force });
+      if (res?.meta) setTimetableMeta(res.meta);
+
+      if (res?.success) {
+        if (Array.isArray(res.data)) setTimetableEntries(res.data);
+        showToast(
+          res.message || "Timetable synchronized cleanly from SharePoint.",
+          "success"
+        );
+      } else {
+        if (Array.isArray(res?.data) && res.data.length > 0) {
+          setTimetableEntries(res.data);
+        }
+        showToast(
+          res?.error || "SharePoint sync unavailable. Showing cached timetable.",
+          res?.cachedAvailable ? "warning" : "info"
+        );
+      }
+      return res;
+    } finally {
+      setIsSyncingTimetable(false);
+    }
+  };
+
+  const handleTimetableUpdated = async (nextEntries, nextMeta) => {
+    if (Array.isArray(nextEntries)) {
+      setTimetableEntries(nextEntries);
+    } else {
+      const fresh = await fetchTimetable();
+      setTimetableEntries(Array.isArray(fresh) ? fresh : []);
+    }
+    if (nextMeta) setTimetableMeta(nextMeta);
+  };
+
+  const handleSelectTimetableEntry = (entry, overrideDate = null) => {
+    if (!entry || entry.isFreePeriod) {
+      showToast("Free or cancelled periods cannot be marked for attendance.", "info");
+      return;
+    }
+
+    const targetDate = overrideDate || date;
+    if (overrideDate) {
+      setDate(overrideDate);
+    }
+
+    const matchedPortalSection =
+      availableSections.find((sec) => sectionsMatch(sec, entry.section)) || entry.section;
+
+    if (
+      matchedPortalSection &&
+      matchedPortalSection.toLowerCase() !== String(section || "").toLowerCase()
+    ) {
+      const targetRoster = allStudents.filter(
+        (s) => s.section && s.section.trim().toLowerCase() === matchedPortalSection.trim().toLowerCase()
+      );
+      setSection(matchedPortalSection);
+      setAttendance(buildPresentAttendanceMap(targetRoster));
+    }
+
+    setLoadedSnapshotStudents(null);
+    setActiveSessionId(null);
+    setIsSubmitted(false);
+    setPeriod(String(entry.period || "1"));
+    setStartTime(entry.startTime || "");
+    setEndTime(entry.endTime || "");
+    setClassroom(entry.classroom || "");
+    setSubject(entry.subject || "");
+    setSubjectCode(entry.subjectCode || "");
+    setActiveTimetableEntryId(entry.id || null);
+
+    if (entry.faculty && facultyContacts.length > 0) {
+      const facLower = entry.faculty.toLowerCase();
+      const matchedContact = facultyContacts.find((c) => {
+        const nameLower = String(c.name || "").toLowerCase();
+        return nameLower.includes(facLower) || facLower.includes(nameLower.split("(")[0].trim());
+      });
+      if (matchedContact) {
+        handleSelectFacultyId(matchedContact.id);
+      }
+    }
+
+    setActiveTab("dashboard");
+
+    const alreadyRecorded = findMatchingRecordedSession(entry, targetDate, historySessions);
+    if (alreadyRecorded) {
+      showToast(
+        `Period ${entry.period} (${entry.subject}) already marked on ${targetDate} (${alreadyRecorded.percentage}%). Load from History to update.`,
+        "warning"
+      );
+    } else {
+      showToast(
+        `Selected Period ${entry.period || ""}: ${entry.subject}${entry.faculty ? ` (${entry.faculty})` : ""}`,
+        "info"
+      );
+    }
+  };
+
   // Date, Period, Section Selection Handlers
   const handleDateChange = (newDate) => {
     setDate(newDate);
     setLoadedSnapshotStudents(null);
     setActiveSessionId(null);
+    setActiveTimetableEntryId(null);
     setIsSubmitted(false);
   };
 
   const handleSelectPeriod = ({ periodNumber }) => {
-    setPeriod(String(periodNumber));
+    const pStr = String(periodNumber);
+    setPeriod(pStr);
     setIsSubmitted(false);
+    setActiveSessionId(null);
+
+    const weekday = getWeekdayFromDateString(date);
+    const matched = timetableEntries.find(
+      (e) =>
+        !e.isFreePeriod &&
+        e.day === weekday &&
+        String(e.period || "") === pStr &&
+        (!section || section === "ALL" || sectionsMatch(e.section, section))
+    );
+    if (matched) {
+      setSubject(matched.subject || "");
+      setSubjectCode(matched.subjectCode || "");
+      setStartTime(matched.startTime || "");
+      setEndTime(matched.endTime || "");
+      setClassroom(matched.classroom || "");
+      setActiveTimetableEntryId(matched.id || null);
+    } else {
+      setActiveTimetableEntryId(null);
+    }
   };
 
   const handleChangeSection = (newSection) => {
@@ -495,6 +674,8 @@ export default function App() {
       endTime,
       classroom,
       subject,
+      subjectCode,
+      timetableEntryId: activeTimetableEntryId,
       section,
       facultyName: activeFaculty.name,
       facultyPhone: activeFaculty.phone,
@@ -687,6 +868,7 @@ export default function App() {
         activeSection={section}
         dashboardStudentCount={dashboardStudents.length}
         totalStudentCount={allStudents.length}
+        timetableCount={timetableEntries.length}
         sectionsCount={availableSections.length}
         historyCount={historySessions.length}
         settings={settings}
@@ -745,6 +927,22 @@ export default function App() {
             onMarkAll={handleMarkAll}
             onInvert={handleInvert}
             onClearAll={handleClearAll}
+          />
+
+          <TodaysTimetable
+            date={date}
+            section={section}
+            selectedPeriod={period}
+            selectedSubject={subject}
+            activeTimetableEntryId={activeTimetableEntryId}
+            timetableEntries={timetableEntries}
+            timetableMeta={timetableMeta}
+            historySessions={historySessions}
+            subjectStatsMap={subjectStatsMap}
+            isSyncing={isSyncingTimetable}
+            onSelectPeriodEntry={(entry) => handleSelectTimetableEntry(entry, null)}
+            onRefreshTimetable={() => handleSyncSharePointTimetable({ force: true })}
+            onOpenTimetableView={() => setActiveTab("timetable")}
           />
 
           <Toolbar
@@ -854,6 +1052,25 @@ export default function App() {
             </div>
           </div>
         </>
+      )}
+
+      {activeTab === "timetable" && (
+        <main>
+          <TimetableView
+            timetableEntries={timetableEntries}
+            timetableMeta={timetableMeta}
+            microsoftAuth={microsoftAuth}
+            availableSections={availableSections}
+            activeSection={section}
+            historySessions={historySessions}
+            isSyncing={isSyncingTimetable}
+            onSyncSharePoint={handleSyncSharePointTimetable}
+            onTimetableUpdated={handleTimetableUpdated}
+            onRefreshMicrosoftStatus={refreshMicrosoftStatus}
+            onSelectPeriodForAttendance={handleSelectTimetableEntry}
+            onShowToast={showToast}
+          />
+        </main>
       )}
 
       {activeTab === "students" && (

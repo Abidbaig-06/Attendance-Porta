@@ -4,9 +4,46 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { DEFAULT_SETTINGS } from "../data.js";
+import {
+  DEFAULT_SHAREPOINT_TIMETABLE_URL,
+  sortNormalizedTimetableEntries
+} from "../shared/timetableWorkbook.js";
+import {
+  createMicrosoftAuthUrl,
+  disconnectMicrosoftAuth,
+  getMicrosoftAuthPublicStatus,
+  handleMicrosoftAuthCallback,
+  syncTimetableFromSharePoint
+} from "./services/sharepointTimetable.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Lightweight .env loader (no external dependency required)
+function loadLocalEnv() {
+  try {
+    const envPath = path.join(__dirname, "../.env");
+    if (!fs.existsSync(envPath)) return;
+    const content = fs.readFileSync(envPath, "utf8");
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      const eq = line.indexOf("=");
+      if (eq <= 0) continue;
+      const key = line.slice(0, eq).trim();
+      let val = line.slice(eq + 1).trim();
+      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+        val = val.slice(1, -1);
+      }
+      if (process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  } catch {
+    // Ignore .env parse errors
+  }
+}
+loadLocalEnv();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -20,6 +57,8 @@ const STUDENTS_FILE = path.join(DATA_DIR, "students.json");
 const SESSIONS_FILE = path.join(DATA_DIR, "sessions.json");
 const FACULTY_FILE = path.join(DATA_DIR, "faculty.json");
 const TIMETABLE_FILE = path.join(DATA_DIR, "timetable.json");
+const TIMETABLE_META_FILE = path.join(DATA_DIR, "timetable_meta.json");
+const MS_OAUTH_FILE = path.join(DATA_DIR, "ms_oauth.json");
 const SECTIONS_FILE = path.join(DATA_DIR, "sections.json");
 
 const VALID_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -186,23 +225,28 @@ function validateAndNormalizeTimetableEntry(payload, existingId = null) {
   const day = normalizeDay(payload.day);
   if (!day) return { error: "Day must be between Monday and Saturday." };
 
-  const startTime = normalizeTime(payload.startTime);
-  const endTime = normalizeTime(payload.endTime);
-  if (!startTime || !endTime) {
-    return { error: "Valid start time and end time (HH:MM) are required." };
+  const hasStartRaw = String(payload.startTime || "").trim() !== "";
+  const hasEndRaw = String(payload.endTime || "").trim() !== "";
+  const startTime = hasStartRaw ? normalizeTime(payload.startTime) : "";
+  const endTime = hasEndRaw ? normalizeTime(payload.endTime) : "";
+
+  if ((hasStartRaw && !startTime) || (hasEndRaw && !endTime)) {
+    return { error: "Time values must be valid HH:MM times." };
   }
-  if (timeToMinutes(startTime) >= timeToMinutes(endTime)) {
+  if (startTime && endTime && timeToMinutes(startTime) >= timeToMinutes(endTime)) {
     return { error: "End time must be later than start time." };
   }
 
   const subject = normalizeName(payload.subject);
   if (!subject) return { error: "Subject name is required." };
 
-  const section = normalizeSection(payload.section);
-  if (!section) return { error: "Section is required." };
-
+  const section = normalizeSection(payload.section || "All Sections");
   const classroom = normalizeName(payload.classroom || payload.room || "");
-  if (!classroom) return { error: "Classroom / room is required." };
+  const isFreePeriod =
+    Boolean(payload.isFreePeriod) ||
+    /^(free(\s*(period|hour|slot))?|no\s*class(es)?|cancelled|canceled|class\s*cancelled)$/i.test(
+      subject
+    );
 
   return {
     entry: {
@@ -211,53 +255,57 @@ function validateAndNormalizeTimetableEntry(payload, existingId = null) {
       startTime,
       endTime,
       subject,
+      subjectCode: normalizeName(payload.subjectCode || ""),
       section,
       classroom,
       faculty: normalizeName(payload.faculty || ""),
       facultyPhone: String(payload.facultyPhone || payload.phone || "").trim(),
       period: String(payload.period || "").trim(),
+      periodRange: String(payload.periodRange || payload.period || "").trim(),
       subjectKey: String(payload.subjectKey || "").trim(),
-      color: pickSubjectColor(subject, payload.color)
+      isFreePeriod,
+      sourceSheet: String(payload.sourceSheet || "").trim(),
+      color: isFreePeriod ? "#64748b" : pickSubjectColor(subject, payload.color)
     }
   };
 }
 
 function findTimetableConflict(entries, candidate, excludeId = null) {
-  const candStart = timeToMinutes(candidate.startTime);
-  const candEnd = timeToMinutes(candidate.endTime);
+  const candHasTimes = Boolean(candidate.startTime && candidate.endTime);
+  const candStart = candHasTimes ? timeToMinutes(candidate.startTime) : null;
+  const candEnd = candHasTimes ? timeToMinutes(candidate.endTime) : null;
   const candSection = candidate.section.toLowerCase();
+  const candPeriod = String(candidate.period || "").trim();
 
   for (const existing of entries) {
     if (excludeId && String(existing.id) === String(excludeId)) continue;
     if (existing.day !== candidate.day) continue;
     if (normalizeSection(existing.section).toLowerCase() !== candSection) continue;
 
-    const exStart = timeToMinutes(existing.startTime);
-    const exEnd = timeToMinutes(existing.endTime);
+    if (candHasTimes && existing.startTime && existing.endTime) {
+      const exStart = timeToMinutes(existing.startTime);
+      const exEnd = timeToMinutes(existing.endTime);
 
-    if (
-      existing.startTime === candidate.startTime &&
-      existing.endTime === candidate.endTime &&
-      existing.subject.toLowerCase() === candidate.subject.toLowerCase()
-    ) {
-      return `Duplicate timetable entry: ${candidate.subject} (${candidate.section}) is already scheduled on ${candidate.day} at ${candidate.startTime}–${candidate.endTime}.`;
-    }
+      if (
+        existing.startTime === candidate.startTime &&
+        existing.endTime === candidate.endTime &&
+        existing.subject.toLowerCase() === candidate.subject.toLowerCase()
+      ) {
+        return `Duplicate timetable entry: ${candidate.subject} (${candidate.section}) is already scheduled on ${candidate.day} at ${candidate.startTime}–${candidate.endTime}.`;
+      }
 
-    if (candStart < exEnd && candEnd > exStart) {
-      return `Time conflict on ${candidate.day} for ${candidate.section}: overlaps with ${existing.subject} (${existing.startTime}–${existing.endTime}).`;
+      if (candStart < exEnd && candEnd > exStart) {
+        return `Time conflict on ${candidate.day} for ${candidate.section}: overlaps with ${existing.subject} (${existing.startTime}–${existing.endTime}).`;
+      }
+    } else if (candPeriod && String(existing.period || "").trim() === candPeriod) {
+      return `Conflict on ${candidate.day} Period ${candPeriod} for ${candidate.section}: overlaps with ${existing.subject}.`;
     }
   }
   return null;
 }
 
 function sortTimetableEntries(entries) {
-  return [...entries].sort((a, b) => {
-    const dayDiff = VALID_DAYS.indexOf(a.day) - VALID_DAYS.indexOf(b.day);
-    if (dayDiff !== 0) return dayDiff;
-    const startDiff = timeToMinutes(a.startTime) - timeToMinutes(b.startTime);
-    if (startDiff !== 0) return startDiff;
-    return normalizeSection(a.section).localeCompare(normalizeSection(b.section));
-  });
+  return sortNormalizedTimetableEntries(entries);
 }
 
 // 1. Health check
@@ -762,7 +810,7 @@ app.delete("/api/timetable", (req, res) => {
 });
 
 app.post("/api/timetable/import", (req, res) => {
-  const { mode = "upsert", targetSection, entries: incoming } = req.body || {};
+  const { mode = "upsert", targetSection, entries: incoming, meta = null } = req.body || {};
 
   if (mode !== "replace" && mode !== "upsert") {
     return res.status(400).json({
@@ -848,6 +896,21 @@ app.post("/api/timetable/import", (req, res) => {
   }
 
   writeJSON(TIMETABLE_FILE, finalEntries);
+  const prevMeta = readJSON(TIMETABLE_META_FILE, {});
+  const updatedMeta = {
+    ...prevMeta,
+    sharePointUrl: meta?.sharePointUrl || prevMeta?.sharePointUrl || DEFAULT_SHAREPOINT_TIMETABLE_URL,
+    sourceType: meta?.sourceType || "excel-upload",
+    workbookName: meta?.workbookName || prevMeta?.workbookName || "Uploaded Timetable.xlsx",
+    sheetsScanned: meta?.sheetsScanned || prevMeta?.sheetsScanned || [],
+    lastSyncedAt: new Date().toISOString(),
+    lastSyncStatus: "ok",
+    lastSyncError: "",
+    entriesCount: finalEntries.length,
+    sectionsDetected: getUniqueSections(finalEntries)
+  };
+  writeJSON(TIMETABLE_META_FILE, updatedMeta);
+
   res.json({
     success: true,
     message:
@@ -856,8 +919,197 @@ app.post("/api/timetable/import", (req, res) => {
         : `Timetable imported: ${added} added, ${updatedCount} updated.`,
     summary: { added, updated: updatedCount, total: finalEntries.length },
     sections: getUniqueSections(finalEntries),
+    meta: updatedMeta,
     data: finalEntries
   });
+});
+
+// 3b. Microsoft Entra ID OAuth & SharePoint Timetable Sync Endpoints
+app.get("/api/microsoft/status", (req, res) => {
+  const status = getMicrosoftAuthPublicStatus({ req, oauthFile: MS_OAUTH_FILE });
+  res.json({ success: true, data: status });
+});
+
+app.get("/api/microsoft/auth/login", (req, res) => {
+  const returnTo = String(req.query.returnTo || "/");
+  const result = createMicrosoftAuthUrl({ req, oauthFile: MS_OAUTH_FILE, returnTo });
+  if (result.error) {
+    return res.status(400).json({
+      success: false,
+      ...result
+    });
+  }
+  if (String(req.query.format || "") === "json") {
+    return res.json({ success: true, authUrl: result.authUrl, redirectUri: result.redirectUri });
+  }
+  return res.redirect(result.authUrl);
+});
+
+app.get("/api/microsoft/auth/callback", async (req, res) => {
+  try {
+    const result = await handleMicrosoftAuthCallback({
+      query: req.query,
+      req,
+      oauthFile: MS_OAUTH_FILE
+    });
+
+    const safePayload = JSON.stringify({
+      type: "ms-auth-complete",
+      success: Boolean(result.success),
+      accountName: result.accountName || "",
+      accountEmail: result.accountEmail || "",
+      error: result.error || ""
+    });
+
+    if (!result.success) {
+      return res.status(result.status || 400).send(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:2rem;">
+        <h2>Microsoft Sign-In Failed</h2>
+        <p>${String(result.error || "Unknown authentication error").replace(/</g, "&lt;")}</p>
+        <script>if (window.opener) { window.opener.postMessage(${safePayload}, "*"); setTimeout(() => window.close(), 1500); }</script>
+      </body></html>`);
+    }
+
+    const redirectTarget = String(result.returnTo || "/");
+    return res.send(`<!DOCTYPE html><html><body style="font-family:sans-serif;padding:2rem;">
+      <h2>Microsoft Account Connected</h2>
+      <p>Signed in as ${String(result.accountEmail || result.accountName || "Microsoft User").replace(/</g, "&lt;")}. Returning to Attendance Portal...</p>
+      <script>
+        if (window.opener) {
+          window.opener.postMessage(${safePayload}, "*");
+          window.close();
+        } else {
+          window.location.href = ${JSON.stringify(redirectTarget)};
+        }
+      </script>
+    </body></html>`);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message || "OAuth callback failed." });
+  }
+});
+
+app.post("/api/microsoft/auth/logout", (req, res) => {
+  disconnectMicrosoftAuth(MS_OAUTH_FILE);
+  res.json({ success: true, message: "Microsoft account disconnected." });
+});
+
+app.get("/api/sharepoint/timetable/status", (req, res) => {
+  const entries = sortTimetableEntries(readJSON(TIMETABLE_FILE, []));
+  const meta = readJSON(TIMETABLE_META_FILE, {
+    sharePointUrl: process.env.SHAREPOINT_TIMETABLE_URL || DEFAULT_SHAREPOINT_TIMETABLE_URL,
+    lastSyncedAt: null,
+    lastSyncStatus: "never",
+    lastSyncError: ""
+  });
+  const auth = getMicrosoftAuthPublicStatus({ req, oauthFile: MS_OAUTH_FILE });
+
+  res.json({
+    success: true,
+    meta: {
+      ...meta,
+      sharePointUrl: meta?.sharePointUrl || auth.defaultShareUrl,
+      entriesCount: entries.length,
+      sectionsDetected: getUniqueSections(entries)
+    },
+    auth,
+    entriesCount: entries.length
+  });
+});
+
+app.post("/api/sharepoint/timetable/sync", async (req, res) => {
+  const { shareUrl, force = false } = req.body || {};
+  const existingEntries = sortTimetableEntries(readJSON(TIMETABLE_FILE, []));
+  const prevMeta = readJSON(TIMETABLE_META_FILE, {});
+  const targetUrl = String(
+    shareUrl || prevMeta?.sharePointUrl || process.env.SHAREPOINT_TIMETABLE_URL || DEFAULT_SHAREPOINT_TIMETABLE_URL
+  ).trim();
+
+  try {
+    const syncResult = await syncTimetableFromSharePoint({
+      shareUrl: targetUrl,
+      force: Boolean(force),
+      req,
+      oauthFile: MS_OAUTH_FILE,
+      cachedMeta: prevMeta,
+      cachedEntriesCount: existingEntries.length
+    });
+
+    if (syncResult.notModified) {
+      const updatedMeta = {
+        ...prevMeta,
+        sharePointUrl: targetUrl,
+        lastCheckedAt: new Date().toISOString(),
+        lastSyncStatus: "ok",
+        lastSyncError: "",
+        entriesCount: existingEntries.length,
+        sectionsDetected: getUniqueSections(existingEntries)
+      };
+      writeJSON(TIMETABLE_META_FILE, updatedMeta);
+      return res.json({
+        success: true,
+        notModified: true,
+        fromCache: true,
+        message: "Timetable is already up to date with SharePoint.",
+        meta: updatedMeta,
+        data: existingEntries
+      });
+    }
+
+    const normalized = [];
+    for (const raw of syncResult.entries || []) {
+      const { error, entry } = validateAndNormalizeTimetableEntry(raw);
+      if (!error && entry) normalized.push(entry);
+    }
+
+    const finalEntries = sortTimetableEntries(normalized);
+    writeJSON(TIMETABLE_FILE, finalEntries);
+
+    const updatedMeta = {
+      sharePointUrl: targetUrl,
+      sourceType: "sharepoint-graph",
+      workbookName: syncResult.workbookName || "SharePoint Timetable.xlsx",
+      sheetsScanned: syncResult.sheetsScanned || [],
+      sheetSummaries: syncResult.sheetSummaries || [],
+      eTag: syncResult.eTag || "",
+      remoteLastModified: syncResult.remoteLastModified || "",
+      lastSyncedAt: new Date().toISOString(),
+      lastCheckedAt: new Date().toISOString(),
+      lastSyncStatus: "ok",
+      lastSyncError: "",
+      entriesCount: finalEntries.length,
+      sectionsDetected: getUniqueSections(finalEntries)
+    };
+    writeJSON(TIMETABLE_META_FILE, updatedMeta);
+
+    return res.json({
+      success: true,
+      notModified: false,
+      fromCache: false,
+      message: `Synchronized ${finalEntries.length} period(s) from SharePoint (${updatedMeta.workbookName}).`,
+      meta: updatedMeta,
+      sections: updatedMeta.sectionsDetected,
+      data: finalEntries
+    });
+  } catch (err) {
+    const errorMeta = {
+      ...prevMeta,
+      sharePointUrl: targetUrl,
+      lastCheckedAt: new Date().toISOString(),
+      lastSyncStatus: "error",
+      lastSyncError: err.message || "SharePoint synchronization failed.",
+      entriesCount: existingEntries.length,
+      sectionsDetected: getUniqueSections(existingEntries)
+    };
+    writeJSON(TIMETABLE_META_FILE, errorMeta);
+
+    return res.status(err.status || 502).json({
+      success: false,
+      code: err.code || "SHAREPOINT_SYNC_FAILED",
+      error: err.message || "Failed to synchronize SharePoint timetable.",
+      cachedAvailable: existingEntries.length > 0,
+      meta: errorMeta,
+      data: existingEntries
+    });
+  }
 });
 
 // 4. Sessions (Attendance records)

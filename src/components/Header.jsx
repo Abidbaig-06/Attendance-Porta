@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "Attendance Dashboard", icon: "📋" },
+  { id: "timetable", label: "Timetable", icon: "🗓️" },
   { id: "students", label: "Students", icon: "👥" },
   { id: "sections", label: "Sections", icon: "🏫" },
   { id: "history", label: "Attendance History", icon: "📜" }
@@ -17,6 +18,7 @@ export default function Header({
   activeSection,
   dashboardStudentCount,
   totalStudentCount,
+  timetableCount = 0,
   sectionsCount,
   historyCount,
   settings,
@@ -30,6 +32,7 @@ export default function Header({
   const activeNavItem = NAV_ITEMS.find((item) => item.id === activeTab) || NAV_ITEMS[0];
 
   const getBadgeCount = (id) => {
+    if (id === "timetable") return timetableCount;
     if (id === "students") return totalStudentCount;
     if (id === "history") return historyCount;
     return null;
