@@ -7,7 +7,6 @@ import { sortStudentsByRoll, compareSectionNames } from "../utils/excel.js";
 const KEYS = {
   STUDENTS: "portal_students_v1",
   TIMETABLE: "portal_timetable_v1",
-  TIMETABLE_META: "portal_timetable_meta_v1",
   SECTIONS: "portal_sections_v1",
   SESSIONS: "att_history",
   FACULTY: "faculty_whatsapp_contacts_v3"
@@ -187,28 +186,23 @@ function validateAndNormalizeTimetableEntry(payload, existingId = null) {
   const day = normalizeDay(payload.day);
   if (!day) return { error: "Day must be between Monday and Saturday." };
 
-  const hasStartRaw = String(payload.startTime || "").trim() !== "";
-  const hasEndRaw = String(payload.endTime || "").trim() !== "";
-  const startTime = hasStartRaw ? normalizeTime(payload.startTime) : "";
-  const endTime = hasEndRaw ? normalizeTime(payload.endTime) : "";
-
-  if ((hasStartRaw && !startTime) || (hasEndRaw && !endTime)) {
-    return { error: "Time values must be valid HH:MM times." };
+  const startTime = normalizeTime(payload.startTime);
+  const endTime = normalizeTime(payload.endTime);
+  if (!startTime || !endTime) {
+    return { error: "Start time and end time must be valid HH:MM times." };
   }
-  if (startTime && endTime && timeToMinutes(endTime) <= timeToMinutes(startTime)) {
+  if (timeToMinutes(endTime) <= timeToMinutes(startTime)) {
     return { error: "End time must be after start time." };
   }
 
   const subject = normalizeName(payload.subject);
   if (!subject) return { error: "Subject name is required." };
 
-  const section = normalizeSection(payload.section || "All Sections");
+  const section = normalizeSection(payload.section);
+  if (!section) return { error: "Section is required." };
+
   const classroom = normalizeName(payload.classroom || payload.room || "");
-  const isFreePeriod =
-    Boolean(payload.isFreePeriod) ||
-    /^(free(\s*(period|hour|slot))?|no\s*class(es)?|cancelled|canceled|class\s*cancelled)$/i.test(
-      subject
-    );
+  if (!classroom) return { error: "Classroom / room is required." };
 
   return {
     entry: {
@@ -217,50 +211,40 @@ function validateAndNormalizeTimetableEntry(payload, existingId = null) {
       startTime,
       endTime,
       subject,
-      subjectCode: normalizeName(payload.subjectCode || ""),
       section,
       classroom,
       faculty: normalizeName(payload.faculty || ""),
       facultyPhone: String(payload.facultyPhone || payload.phone || "").trim(),
       period: String(payload.period || "").trim(),
-      periodRange: String(payload.periodRange || payload.period || "").trim(),
       subjectKey: String(payload.subjectKey || "").trim(),
-      isFreePeriod,
-      sourceSheet: String(payload.sourceSheet || "").trim(),
-      color: isFreePeriod ? "#64748b" : pickSubjectColor(subject, payload.color)
+      color: pickSubjectColor(subject, payload.color)
     }
   };
 }
 
 function findTimetableConflict(entries, candidate, excludeId = null) {
-  const candHasTimes = Boolean(candidate.startTime && candidate.endTime);
-  const candStart = candHasTimes ? timeToMinutes(candidate.startTime) : null;
-  const candEnd = candHasTimes ? timeToMinutes(candidate.endTime) : null;
+  const candStart = timeToMinutes(candidate.startTime);
+  const candEnd = timeToMinutes(candidate.endTime);
   const candSection = candidate.section.toLowerCase();
-  const candPeriod = String(candidate.period || "").trim();
 
   for (const existing of entries) {
     if (excludeId && String(existing.id) === String(excludeId)) continue;
     if (existing.day !== candidate.day) continue;
     if (normalizeSection(existing.section).toLowerCase() !== candSection) continue;
 
-    if (candHasTimes && existing.startTime && existing.endTime) {
-      const exStart = timeToMinutes(existing.startTime);
-      const exEnd = timeToMinutes(existing.endTime);
+    const exStart = timeToMinutes(existing.startTime);
+    const exEnd = timeToMinutes(existing.endTime);
 
-      if (
-        existing.startTime === candidate.startTime &&
-        existing.endTime === candidate.endTime &&
-        existing.subject.toLowerCase() === candidate.subject.toLowerCase()
-      ) {
-        return `Duplicate timetable entry: ${candidate.subject} (${candidate.section}) is already scheduled on ${candidate.day} at ${candidate.startTime}–${candidate.endTime}.`;
-      }
+    if (
+      existing.startTime === candidate.startTime &&
+      existing.endTime === candidate.endTime &&
+      existing.subject.toLowerCase() === candidate.subject.toLowerCase()
+    ) {
+      return `Duplicate timetable entry: ${candidate.subject} (${candidate.section}) is already scheduled on ${candidate.day} at ${candidate.startTime}–${candidate.endTime}.`;
+    }
 
-      if (candStart < exEnd && candEnd > exStart) {
-        return `Time conflict on ${candidate.day} for ${candidate.section}: overlaps with ${existing.subject} (${existing.startTime}–${existing.endTime}).`;
-      }
-    } else if (candPeriod && String(existing.period || "").trim() === candPeriod) {
-      return `Conflict on ${candidate.day} Period ${candPeriod} for ${candidate.section}: overlaps with ${existing.subject}.`;
+    if (candStart < exEnd && candEnd > exStart) {
+      return `Time conflict on ${candidate.day} for ${candidate.section}: overlaps with ${existing.subject} (${existing.startTime}–${existing.endTime}).`;
     }
   }
   return null;
@@ -270,15 +254,8 @@ function sortTimetableEntries(entries) {
   return [...entries].sort((a, b) => {
     const dayDiff = VALID_DAYS.indexOf(a.day) - VALID_DAYS.indexOf(b.day);
     if (dayDiff !== 0) return dayDiff;
-    const aHas = Boolean(a.startTime && String(a.startTime).includes(":"));
-    const bHas = Boolean(b.startTime && String(b.startTime).includes(":"));
-    if (aHas && bHas) {
-      const startDiff = timeToMinutes(a.startTime) - timeToMinutes(b.startTime);
-      if (startDiff !== 0) return startDiff;
-    }
-    const aP = parseInt(a.period, 10);
-    const bP = parseInt(b.period, 10);
-    if (Number.isFinite(aP) && Number.isFinite(bP) && aP !== bP) return aP - bP;
+    const startDiff = timeToMinutes(a.startTime) - timeToMinutes(b.startTime);
+    if (startDiff !== 0) return startDiff;
     return normalizeSection(a.section).localeCompare(normalizeSection(b.section));
   });
 }
@@ -287,11 +264,6 @@ function sortTimetableEntries(entries) {
 export const syncLocalMirrors = {
   students: (list) => writeList(KEYS.STUDENTS, Array.isArray(list) ? list : [], false),
   timetable: (list) => writeList(KEYS.TIMETABLE, Array.isArray(list) ? list : [], false),
-  timetableMeta: (meta) => {
-    try {
-      localStorage.setItem(KEYS.TIMETABLE_META, JSON.stringify(meta || {}));
-    } catch {}
-  },
   sections: (list) => writeList(KEYS.SECTIONS, Array.isArray(list) ? list : [], false),
   sessions: (list) => writeList(KEYS.SESSIONS, Array.isArray(list) ? list : [], false),
   faculty: (list) => writeList(KEYS.FACULTY, Array.isArray(list) ? list : [], false)
@@ -608,7 +580,7 @@ export const localStore = {
     };
   },
 
-  importTimetableBulk({ mode, targetSection, entries: incoming = [], meta = null }) {
+  importTimetableBulk({ mode, targetSection, entries: incoming = [] }) {
     if (!Array.isArray(incoming) || incoming.length === 0) {
       throw makeError("No valid timetable entries provided.", 400);
     }
@@ -667,23 +639,6 @@ export const localStore = {
     }
 
     writeList(KEYS.TIMETABLE, finalEntries);
-    let updatedMeta = {};
-    try {
-      const prevRaw = localStorage.getItem(KEYS.TIMETABLE_META);
-      const prevMeta = prevRaw ? JSON.parse(prevRaw) : {};
-      updatedMeta = {
-        ...prevMeta,
-        sourceType: meta?.sourceType || "excel-upload",
-        workbookName: meta?.workbookName || "Uploaded Timetable.xlsx",
-        sheetsScanned: meta?.sheetsScanned || [],
-        lastSyncedAt: new Date().toISOString(),
-        lastSyncStatus: "ok",
-        lastSyncError: "",
-        entriesCount: finalEntries.length,
-        sectionsDetected: getUniqueSections(finalEntries)
-      };
-      localStorage.setItem(KEYS.TIMETABLE_META, JSON.stringify(updatedMeta));
-    } catch {}
     return {
       success: true,
       message:
@@ -692,18 +647,8 @@ export const localStore = {
           : `Timetable imported: ${added} added, ${updatedCount} updated.`,
       summary: { added, updated: updatedCount, total: finalEntries.length },
       sections: getUniqueSections(finalEntries),
-      meta: updatedMeta,
       data: finalEntries
     };
-  },
-
-  getTimetableMeta() {
-    try {
-      const raw = localStorage.getItem(KEYS.TIMETABLE_META);
-      return raw ? JSON.parse(raw) : {};
-    } catch {
-      return {};
-    }
   },
 
   // Sessions
@@ -744,7 +689,7 @@ export const localStore = {
         throw makeError(
           `Attendance for ${sessionData.subject} (${sessionData.section}) on ${sessionData.date} has already been recorded.`,
           409,
-          { duplicate: true, existingId: duplicate.id, data: duplicate }
+          { duplicateSessionId: duplicate.id }
         );
       }
     }

@@ -217,86 +217,18 @@ export async function clearAllTimetable(ids = []) {
   );
 }
 
-export async function importTimetableBulk({ mode, targetSection, entries, meta }) {
+export async function importTimetableBulk({ mode, targetSection, entries }) {
   return withBackendFallback(
     async () => {
       const res = await apiRequest("/timetable/import", {
         method: "POST",
-        body: JSON.stringify({ mode, targetSection, entries, meta })
+        body: JSON.stringify({ mode, targetSection, entries })
       });
       if (Array.isArray(res?.data)) syncLocalMirrors.timetable(res.data);
-      if (res?.meta) syncLocalMirrors.timetableMeta(res.meta);
       return res;
     },
-    () => localStore.importTimetableBulk({ mode, targetSection, entries, meta })
+    () => localStore.importTimetableBulk({ mode, targetSection, entries })
   );
-}
-
-// --- Microsoft SharePoint Timetable Sync API ---
-
-export async function fetchMicrosoftStatus() {
-  return withBackendFallback(
-    async () => {
-      const json = await apiRequest("/microsoft/status");
-      return json.data || {};
-    },
-    () => ({
-      configured: false,
-      authenticated: false,
-      offlineMode: true
-    })
-  );
-}
-
-export async function getMicrosoftLoginUrl() {
-  return apiRequest("/microsoft/auth/login?format=json");
-}
-
-export async function logoutMicrosoft() {
-  return apiRequest("/microsoft/auth/logout", { method: "POST" });
-}
-
-export async function fetchSharePointTimetableStatus() {
-  return withBackendFallback(
-    async () => {
-      const json = await apiRequest("/sharepoint/timetable/status");
-      if (json?.meta) syncLocalMirrors.timetableMeta(json.meta);
-      return json;
-    },
-    () => ({
-      success: true,
-      meta: localStore.getTimetableMeta(),
-      auth: { configured: false, authenticated: false, offlineMode: true },
-      entriesCount: localStore.fetchTimetable().length
-    })
-  );
-}
-
-export async function syncSharePointTimetable({ shareUrl, force = false } = {}) {
-  try {
-    const res = await apiRequest("/sharepoint/timetable/sync", {
-      method: "POST",
-      body: JSON.stringify({ shareUrl, force })
-    });
-    if (Array.isArray(res?.data)) syncLocalMirrors.timetable(res.data);
-    if (res?.meta) syncLocalMirrors.timetableMeta(res.meta);
-    return res;
-  } catch (err) {
-    // Graceful fallback: preserve & return last successfully synchronized timetable on any failure
-    const cachedData =
-      Array.isArray(err?.payload?.data) && err.payload.data.length > 0
-        ? err.payload.data
-        : localStore.fetchTimetable();
-    const cachedMeta = err?.payload?.meta || localStore.getTimetableMeta();
-    return {
-      success: false,
-      code: err?.payload?.code || "SHAREPOINT_SYNC_FAILED",
-      error: err.message || "SharePoint sync unavailable. Showing cached timetable.",
-      cachedAvailable: cachedData.length > 0,
-      meta: cachedMeta,
-      data: cachedData
-    };
-  }
 }
 
 // --- Sessions API ---
